@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "email-18",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.19, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Kristen,\n\nIt was my popcorn. About 10:40 Saturday morning, November 7, I put a bag of butter popcorn in the break room microwave, hit the popcorn button and walked back out front. A guy needed a shear pin for his snowblower. Finding the right one took longer than I thought, maybe six or seven minutes. I forgot all about the bag until the alarm went off. That’s on me, not the microwave.\n\nWe had the store cleared out for about 25 minutes. The engine from up on Hertel came. There was no damage, just smoke and a stink that followed me home. My wife said the van smelled like a burnt movie theater.\n\nI’m sorry I put everybody out in the lot in 30-degree weather. The Hendersons usually come back, but they had a full cart at the register and went home without any of it. I feel bad about that. I’ll buy Denise her coffee, too.\n\nJust so Gary has it straight for the file, the September alarm was the sensor in the paint aisle. Saturday’s was mine. After 31 years on the job, my first alarm as a civilian was over a bag of butter popcorn. Mikey Szymanski was on that engine. I broke him in as a probie back in ’03, so I won’t hear the end of this one.\n\nI’ll cover the $175. You can take it out of my check or I can bring you cash, whichever you prefer. There won’t be any more popcorn from me.\n\nI’d like to keep my Saturday shifts. I like the weekend crowd, and those hours help pay for heating oil. I hope you and Gary will keep me on Saturdays.\n\nWalt",
+  "words": 283,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.19465374946594238,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.1928185373544693,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.25,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 2.243636131286621,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 569.3,
+    "effort": "low",
+    "output_tokens": 353,
+    "input_tokens": 14664
+  }
+}

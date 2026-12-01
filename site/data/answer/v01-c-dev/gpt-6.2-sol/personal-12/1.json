@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "personal-12",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.21, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Mum, Kirsty and Linda,\n\nA wee extra note to go in wi your invites. This bit’s just for you three, so don’t let on to Gran!\n\nMorag’s said I can have Hair by Morag to myself on Saturday 12 December after she shuts at 12. I’ve got the place from 1, so I thought I’d do everybody’s hair for free before we go out for Gran’s birthday dinner. I’m absolutely buzzing for it. Gran’s 80 on the Sunday, but we might as well get the celebrations started a day early!\n\nThere’s seven heads counting mine: me, Mum, Kirsty, Linda, Gran, Ava and Ruby. I can do a cut and blow-dry for anybody who fancies one, and the wee ones can get braids and glitter spray if they want. If you want colour, tell me what you’re after by Friday 27 November so I can get it from the wholesaler. If I don’t know by then, it’ll be a cut and blow-dry. And Linda, we’re doing yours in the salon this time. I’m still laughing about you getting dye on the cooker AND the dog.\n\nGran said at Easter she’d “love to go silver properly” but wasn’t paying salon prices, so I’d love to give her that as wee birthday treat if she still fancies it. Mum, can you get her to the salon for 1 without telling her why? You’re the only one who’ll manage it without giving the game away.\n\nDinner’s at 8.30 that night at the Italian on Byres Road. There’s nine of us for that, including Uncle Davie and Kirsty’s man. Bring a bottle of fizz for the salon if you fancy it. Morag says that’s fine as long as we tidy up after ourselves.\n\nLet me know what you all want done, and Kirsty, ask the girls what they fancy too. Just mind, not a word to Gran!\n\nLove yous x",
+  "words": 315,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2065693587064743,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.02246055193245411,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.234375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 0.7116585969924927,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 14.5,
+    "effort": "low",
+    "output_tokens": 415,
+    "input_tokens": 19256
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "chat-03",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.31, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: @mia\nReplying to: i04\nCc: none\nSubject: none\n\nhey mate. sorry I went quiet. you don’t have to apologise for not replying. your bloody ceiling came down and your landlord told you to fill in a form. what a grub.\n\nSam’s taken my shift so I’m off all day tomorrow. Dad said I can grab the trailer, so I can come to Priya’s in the morning and get all the bags out of the garage before she needs the place back. Ruby said you can crash on our couch as long as you need. Only catch is Clover will absolutely try to sleep on you. Just tell me what time works at Priya’s and I’ll sort the rest. You don’t have to have any of it packed nicer than it is.\n\nAlso, Tully reckons we could do a benefit at the Lantern Room. Dee’s offered us Sat 28 Nov, all the door money would go to you, and Hollow Pines are keen to play. Only if you’re up for us doing it, and you wouldn’t have to play or organise a thing. Jono’s cousin has an old Yamaha you can have too. It’s not a Nord, but it works and it’s yours if you want it.\n\nYour songs are the best thing about Soft Servo. We can go through old voice memos and rehearsal recordings whenever you feel like it and see what’s still there. No one needs you at rehearsal on Thursday. Just don’t quit the band or decide about Rocky this week, yeah? Rocky’ll still be there if you want it later. You don’t have to decide where you’re gonna live while all your stuff’s in bin bags.\n\nYou drove out to Gatton at 2am when my car carked it after Toowoomba and didn’t even complain. Let me do the trailer run, mate. We’ve got you.",
+  "words": 300,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3133685290813446,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.13653628528118134,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.0078125,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -0.7876875400543213,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 18.3,
+    "effort": "low",
+    "output_tokens": 391,
+    "input_tokens": 20166
+  }
+}

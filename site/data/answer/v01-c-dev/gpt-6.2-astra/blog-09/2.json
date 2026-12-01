@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "blog-09",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.42, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "# Your money is safe. Right now, you can’t withdraw it.\n\nTuesday, 10 November 2026 · By Inês, product designer at Pinha\n\nSince 09:00 on Friday, 6 November, nobody has been able to withdraw money from Pinha. Northvale Payments, the partner that holds your savings, blocked all outgoing transfers without warning. Deposits and round-ups stopped too. Your money hasn’t been lost, but we can’t move it until Northvale releases it. We don’t have a confirmed date for that.\n\n**If you need your savings urgently, email [urgent@pinha.example](mailto:urgent@pinha.example?subject=URGENTE) with the subject `URGENTE`.** Tell us what you need the money for and whether you have a deadline. If rent is due, you have a medical expense or you’ve lost your job and need your savings to live on, please use that address. We’re asking Northvale to release money in individual urgent cases. We can make the request. We can’t promise they’ll agree.\n\nI designed the screen in the app that says “your money is always yours, take it out anytime”. I feel sick looking at it now. The first part is still true. The second is a promise we made to you, and since Friday you haven’t been able to do it. I’m sorry we made that promise without a backup that would let us keep it.\n\n## What happened between Wednesday and Friday\n\nOn Wednesday, 4 November, Northvale emailed us a notice of “commercial termination”. They were ending their agreement with Pinha and giving us 30 days’ notice. The only explanation they gave us was a “risk appetite review”. They didn’t tell us what that meant for Pinha or why they’d reached that decision.\n\nTwo days later, at 09:00 on Friday, they blocked outgoing transfers. We had no warning that withdrawals would stop that morning. The difference between 30 days’ notice and what actually happened matters: by the time we could tell you about the block, it was already too late for you to take your money out.\n\nI’m angry at Northvale for doing that. I’m also angry that we put ourselves, and you, in a position where one decision by one partner could cut everyone off from their savings. We relied on Northvale alone. We didn’t have a backup ready. That was our mistake. If you’re angry at Pinha too, you have good reason.\n\n## Where your money is\n\nNorthvale Payments is an electronic money institution based in Vilnius. It holds Pinha customers’ money in a safeguarded account, separate from Northvale’s own money. That means Northvale can’t use your savings as its money. The block on transfers hasn’t changed who the money belongs to.\n\nBut “safe” and “available” are two different things. On the metro I read an email from someone who’d saved for three years for a car deposit. The dealer will only wait until Friday. I nearly cried reading it. She did the saving. The deadline is real. Knowing the money is still there doesn’t get her the deposit by Friday, and I don’t have the answer she needs yet.\n\n## What has to happen for withdrawals to resume\n\nWe’ve signed an agreement with a new partner, Ostra Bank, based in Lisbon. Two things still have to happen before we can move everyone across: Northvale has to send the balances file, which records how much belongs to each customer, and Banco de Portugal has to give its approval. Signing with Ostra doesn’t, by itself, give us access to the money Northvale holds.\n\nOur current estimate for the move is **10 to 15 working days**. That’s an estimate, not a withdrawal date. We don’t control when Northvale sends the file or when approval comes through. If you have a bill due, please don’t make plans on the assumption that the money will be available on a particular day in that range.\n\nOn Saturday, 7 November, we filed complaints with both Banco de Portugal and the Lithuanian central bank about the freeze. Rui, our CEO, is speaking with our lawyers and Banco de Portugal. In the meantime, we’re pursuing urgent individual releases rather than asking everyone to wait for the whole move.\n\n## What to do now\n\n- **If you have an urgent need or a deadline:** email [urgent@pinha.example](mailto:urgent@pinha.example?subject=URGENTE), put `URGENTE` in the subject and explain the deadline. You don’t need to wait for the next blog update to write to us.\n- **If you’ve written to support:** our three-person team has received about 1,900 emails since Friday. A reply currently takes about two days. That’s the wait for a reply, not an estimate for getting money out.\n- **For updates on withdrawals:** the next post will be here on **Thursday, 12 November**. We’ll post every Monday and Thursday until this is resolved, even if the update is that we’re still waiting. You don’t need to email support just to find out whether the date has changed.\n\nWe’ve cancelled Pinha’s monthly fee for November and December for everyone. You don’t need to ask us to do that. It doesn’t make up for being unable to use your own savings.\n\nI want to be able to write “you can take your money out” and know it’s true for everyone who reads it. I can’t write that today. On Thursday we’ll tell you where things stand with Northvale’s balances file, approval for the move and our requests to get money out for people who can’t wait.",
+  "words": 893,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.42265358567237854,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.8352531790733337,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 2.859375,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -2.8434183597564697,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 42.7,
+    "effort": "low",
+    "output_tokens": 1168,
+    "input_tokens": 14595
+  }
+}

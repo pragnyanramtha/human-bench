@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "review-09",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.22, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Four stars out of five. I’d buy the Lindqvist Optics PT-20 again. The best measure of what we got for the money came from Delores, who is 82 and homebound. She called to tell me she could finally read the hymn numbers on the board. That’s a difference worth paying for. Whether your parish needs to spend as much as we did is another question.\n\nWe paid Chancel AV $2,140 for the camera in February 2026, plus $95 for the wall mount. It sits on the balcony rail at the back of our 92-foot nave. At that distance, the 20x optical zoom is useful: we can get a close view of the pulpit for the sermon, then go back to a view of the whole chancel. The camera does 1080p at 60 frames per second. It has a plain HDMI output, but we use the network connection (NDI HX). One cable up to the balcony carries both the picture and the power. We still use OBS on the old office PC to stream to YouTube, where we have 30 to 60 viewers most Sundays.\n\nThe manual is thin, and the translation makes parts of it harder to follow than they ought to be. Marcy at Chancel AV was excellent on the phone. Once it’s set up, running it during worship is straightforward. We’ve saved nine views: the altar, pulpit, lectern, font, choir loft, piano, a wide shot and two views of the chancel steps. Erik, our 16-year-old acolyte, runs it from the free web app on a tablet. He learned it in one afternoon.\n\nTwo things about those saved views are worth knowing. On our first Sunday, they’d drifted a few degrees by the time I got to the sermon. The version 2.4 firmware update in March fixed that. The autofocus is a separate matter. If someone walks between the camera and the pulpit, the camera tries to focus on them and takes a bit to find the pulpit again. We lock the focus on our presets for that reason.\n\nThe hardest test of the picture was our Easter Vigil in April. When we first sang “Christ the Lord Is Risen Today,” the only light was from candles. The picture got grainy, but it was still usable. With the webcam we’d used since 2020, all anyone at home could see in candlelight was dots.\n\nOne caution if you’re putting together a budget: this camera did nothing for our sound problem. Audio isn’t its job. If people at home can see the reader but can’t hear the lesson, I’d put the money toward sound first. A congregation of fewer than 100 might also do fine with a cheaper camera, especially if it doesn’t have 92 feet of church to see across. For us, the reach from the back rail and the difference it makes for people worshiping at home are what justify the price.",
+  "words": 483,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2201341837644577,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.0299073439091444,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.3984375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 3.532086133956909,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 61.2,
+    "effort": "low",
+    "output_tokens": 614,
+    "input_tokens": 14425
+  }
+}

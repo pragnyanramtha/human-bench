@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "personal-10",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.33, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "**A note from Thandi after the Lindale Court fire**\n\nDear friends, neighbours, Little Acorns families and anyone who’s had this passed on to them,\n\nI’m safe. I’m staying with my sister in Rondebosch, and Marmalade is here with me. Everyone got out of Lindale Court on Saturday night. I know some of you have been waiting since then for me to answer that one question, so I wanted to put it first.\n\nMy phone hasn’t stopped since Saturday. I’ve been reading your messages, often having a little cry, and then picking up the phone to answer someone and realising I’m too tired to find the words. I thought it would be easier to write one proper letter. Please do pass it on, especially if you know someone who’s worried or who’s been sent a collection in my name and wants to check whether it’s mine.\n\nThe short version is that a fire started at about 11:40 on Saturday night, 7 November, in a ground-floor flat at Lindale Court on Station Road in Obs. I live in flat 12, on the second floor. I woke up because my neighbour, Uncle Faizel, was going along our floor in his vest and slippers, banging on every door. Uncle Faizel, if this gets to you before I get to say it properly in person: thank you for waking me up.\n\nI grabbed my phone and Marmalade and got out. She then spent two hours hiding under a car, so for anyone who’s asked specifically after the cat, yes, I have her back. All the people in our 14 flats made it out. Two people were treated for smoke inhalation at Groote Schuur and both were sent home. The fire department says it may have been an electrical fault, but they’re still investigating and I’ll leave that to them.\n\nThere’s smoke and water throughout my flat, and the ceiling came down in the lounge. The landlord says it’ll be at least six weeks before anyone can move back in. That’s about as much of Saturday night as I want to go over for now. I keep coming back to the fact that I had my cat in my arms when I left. I can replace furniture. I can’t replace Marmalade.\n\n**If you’d like to help, the most useful thing right now is help with a deposit for a new place.** My friend Zinhle set up this BackaBuddy page for me: **https://backabuddy.example/thandi-lindale-court**. The target is R25 000, and as of this morning you’d already given R11 400. I still feel a bit weird writing that down. I hate asking for money, which Zinhle knows perfectly well. Her advice was pretty much “shut up and accept it”. So I’m trying to do that, and to say thank you without arguing with her. To everyone who’s put something towards that deposit: thank you.\n\n**A warning, especially if you’re forwarding this:** the BackaBuddy link above is the only fundraiser for me. There’s another page called “Thandi Fire Relief”, and there’s a WhatsApp going around asking people to EFT to a Capitec account. Neither is mine. Please don’t send money to either one. I’ve reported it. If you’ve already passed the WhatsApp or the other page on in good faith, please send the people you shared it with this correction.\n\nApart from the deposit, there are a few specific things I could use:\n\n- A pair of shoes I can teach in, size 6, and a few work clothes, size 34.\n- An old laptop that still works, if anyone has one sitting unused. All my lesson planning was on mine. It doesn’t have to be new or fancy; I’d just like to be able to sit down and plan for my class again.\n\nI’m sorted for everyday clothes. At seven on Sunday morning, one of the moms from school left a bag of clothes on my sister’s gate. She didn’t even knock. I was so grateful to have something to put on and not have to manage a conversation just then. More clothes have come in since, and apart from those few things for work, I have more than enough. I’ll pass the extras on to people from the other flats who can use them. We’re also all right for food. My sister’s freezer is full, so please keep that space in yours.\n\nFor the Little Acorns parents: the concert on 27 November is still happening. I’d taken the Ladybirds’ things home to laminate, so we’ve lost all 22 crowns and the children’s handprint banner. I’m sad about that banner. I know whose little hands went into it. But please don’t worry about sorting anything out from your side. The Ladybirds will have their crowns.\n\nI’ll be back at school on Wednesday, and I have one favour to ask at drop-off. Please just say hello as usual rather than making a big thing of my first day back in front of the children. They’re four and five. I’d like them to be able to come in and tell me whatever it was they wanted to tell me on the way to school. I’d quite like that for myself, too.\n\nThank you for looking after me, my sister and one very rattled cat. I’ll get to the comments slowly, and please don’t be offended if I don’t answer your DM. I may not have a reply in me right now, but seeing your name come up on my phone has meant a lot.\n\nWith love,  \nThandi",
+  "words": 916,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.32821062207221985,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.8882047533988953,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.03125,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -0.4342721402645111,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 50.6,
+    "effort": "low",
+    "output_tokens": 1156,
+    "input_tokens": 14634
+  }
+}

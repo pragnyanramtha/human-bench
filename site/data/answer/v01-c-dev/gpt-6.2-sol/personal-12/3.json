@@ -1,0 +1,79 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "personal-12",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "checks",
+  "reason": "formatting",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "Mum, Kirsty and Linda,\n\nRight, wee secret plan to go wi the invites. Gran turns 80 on Sunday 13 December, and Morag’s said I can have Hair by Morag on Dumbarton Rd all to myself from 1pm on Saturday 12 December. She shuts at 12 on a Saturday, so we’ll have the place to ourselves. I want to do everybody’s hair for free before we go out for Gran’s dinner. I’m buzzing for it!\n\nThat’s seven heads counting mine: me, Mum, Kirsty, Linda, Gran, Ava and Ruby. I can do a cut and blow-dry for anyone who fancies one, and the wee ones can get braids and glitter spray. They’ll love that. If you want colour, tell me what you’re after by **Friday 27 November** so I can get it in from the wholesaler. I can only do colours if I know in time, but a cut and blow-dry’s fine either way. Linda, you’re getting yours done in the salon this time. I’m still laughing at how you got dye on the cooker *and* the dog.\n\nRemember Gran saying at Easter she’d ‘love to go silver properly’ but wasn’t paying salon prices? I’d love to do that for her if she still fancies it. Mum, can you get her to the salon for 1 without telling her why? You’re the only one who’ll manage it without giving the game away.\n\nDinner’s booked for **8.30 that same Saturday** at the Italian place on Byres Rd. Table for nine, so that’s the seven of us plus Uncle Davie and Kirsty’s man. Somebody bring a bottle of fizz for the salon. Morag says it’s fine as long as we tidy up after ourselves.\n\nText me what you all fancy, and Kirsty, let me know what the girls want too. And not a word to Gran!\n\nLove yous x",
+  "words": 305,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "format",
+        "kind": "formatting",
+        "detail": "not allowed in personal: bold"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.37659502029418945,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.10889935493469238,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.87890625,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -4.209536552429199,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 17.0,
+    "effort": "low",
+    "output_tokens": 427,
+    "input_tokens": 19254
+  }
+}

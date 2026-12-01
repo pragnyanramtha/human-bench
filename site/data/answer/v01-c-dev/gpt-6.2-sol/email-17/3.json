@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "email-17",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.32, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Subject: Re: Our plan for next year\n\nKiran, you’re right. I should have called you before I started on the visa paperwork, and I’m sorry you found out the way you did. The agent needed my sponsor letter and bank statements, so I got on with those, but that was exactly when I should have brought you into the conversation. That’s on me.\n\nAmma, Appa, I’m genuinely thrilled you’re coming. I keep thinking about that call in August when Rohan showed Appa the vegetable patch and Appa said, “I could grow drumsticks there.” That was the first time we talked about you spending a summer here. Anika has already laminated a welcome timetable, which includes “Paati teaches us rasam, Tuesdays.” Apparently she hasn’t thought to check whether Tuesdays work for Paati.\n\nKiran, I’m glad you raised the question about Appa’s heart. The angioplasty was only last year, and we shouldn’t count on NHS hospital treatment being free for visitors. I’ve got a travel insurance quote of about £640 each for the six months, with cover for pre-existing cardiac conditions. The agent says that includes Appa’s stent. Before we buy it, I’ll get that confirmed in writing and check exactly what the policy would cover if Appa needed emergency care or a hospital stay.\n\nDr. Prakash has agreed to see Appa in March before they fly and to do a video consultation in July. He’s happy to share his notes with me if you’re happy with that, Appa. We can use the March review to check whether the travel plans still make sense. If there’s an emergency here, we’d call 999. Leicester Royal is about 15 minutes from us, and I know a fair few of the cardiology team there. The annexe out back is finished too: it’s all on the ground floor, with no steps and its own shower with a grab rail.\n\nAnd six months *is* a long time, especially when you haven’t been away for more than six weeks since Paati died, Amma. The UK long-term visitor visa allows up to six months per visit. The first week of April to the end of September 2027 is the plan, not something either of you has to stick to. The return tickets are flexible. If after a few weeks you’d rather be back in Bangalore, we can change the flights.\n\nI’d also missed that you were counting on Ganesh Chaturthi together in Pune. One option, if Amma and Appa fancy it, is for them to fly to Pune in September for the festival and finish the trip there. Or you could all come here in August. I’d be happy to cover the flights for the Pune family if that works for you.\n\nCould we all get on a video call this Sunday at 4 pm UK / 9.30 pm India? I’d much rather talk it through together and hear what works for everyone than try to settle it all over email.\n\nLove,  \nMeera",
+  "words": 494,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3172746002674103,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.2503088414669037,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.0390625,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 8.13489055633545,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 21.1,
+    "effort": "low",
+    "output_tokens": 674,
+    "input_tokens": 39882
+  }
+}

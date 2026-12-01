@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "work_docs-06",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.33, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: Renters Board / Notices\nReplying to: none\nCc: none\nSubject: Stop using Brightline Pro 6% developer, batch LX2291 – check the bottle base\n\nBefore your first colour today, turn over every 1L bottle of Brightline Pro 6% (20 vol) Cream Developer you’ve got from Kelvin Trade. The batch code is on the base of the bottle, not on the box. Check the open ones in your trolley as well as the unopened stock in the back. If it says LX2291, stop using it now. If you can’t read the code, keep that bottle out of use till you can confirm the batch with Kelvin.\n\nKelvin Trade say there’s been a filling error. Bottles from batch LX2291 may have 12% (40 vol) developer in them even though the label says 6% (20 vol). That’s double the strength you think you’re mixing. They supplied this batch between 19 October and 5 November 2026. Kelvin say other batches and other strengths aren’t affected.\n\nThis has already burnt a client’s scalp. On Saturday I opened a new bottle for a root retouch. At ten minutes my client said it was tingling. By eighteen minutes she said it was burning at the crown. I rinsed it off straight away, but her scalp was red and the hair was already near pale yellow. I’d normally expect that lift to take 35–40 minutes. Aileen checked hers after her foils were roasting on Thursday: same batch. She’d thought it was the heater. The hair lifted much faster than expected and came out patchy and brassy. Stronger developer can also weaken the hair and cause breakage. Don’t try a suspect bottle on a client to see how it lifts.\n\nIf someone reacts in the chair:\n- Stop the service and start rinsing straight away. If you suspect a chemical burn, shout for someone to ring 999 for medical help while you rinse. Don’t wait for blisters or severe pain. Trouble breathing, throat swelling or collapse also means 999 immediately.\n- Wear gloves, carefully remove any contaminated gown or clothing if you can, and rinse the affected area with plenty of cool or lukewarm running water for about an hour. No shampoo, aloe, creams or anything to neutralise it. Follow the call handler’s instructions. A suspected chemical burn needs hospital assessment.\n- Once help is under way, write down the product, batch, timings, what the client reported and what you did in the incident book at the desk.\n\nMark affected bottles “DO NOT USE” and put them away from the working stock. The rep’s in on Tuesday, or you can take them to the Hillington depot for full credit. If you’ve had a problem with a bottle, keep that particular bottle back, clearly marked, with its original label and batch code intact. Don’t bin it or hand it back with the rest.\n\nKirsty",
+  "words": 450,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.33006808161735535,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.022758640348911285,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.482421875,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -1.5479762554168701,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 24.3,
+    "effort": "low",
+    "output_tokens": 612,
+    "input_tokens": 15752
+  }
+}

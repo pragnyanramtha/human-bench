@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "work_docs-17",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.36, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "## Proposal: Close H-1B registration intake on January 15\n\nI’d like us to set January 15 as our internal H-1B registration intake deadline instead of taking requests as they come in through February. Right now, we send the questionnaire whenever an employer asks, and we don’t give them a due date. Last season, we filed 14 registrations for six employers, and nine of those 14 came in during the last week of February. Rosa logged about 11 hours of overtime the week the registration window opened. One HR contact told me she would have happily sent everything in January if we’d asked. That tells me most of the crunch is something we can fix on our end.\n\nThe registration itself is simple; the risk is in rushing the checks. Brightwater Analytics sent us a beneficiary’s passport scan two days before the window opened. The passport had expired in October, and we caught it because Rosa checked the dates. An error in the passport information can invalidate a selection, so giving ourselves time to catch those issues is part of giving clients better service.\n\n**What would change:**\n\n- Send engagement letters and a one-page questionnaire the week of December 7, with January 15 clearly stated as our intake deadline.\n- Close standard intake on January 15 and handle later requests case by case. By mid-January, HR teams are back from the holidays and have their budgets set. The $215 per-beneficiary registration fee is already in their Q1 budgets.\n- Have Rosa own the intake tracker, with a clean six weeks after January 15 to chase gaps, verify passport details, and resolve questions before the expected opening of the registration window.\n\nMarcus, if we can agree on this Thursday, we’ll be ready to send the December letters. The message to employers is simple: we’re starting earlier so there’s time to get their registrations right.",
+  "words": 312,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.35937654972076416,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.997821033000946,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 11.375,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 3.272385835647583,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 15.4,
+    "effort": "low",
+    "output_tokens": 404,
+    "input_tokens": 19292
+  }
+}

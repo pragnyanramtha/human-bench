@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "social-03",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.33, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: group:levy-longsight-noticeboard\nReplying to: none\nCc: none\nSubject: Fake blue pills in south Manchester: if your mate goes down, ring 999\n\nIf your mate’s taken a pill and you can’t wake them properly, ring 999 straight away and ask for an ambulance. Don’t put them to bed to sleep it off. If you’re the one with the phone and you’re scared of getting in trouble, make the call anyway. The police have said it themselves: “Our priority is preserving life.”\n\nThe warning on here from Levenshulme police is about blue tablets being sold as diazepam or Xanax. Some have been found to contain nitazenes. They’re synthetic opioids that can be far stronger than heroin. You can’t tell what’s in a tablet by looking at it or by what your mate was told it was.\n\nLook out for someone getting very drowsy, breathing slowly or noisily, or their lips turning blue. Their pupils might look tiny. You don’t need to see all those signs. If someone’s taken something and they’re unwell, call. Tell the person on the phone exactly where you are and what you know. “I don’t know what they took” is a perfectly good answer. Don’t waste time trying to find out before you ring.\n\nI get why mates panic. Someone sounds like they’re snoring, so you tuck them up and think you’ll check on them later. But that noise can mean they’re not breathing properly. If you wait hours to ring, their brain may have gone too long without oxygen. Stay with them. If they’re unconscious but breathing normally, roll them onto their side. If they’re not breathing normally, put 999 on speaker and follow the call handler’s instructions for CPR.\n\nNaloxone nasal spray can temporarily reverse the effects of opioids, including nitazenes. If you have it, use it. You still need the ambulance even if they wake up. Brightpath drug & alcohol service on Stockport Road, next to the launderette, gives out free nasal naloxone kits. Anyone can ask, no names needed. They’ll show you how to use it in about ten minutes. They’re open Monday to Friday, 10 till 4, and till 7 on Thursdays.\n\nParents, please have this chat this week. I had it with my lad last night over his tea. He’s 14. I got the eye rolls, but then he asked what “pinpoint pupils” meant. “The black bit in the middle of your eye goes really small.” He’d been listening after all.\n\nSlagging kids off helps no one. A kid who thinks they’ll get a mouthful is a kid who might not ring. I’d much rather mine rang for help than sat beside a mate wondering how much trouble he was in.\n\nPlease share this rather than just liking it. Send it to the teenagers in your life as well. They might be the one holding the phone.",
+  "words": 454,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.32834717631340027,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.20897412300109863,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.002532958984375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 1.6041076183319092,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 25.5,
+    "effort": "low",
+    "output_tokens": 626,
+    "input_tokens": 15441
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "forum-19",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.30, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Sizwe, key out now, my bru. Don’t crank it again, not even to see if it’ll catch. And don’t top up with diesel. Kobus means well, but that’s old Land Rover advice. Your D-Max is a modern common-rail diesel, and adding diesel won’t get rid of the petrol that’s already in there.\n\nTow it, don’t drive it. Check your insurance for roadside assistance before you pay a tow guy cash. And if you’re sitting somewhere dodgy in the dark, get someone to come wait with you.\n\nThe pump relies on diesel for lubrication. Every time you crank it on that mix, you’re asking the pump to turn without the lubrication it needs. Because it ran, knocked, stalled and you cranked it a few more times, the high-pressure pump and injectors *could* be damaged. That doesn’t mean the engine’s finished or that you’re in for R40k. We need to check the pump and injectors first. If they’re okay, a tank drain, flush of the lines, new fuel filter and a bleed usually comes to R2 500–R4 500. Nobody can promise you a total tonight.\n\nMy shop’s in Umbilo, open Saturday 7 till 12. Thabo can drain it first thing if the inspection checks out. But borrow a bakkie for the cake and sound anyway. Don’t plan the wedding around when we get the tank drained.\n\nIf it makes you feel any better, in ’95, my first year as an apprentice, I put diesel in the boss’s Golf. He still tells that story at every braai. You’ve got a better excuse than I did.\n\nCongrats on the wedding, laaitie. Phone the insurer, phone a mate with a bakkie, and leave that key in your pocket.",
+  "words": 283,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.30101844668388367,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.022359006106853485,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.376953125,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -5.431197643280029,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 12.8,
+    "effort": "low",
+    "output_tokens": 381,
+    "input_tokens": 19736
+  }
+}

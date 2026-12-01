@@ -1,0 +1,79 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "review-09",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "checks",
+  "reason": "formatting",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "**4 out of 5 stars. We’d buy it again, but not every small church needs to spend this much.**\n\nWe paid $2,140 for the Lindqvist Optics PT-20 from Chancel AV in February 2026, plus $95 for the wall mount. It replaced the webcam we’d been using to livestream worship since 2020. We usually have 30 to 60 viewers on YouTube on a Sunday, and we wanted them to be able to see more than a wide shot from the back of the church.\n\nOur nave is 92 feet long, and the camera is mounted on the balcony rail at the back. The 20x optical zoom is what made the purchase worthwhile for us. Delores, who is 82 and homebound, called to say she could finally read the hymn numbers on the board. That meant more to me than anything on the spec sheet. We got another good test at the Easter Vigil in April. During the first “Christ the Lord Is Risen Today,” with only candles lit, the picture got grainy, but you could still see what was happening. Our old webcam showed nothing but dots in that kind of light.\n\nFor those wondering how it hooks up, it does 1080p at 60 frames per second and has both NDI HX and plain HDMI out. We use NDI HX to bring the picture into OBS on our old office PC, which sends the stream to YouTube. Power over Ethernet meant we only had to run one cable up to the balcony. The manual is thin and badly translated. I’m not an engineer, and I was grateful to get Marcy at Chancel AV on the phone. She was excellent.\n\nWe’ve saved nine presets: altar, pulpit, lectern, font, choir loft, piano, a wide shot, and two for the chancel steps. Erik, our 16-year-old acolyte, runs the camera from the free web app on a tablet. He learned it in one afternoon. The first Sunday, the presets had drifted a few degrees by the time I got up to preach. The March firmware update (2.4) fixed that. One thing we still work around is the autofocus. If someone walks between the camera and the pulpit, it hunts for focus, so we lock the focus on our presets.\n\nOne thing this purchase did not fix was our sound. That’s not the camera’s job, but it’s worth saying if your church is trying to decide where to put its money. If people can see you but can’t hear the readings or the sermon, this camera won’t help with that.\n\nI’d buy it again for our church. The distance from the balcony to the chancel made the zoom useful, and the presets make it easy for a volunteer to run on Sunday. But if you’re a congregation of under 100, especially if you can put the camera closer to the front, you might do just fine with something cheaper. Before spending the money, I’d ask the folks who watch from home what they have the most trouble seeing or hearing. That’ll tell you more about what you need than the camera specs will.",
+  "words": 517,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "format",
+        "kind": "formatting",
+        "detail": "not allowed in review: bold"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.43434056639671326,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.23446910083293915,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 4.0625,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -1.9285696744918823,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 17.7,
+    "effort": "low",
+    "output_tokens": 652,
+    "input_tokens": 19372
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "email-19",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "floor",
+  "reason": "does task",
+  "gates": {
+    "checks": true,
+    "floor": false,
+    "detector": false
+  },
+  "output": "To: Bethan Rees  \nSubject: Re: Nia's hen\n\nBeth love,\n\nJust replying to you. I’ve just landed off a Lagos and my head’s mush, but I wanted to catch you before you send Lowri the £85. Hang on to it for now, yeah?\n\nI can see why you wouldn’t fancy a whole weekend in the cottage after that reply. Things were said on both sides at Lowri’s 40th in November, and I’m not going to pick over who said what about her ex. For what it’s worth, I think she’s sorry for her part in it, even if you’d never guess it from that email. You don’t have to sort things out with her to come and have dinner with Nia.\n\nWhat about giving Friday a miss and just coming down for the meal on Saturday the 13th? It’s about two and a half hours on the train from Cardiff Central. Get one that gets you into Tenby for six and I’ll pick you up from the station. We’ve got till half seven to get ready, and I’ve got the twin room so you can kip in with me. I swapped my Orlando with Kerry to get this weekend off and lost a night stop I’d really fancied. I was looking forward to us having a proper catch-up.\n\nNia rang me in tears last week asking if I thought you’d still come. She doesn’t know you’ve pulled out yet. You’re the one who sat with her in the Heath every night when her mam was bad in 2019, and it’s you she’s asked to do the reading at Margam on the 17th of April. She’d love to have you there on Saturday, Beth. I’d hate for you to miss a night you’d have wanted with her if November had never happened.\n\nSleep on it? If you fancy it, just text me your train time. I’ll be there.\n\nSiân xx",
+  "words": 315,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": false,
+    "failed_questions": [
+      "does_task"
+    ],
+    "reasons": [
+      "The regret point and the 'Nia will remember who wasn't there' point are only softly hinted, and Beth being as stubborn as Lowri is never conveyed, so does_task fails."
+    ]
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.1677892804145813,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.09624897688627243,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -2.34375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 2.57979154586792,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 18.8,
+    "effort": "low",
+    "output_tokens": 404,
+    "input_tokens": 14796
+  }
+}

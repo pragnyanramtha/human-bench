@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "forum-03",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.28, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: t-achilles\nReplying to: p01\nCc: none\nSubject: none\n\nHey Mel, the morning stiffness and soreness a few cm above the heel after that jump in k’s sound more like mid-portion Achilles tendinopathy than a tear, but I haven’t seen your leg, so I can’t call it from a thread.\n\nYou don’t necessarily need complete rest, but limping after that 6k tells you it was too much, even if it felt fine once you warmed up. I’d park the hills, speedwork and long runs for now. If you’re limping just walking, hold off running. Once you’re walking normally, try a short, easy run on the flat and see how it feels that evening and the next morning.\n\nHeel drops are fine, but you don’t have to do them off a step. I’d start with slow calf raises on flat ground: two legs if needed, then one leg, then add weight as tolerated. A starting point is 2–3 sets of 8–12 every other day. Heavy, slow calf raises are well supported; there’s no need to rush to the heavy bit. On crankier days, try holding partway up a calf raise instead if that’s more comfortable.\n\nA bit of pain during loading is OK, up to about 3/10, as long as it’s back to your usual baseline by the next morning. If you’re stiffer or sorer than usual, or you’re limping, back off the next session. I’d skip stretching it till it burns and avoid cortisone shots in or around the tendon because of the rupture risk.\n\nAny sports physio near Bayswater is fine if it’s not settling in 3–4 weeks, or sooner if you’re still limping or it’s getting worse. Some antibiotics can increase the risk of tendon problems too, so flag any recent courses when you get it checked.\n\nIf you feel a sudden pop or like you’ve been kicked in the back of the leg, or you suddenly can’t push off, stop running and stop the calf work. Get it checked urgently that day by a GP or at ED, as it could be a rupture.",
+  "words": 338,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2771129906177521,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.02700946293771267,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.140625,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -1.8195441961288452,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 13.9,
+    "effort": "low",
+    "output_tokens": 456,
+    "input_tokens": 20522
+  }
+}

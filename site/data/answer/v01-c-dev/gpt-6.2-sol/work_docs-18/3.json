@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "work_docs-18",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.42, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "# Fix-It Saturday at St. Ansgar\n**Saturday, December 5, 2026 · 9 a.m. to 1 p.m.**  \n**Fellowship Hall, St. Ansgar Lutheran Church, Minneapolis**  \nEnter through the alley door (there’s a ramp).\n\nBring the broken toaster. Stay for coffee.\n\nLast week the church council finally said yes to Fix-It Saturday, and I confess I’m thrilled. The idea started in the church kitchen, where Marv Okafor fixed my 1970s Hamilton Beach mixer in twenty minutes. Too much gets thrown away when all it needs is a screw or a new cord. And it turns out we have neighbors who know how to put things right.\n\nDoris Lindqvist, who’s 84 and has been darning socks for this parish since the Carter years, asked to run the mending table herself. We’ll also have volunteer fixers for small appliances, lamps and bikes, someone to sharpen knives, and a retired tech guy who can take a look at laptops and phones.\n\n**Bring one item per person to start** so we can keep the line moving. It’s free, there’s no sign-up, and you don’t have to be a church member. Donations to the food shelf are welcome but not expected. We’ll have coffee and kringle, so stick around whether or not we get your toaster working. This is good neighboring, plain and simple. No strings, and nobody will preach at you.\n\nAfter December 5, we’ll be back **the first Saturday of every month through spring**.\n\n**Handy with a vacuum or a zipper?** We’d love a few more volunteer fixers, especially for vacuum repairs and zippers. If you can help, or if you have a question about what to bring, get in touch with the church office at **office@stansgarlutheran.example** or **612-555-0148**.",
+  "words": 283,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.4247600734233856,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.9683980941772461,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 3.546875,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -4.611354827880859,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 11.1,
+    "effort": "low",
+    "output_tokens": 405,
+    "input_tokens": 19249
+  }
+}

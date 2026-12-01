@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "review-04",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.28, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: reviews/arroyo-precision-works\nReplying to: none\nCc: none\nSubject: 5 stars — caught my drawing mistake and delivered in 9 days\n\nWe ordered a camera-to-dewar adapter plate and a threaded light baffle from Arroyo Precision Works for our near-IR camera. We needed both parts for a Palomar run starting November 18. The big vendor quoted us six weeks. Arroyo quoted 21 days and got both parts to us in nine, including black anodizing. That gave us time to do a proper fit test before the run instead of finding out at the last minute whether everything went together.\n\nThe thing that really sold me on Arroyo was that they actually read the drawing. Tiff noticed that I’d labeled the bolt circle 4.125 on a sheet where everything else was in millimeters. That was my mistake. I’d copied the dimension from an older camera drawing and left off the inch units. Ruben emailed me before they cut the plate to check that I meant 4.125 inches, or about 104.8 mm. If they’d just followed the drawing as written, the screws would have landed inside the bore. I was grateful they asked instead of guessing, especially when I was the one asking them to move fast.\n\nOnce the parts were back from anodizing and had passed inspection, Ruben drove them over to Robinson himself, at no charge. I was so relieved when he showed up that I nearly hugged him. And then on Monday everything just fit. All eight screws went in without forcing anything, and we measured less than 0.01 mm of flatness variation across the plate face on the dial indicator. The baffle threaded in smoothly, and the anodizing was even with no bare spots. We took a 300-second dark frame with the lab lights on and saw no difference from the closed-dewar test. No sign of a light leak, which was exactly what we needed to see.\n\nI’d use Arroyo again, and I’d like Purchasing to put them on the preferred vendor list. For other labs deciding where to send a one-off instrument part, the nine-day turnaround was great, but I’d go back even without a deadline. They caught a mistake that would have made the plate unusable, asked a clear question while there was still time to fix it, and delivered two finished parts that worked the first time we put them on the camera. That’s worth five stars to me.",
+  "words": 382,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2763083279132843,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.11502650380134583,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 3.203125,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 5.960979461669922,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 18.5,
+    "effort": "low",
+    "output_tokens": 507,
+    "input_tokens": 20649
+  }
+}

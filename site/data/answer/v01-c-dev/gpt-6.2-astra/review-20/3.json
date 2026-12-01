@@ -1,0 +1,79 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "review-20",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "checks",
+  "reason": "formatting",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "**Sunbelt Charter Coaches: only two of four coaches showed up for our Nov. 5 dinner**\n\nFor anyone booking CES transportation, I’d hold off on using Sunbelt Charter Coaches for a large group until they fix their dispatch process. They’d done a good job on two small airport runs for me last spring, which is why I booked them for this dinner.\n\nWe booked four coaches for 220 guests, with a 6:15 p.m. hotel pickup on Thursday, Nov. 5, for a 7 p.m. client dinner at a ranch venue in Henderson. Sunbelt confirmed all four coaches in writing twice, most recently on Tuesday, Nov. 3. We paid $8,400 in full: half in September and the balance seven days before the event.\n\nOnly two coaches showed up. The first arrived at 7:10 p.m., 55 minutes late. The driver told me he’d been assigned the job at 5 p.m. The second coach broke down on the 215. Guests spent about 40 minutes on the shoulder with no working AC.\n\nI put 60 guests into Ubers and Lyfts at a cost of about $1,900 on my company card. Dinner started at 8:40 p.m., and the caterer charged us overtime. My client is now reviewing whether to keep us for their March event.\n\nI can forgive a late bus. What I can’t accept is being left to arrange transportation for 60 people without a backup plan or a clear update from dispatch. I’ve asked Sunbelt to refund the two coaches that never arrived and cover the rideshares. My calls to the office have gone to voicemail since Friday, and I’m still waiting for a response.",
+  "words": 270,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "format",
+        "kind": "formatting",
+        "detail": "not allowed in review: bold"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.4444996416568756,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.9990923404693604,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 3.4375,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -2.154219150543213,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 11.7,
+    "effort": "low",
+    "output_tokens": 355,
+    "input_tokens": 14316
+  }
+}

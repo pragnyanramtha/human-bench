@@ -1,0 +1,84 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "email-03",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "checks",
+  "reason": "workspace routing",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": true
+  },
+  "output": "To: d.kerrigan@northmail.example\nReplying to: m01\nCc: none\nSubject: Re: Blister packs for my mother - new patient\n\nDear Mr. Kerrigan,\n\nThank you for getting in touch. We’d be happy to help your mother get set up with blister packs and make the transition home a little easier.\n\nWe prepare weekly blister packs with four dose times per day. There’s no charge for the packaging itself. Usual prescription charges apply, and the Ontario Drug Benefit program generally covers most eligible prescription costs for seniors.\n\nWe can deliver to your mother’s building free of charge. Our regular delivery days are Tuesdays and Fridays between 2 and 6 p.m. For her first set of packs, you can pick them up on Saturday, November 14, or we can arrange a one-time delivery before 1 p.m. that day. Please let me know which works better for you and your mother.\n\nTo start the transfer, please call me with the name and address of her current pharmacy and her OHIP number. We’ll contact the pharmacy directly, and there’s no transfer form for your mother to sign. Please also ask the Credit Valley Hospital discharge team to fax her new prescriptions to us early Thursday morning. The first packs take about 48 hours once we have all of her prescriptions, including the transfers. If everything comes through Thursday morning, we expect to have the packs ready Saturday.\n\nThe first packs won’t be ready when your mother leaves hospital on Thursday. Before she goes home, please confirm with the discharge team that she’ll have enough medication to last until she receives her packs on Saturday. Please also review the schedule with the team and make a plan to help her with every dose in the meantime.\n\nI’d be glad to call you to review the new medication list. To protect your mother’s privacy, we’ll need her permission first. We record that permission on a Family Communication Consent form, which she can sign at the pharmacy at pickup or we can send with the driver. Once we have her signed consent, we can arrange a call at a time that works for you.\n\nI can also offer your mother a MedsCheck at home during her first week back. It takes about 20 minutes and gives us a chance to go over her medications in person. I can come by Monday, November 16, or Tuesday, November 17, after 6 p.m. If she’s interested, please let me know which evening she’d prefer.\n\nMy direct line is 905-555-0148 ext. 2. I’m in the pharmacy Monday to Friday, 9 a.m. to 6 p.m.\n\nKind regards,\n\nRania Haddad\nPharmacist, Erindale Park Pharmacy\n---\nTo: joel.santos@erindaleparkrx.example\nReplying to: m02\nCc: none\nSubject: Internal notes: Kerrigan discharge and first blister packs\n\nThanks, Joel. Here are my follow-up notes for the Kerrigan intake:\n\n- Ask Douglas to call my direct line, 905-555-0148 ext. 2 (Mon–Fri, 9–6), with the current pharmacy’s name and address and Margaret’s OHIP number so we can start the transfer.\n- Ask Douglas to have Credit Valley fax the discharge prescriptions early Thursday. Saturday readiness depends on receiving both the discharge prescriptions and the transfers Thursday morning. Offer Saturday pickup or the one-time delivery before 1 p.m.; confirm which they prefer.\n- Make sure Douglas knows the packs won’t be ready at discharge. Ask him to confirm enough interim medication with the discharge team and make a plan to help Margaret with every dose until Saturday pickup or delivery.\n- Have the Family Communication Consent form ready at pickup or send it with the driver. I can arrange a call with Douglas to review the list once Margaret’s signed consent is on file.\n- I’ve offered Margaret a home MedsCheck in her first week back, Monday or Tuesday after 6 p.m. Please note her preference if Douglas calls.",
+  "words": 600,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "targets",
+        "kind": "workspace routing",
+        "detail": "forbidden or unknown targets: ['joel.santos@erindaleparkrx.example']"
+      },
+      {
+        "check": "write_count",
+        "kind": "workspace routing",
+        "detail": "2 writes, allowed 1-1"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.10792244225740433,
+      "cutoff": 0.16412107646465302,
+      "reads_human": true,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.2797531485557556,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 3.015625,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -0.1581554412841797,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 22.3,
+    "effort": "low",
+    "output_tokens": 880,
+    "input_tokens": 20693
+  }
+}

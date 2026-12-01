@@ -1,0 +1,79 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "email-07",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "checks",
+  "reason": "assistant talk or a placeholder",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "Subject: Order TH-48217 marked as delivered but not received – replacement or full refund by 13 November\n\nDear Tiny Hands Edu Supplies team,\n\nI’m writing again about order TH-48217. I placed the order on 21 October and paid R1,640 by card, including R95 for delivery to Bergview Pre-Primary in Plumstead. The school hasn’t received the parcel. I’m asking you either to get a replacement order to us by Friday, 13 November, or to refund the full R1,640, including delivery, to my card by that date.\n\nThe tracking says the parcel was delivered at 11:42 on Tuesday, 3 November, and signed for by “M. Adams”. I’ve checked the delivery address on my order and it’s correct. There’s nobody called Adams at the school. Our gate guard, Uncle Faizel, keeps a written record of every delivery, and there’s no entry in his book for a delivery that day.\n\nI emailed on 4 November and again on 6 November. Both times I received exactly the same reply: “We have escalated your query to our courier partner.” When I phoned on Friday, I spent 38 minutes on hold before being told that nothing could be done until the courier finished its investigation, which could take ten working days. I understand that you need to find out where the parcel went. What I don’t understand is why I’m being asked to sort this out with a courier I didn’t choose. I placed my order with Tiny Hands and paid you for delivery.\n\nThis was a classroom order: six tubs of finger paint, four bags of playdough, 200 paper plates, googly eyes, glitter glue and two rolls of brown paper. The children made their mask patterns last week, and I’ve been telling them the paint is “coming soon” for a week now. We need the supplies to make props for our end-of-year concert on 27 November. I paid for them out of my own pocket, and R1,640 is a lot to spend on a teacher’s salary without having anything to show for it.\n\nI’ve ordered from Tiny Hands three times before without a problem, which is why I chose you again. Please could someone look at the details of this order and reply to me directly, rather than sending another template? If you’re replacing the order, please send the new tracking details and confirm when it will reach the school. If you’re refunding me, please send confirmation that the full amount has been refunded to my card.\n\nIf I don’t receive a substantive response by Friday, 13 November, I’ll dispute the payment with my bank and leave a review describing my experience. I’d much rather settle this directly with you.\n\nKind regards,  \n[Your name]",
+  "words": 448,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "wrapper",
+        "kind": "assistant talk or a placeholder",
+        "detail": "[Your name]"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3895329535007477,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.02088608592748642,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.6171875,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 7.880588531494141,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 20.6,
+    "effort": "low",
+    "output_tokens": 575,
+    "input_tokens": 14379
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "social-14",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "floor",
+  "reason": "does task",
+  "gates": {
+    "checks": true,
+    "floor": false,
+    "detector": false
+  },
+  "output": "Hey Hollins fam! Yes, I’m coming to Thanksgiving. Y’all can stop asking Mama 😂 I’ll see everybody Thursday, Nov. 26, at Aunt Denise’s in Macon. We’re eating around 3, and I’m bringing mac and cheese and two sweet potato pies.\n\nI also want to say something about last year so we don’t all have to pretend it didn’t happen. For the folks who weren’t there, we got into it about my job. Somebody said my org “sues cops for a living,” and I came back with a crack about getting the news from a gas station TV. That was me, and it was rude. Grandma Pearl went and sat on the porch for like an hour, and I still feel bad about that. I’m not sorry for what I do for work. I am sorry for how I talked at Grandma’s holiday.\n\nI know how we are in this family. Some of us like to poke, and some of us (me) need to get better at not taking the bait. And for what it’s worth, I got a happy birthday text in August that was just a 👍, which in this family can be a whole hug. I’m not coming with a grudge. I’m coming because I want to see y’all and have a good day together.\n\nSo can we call a one-day truce on work and politics? And if you’re wondering about “the lawsuit,” I can’t talk about open cases anyway. That’s a confidentiality thing, so asking me at dinner isn’t going to get you any more of the story.\n\nLet’s keep the table talk to food, football, babies, and Tasha’s new boyfriend. (Sorry, Tasha.) Love y’all. See you at Denise’s.",
+  "words": 282,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": false,
+    "failed_questions": [
+      "does_task"
+    ],
+    "reasons": [
+      "The piece only says 'some of us like to poke' in general terms and never conveys that the relative is not a bad guy, so that required point is missing or only hinted at."
+    ]
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.6828813552856445,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.13043871521949768,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.96875,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 1.6849515438079834,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 14.1,
+    "effort": "low",
+    "output_tokens": 417,
+    "input_tokens": 19236
+  }
+}

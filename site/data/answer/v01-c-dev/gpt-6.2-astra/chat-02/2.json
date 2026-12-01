@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "chat-02",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.19, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: #maintenance\nReplying to: [s03]\nCc: none\nSubject: none\n\nDana, yes, you can do Sea Wren in an afternoon. I’d allow two or three hours with a helper the first time. $465 is a fair yard price for the engine and the water system, but you’ve already done the oil change, and that’s a good start.\n\nHector’s right that it’s doable. One correction before you buy supplies: don’t run green automotive antifreeze through the raw-water side. The ethylene glycol in it is toxic, and it isn’t rated for that job. Get pink propylene glycol RV/marine antifreeze labeled for engine winterizing and potable-water plumbing. Figure roughly two gallons for the engine and another two or three for the plumbing, about $6 a gallon at West Marine or Walmart. Those are shopping estimates, not a stopping point. Check the winterizing directions and buy enough to finish and verify both systems.\n\n1. Check the engine coolant while the engine is cold. The “F” in 3GM30F means freshwater cooled. There are two separate circuits: the coolant stays in the engine, and the raw water goes through the heat exchanger and out the exhaust. The coolant side just needs a strength check with a hydrometer suited to your coolant. A sound 50/50 mix should cover about −20°F; go by the reading, not the assumption.\n\n2. Before you start the engine, rig a way to catch the exhaust discharge without blocking the outlet. Put your helper in charge of watching the flow and the collection. With normal cooling water flowing and the seacock open, warm the engine, shut it down and change the oil and filter while warm. Top up the fuel tank, add diesel stabilizer at the label dose, then run for ten minutes to get treated fuel through the system. Check the new filter for leaks and shut down.\n\n3. Now do the raw-water side. Close the intake seacock and set up the strainer to feed the pump from your antifreeze supply. Have the pink ready and the pump wet before restarting. Follow Yanmar’s and the antifreeze maker’s winterizing directions at idle. If you lose flow or need to change jugs, stop the engine before the pump sucks air. Pink at the exhaust tells you the antifreeze got there, not how much the water left in the system diluted it. Test a sample of the discharge as the antifreeze maker directs and verify the required winter protection. Then shut down, leave the seacock closed and tag it for spring. With the engine off you can pull and inspect the impeller if you like. Keep a spare aboard.\n\n4. For the domestic water, switch the water-heater breaker off first. Drain the freshwater tank and the heater, then set the heater bypass behind the companionway steps. Otherwise you’ll spend six gallons of pink filling a heater you meant to bypass. Leave the breaker off until the heater is full again in spring. Follow the plumbing and antifreeze directions to draw pink through the pump and each hot and cold outlet, including the shower. Catch the discharge at each outlet and verify protection there, too. Take all the collected discharge for proper disposal ashore. Neither green nor pink belongs in the river.\n\nThat Christmas freeze a few years back cracked exhaust elbows or strainers on three boats on C dock. All three had skipped or hurried the raw-water side. That’s the part I’d take my time on. I can come down Saturday morning if you’d like a second set of hands.",
+  "words": 575,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.19202470779418945,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.07004570215940475,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.314453125,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 4.350663661956787,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 59.6,
+    "effort": "low",
+    "output_tokens": 730,
+    "input_tokens": 15473
+  }
+}

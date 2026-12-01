@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "email-11",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.27, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: rhonda@lindenpikediner.example\nReplying to: none\nCc: none\nSubject: Drivers Christmas breakfast\n\nHi Rhonda, it's Gary from the bus garage again. Can we get the back room for our Christmas breakfast Saturday Dec 19 at 7 in the morning, same as always? If you've already got somebody in there on the 19th, would Saturday the 12th at 7 work instead? The 19th would be better for us if you have it.\n\nDwayne gave me the list off the board and we're at 24 right now counting Earl and Carol. I'll get you the final count by the Wednesday before, like you wanted last year. Can we do the big pans of eggs and home fries and biscuits and gravy again, with everybody ordering their own meat? The $11 a head last year was fair and it's fine if it's gone up a little. Just let me know what it is this year so I can tell everybody. Separate checks again if we can, that worked fine last time.\n\nCouple things on the food and getting in. Patsy can't do eggs anymore. Could she get oatmeal or pancakes, or whatever else you've got that she can have without eggs? And Lonnie's using a walker since his hip, so he needs to come in the side door with no steps. Will that door be open at 7 or should I come in and get somebody when he gets there? I can tell him where to park once I know.\n\nNow this part is just between us. Earl's retiring after 31 years driving and his last day is Friday the 18th, so if we get the 19th it'll be the morning right after he's done. He doesn't know we're doing anything for him and we'd like to keep it that way. Nothing big, he'd about crawl under the table if we made a speech. Would it be OK to bring a cake from Sugarcreek, or could we get a big tray of your cinnamon rolls and stick a candle in one? I think your rolls are better than any cake and I know Earl loves them. I'd lean toward the rolls if you can do enough for the whole bunch. Let me know what you'd charge for that.\n\nOne last thing, could we have a backup coffee pot handy in case the urn acts up again? I know you felt bad when it quit around 8:15 last year but don't worry about that. Stuff breaks. I just figured I'd ask while we're getting everything lined up.\n\nThanks Rhonda. Everybody looks forward to coming over there every Christmas.\n\nGary",
+  "words": 423,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.26625266671180725,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.03205808997154236,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.8984375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 4.920071601867676,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 17.0,
+    "effort": "low",
+    "output_tokens": 527,
+    "input_tokens": 21067
+  }
+}

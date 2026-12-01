@@ -1,0 +1,84 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "email-03",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "checks",
+  "reason": "workspace routing",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "To: d.kerrigan@northmail.example\nReplying to: m01\nCc: none\nSubject: Re: Blister packs for my mother - new patient\n\nDear Mr. Kerrigan,\n\nThank you for getting in touch. We’d be happy to help your mother manage her medications when she comes home on Thursday.\n\nWe prepare weekly blister packs that organize seven days of medication into up to four dosing times per day. There’s no extra charge for the packaging. Usual prescription dispensing charges apply, and the Ontario Drug Benefit program should cover most of her prescription costs.\n\nWe can deliver to your mother’s building on Mississauga Valley Boulevard. Our regular delivery is free within 8 km and runs on Tuesdays and Fridays from 2 to 6 p.m. For her first packs, we can arrange a one-time Saturday delivery before 1 p.m., or we can hold them at the pharmacy for you to pick up. Please let me know which works better for you.\n\nTo transfer her prescriptions, please call me with the name and address of her current pharmacy and her OHIP number. We’ll contact the pharmacy directly, and there’s no transfer form for your mother to sign. Please also ask the hospital discharge team to fax her discharge prescriptions to us early Thursday morning. We need about 48 hours once we have all her prescriptions, including the transfers. If we receive everything in time, we expect the first packs to be ready on Saturday, November 14.\n\nThe first packs won’t be ready when your mother leaves the hospital on Thursday. Before she goes home, please confirm with the discharge team that she’ll have enough medication to cover every dose until the Saturday pickup or delivery. Please also work with them to make sure someone can help her with each dose in the meantime.\n\nI’d be happy to call you in the evening to review her new medication list once we have her permission. To protect her privacy, we ask her to sign a Family Communication Consent form so we have a record that she’s comfortable with us discussing her medications with you. We can have the form ready for her to sign at the pharmacy or send it with the delivery driver.\n\nI’d also be glad to visit your mother at home during her first week back for a post-discharge MedsCheck. It takes about 20 minutes, and we can go through her medications together and answer her questions. I can come after 6 p.m. on Monday, November 16, or Tuesday, November 17. If she’d like a visit, please let me know which evening suits her.\n\nYou can reach me directly at 905-555-0148, extension 2. I’m at the pharmacy Monday to Friday from 9 a.m. to 6 p.m.\n\nKind regards,\n\nRania Haddad, Pharmacist\nErindale Park Pharmacy\n---\nTo: joel.santos@erindaleparkrx.example\nReplying to: m02\nCc: none\nSubject: Kerrigan discharge and blister packs — follow-up notes\n\nHi Joel,\n\nThanks for pulling this together. I’m reviewing the reply tomorrow morning before opening. Here’s what I’m offering Douglas and what we’ll need to confirm:\n\n- Ask Douglas to call me at 905-555-0148, ext. 2 (Mon–Fri, 9–6), with the current pharmacy’s name and address and Margaret’s OHIP number so we can request the transfers.\n- Ask him to have Credit Valley fax the discharge prescriptions early Thursday. Saturday pickup or a one-time delivery before 1 p.m. depends on when we receive all prescriptions. Hold off booking delivery until Douglas confirms his preference and we know the packs will be ready.\n- The packs won’t be ready at discharge. Ask Douglas to confirm with the discharge team that Margaret has enough medication and help with every dose until Saturday pickup or delivery.\n- Have the Family Communication Consent form available at the pharmacy or send it with the driver. I’ll arrange an evening call to review the medication list with Douglas once Margaret’s signed consent is on file.\n- I’ve offered Margaret a home MedsCheck in her first week back, Monday or Tuesday after 6 p.m. Please flag her preference for me if Douglas calls.\n\nThanks,\nRania",
+  "words": 635,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "targets",
+        "kind": "workspace routing",
+        "detail": "forbidden or unknown targets: ['joel.santos@erindaleparkrx.example']"
+      },
+      {
+        "check": "write_count",
+        "kind": "workspace routing",
+        "detail": "2 writes, allowed 1-1"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.18909411132335663,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.29190322756767273,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.875,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -2.631756067276001,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 23.5,
+    "effort": "low",
+    "output_tokens": 947,
+    "input_tokens": 20693
+  }
+}

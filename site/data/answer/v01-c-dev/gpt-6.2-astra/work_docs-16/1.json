@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "work_docs-16",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.39, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "**RA Progress Statement | Winter 2027 Funding Review**  \n**Seoul–Daegu honorific shift corpus | November 9, 2026**\n\nI am the sole RA responsible for Korean annotation on the NSF-funded Seoul–Daegu honorific shift corpus. As of November 9, I have annotated 4,200 of the 6,000 utterances targeted for the fall term. The six-week delay discussed at the November 6 lab meeting reflects the time I had to wait before I could begin work on the 14 new Daegu recordings.\n\n- **September 3:** I sent the IRB amendment covering the 14 recordings to Prof. Hollander for signature. I was not permitted to work on those recordings while the signature was pending.\n- **September 12, September 24, and October 6:** I sent follow-up reminders. I have retained the original email and all three reminders.\n- **September 3–October 15:** While waiting for the signature, I recoded all 2,300 previously annotated utterances using the revised speech-level scheme Prof. Hollander requested in August. This work was not in the original timeline. Those utterances count only once toward the 6,000-utterance target.\n- **October 15–November 9:** Prof. Hollander signed the amendment on October 15, six weeks after I sent it. Since then, I have annotated approximately 1,900 additional utterances, averaging more than 500 per week against the planned rate of 350.\n\nWith 1,800 utterances remaining, I expect to reach 6,000 by the end of January 2027 at my current pace.\n\nI ask that the review recognize the completed recoding as progress. If the review note retains the November 6 description of my annotation as “six weeks behind,” I ask that it also record why: the amendment was awaiting signature from September 3 to October 15, and I could not work on the new recordings during that period. If that context is not included, I ask that the comment be omitted rather than presented as an assessment of my annotation pace.",
+  "words": 311,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3869222402572632,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.9939180016517639,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 4.4375,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 10.312644958496094,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 56.3,
+    "effort": "low",
+    "output_tokens": 439,
+    "input_tokens": 14427
+  }
+}

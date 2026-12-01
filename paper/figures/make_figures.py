@@ -64,6 +64,7 @@ OUTCOMES = (("failed task checks", CHECKS, INK), ("failed quality review", QUALI
 DISPLAY = {
     "claude-fable-5-2": "Claude Fable 5.2", "claude-opus-5-5": "Claude Opus 5.5",
     "claude-sonnet-5-5": "Claude Sonnet 5.5", "claude-haiku-5-5": "Claude Haiku 5.5",
+    "gpt-6.2-sol": "GPT-6.2 Sol", "gpt-6.2-astra": "GPT-6.2 Astra",
     "gpt-6.1-sol": "GPT-6.1 Sol", "gpt-6.1-terra": "GPT-6.1 Terra",
     "gpt-6-astra": "GPT-6 Astra", "gpt-6-luna": "GPT-6 Luna",
     "deepseek-v4p1-flash-1017": "DeepSeek V4.1 Flash", "kimi-k3p1-pro": "Kimi K3.1 Pro",

@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "email-11",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.21, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: rhonda@lindenpikediner.example\nReplying to: none\nCc: none\nSubject: drivers christmas breakfast\n\nHi Rhonda, its Gary from the bus garage again. Can we get the back room at 7am Saturday Dec 19 for our Christmas breakfast, same as always? If the 19th is already taken would Saturday the 12th at 7 work? Dwayne sent me the list and we're at 24 right now counting Earl and Carol. I'll get you the final count by the Wednesday before like you wanted last year, so the 16th if we get the 19th or the 9th if we end up doing the 12th.\n\nCan we do the same breakfast as last time, eggs and home fries and biscuits and gravy in the big pans and everybody orders their own meat? The $11 a head last year was fair and its fine if its gone up a little, just let me know what it is now. Can we do separate checks again too? That worked fine last year. Patsy can't do eggs anymore. Could she get oatmeal or pancakes instead, or whatever you've got that doesn't have eggs in it? Let me know what works for you and I'll tell her.\n\nLonnie's on a walker since his hip and he needs to come in without doing any steps. Can we still use that side door with no steps that morning? If it isn't usually open at 7 just tell me what you want us to do and I'll meet him over there.\n\nOne thing to keep between us, we're trying to do a little something for Earl without him finding out. He's been driving 31 years and his last day is Friday the 18th, so if we get the 19th it'll be the morning after. Carol says he'd be embarrassed if we made a big speech so we're not doing all that. Could we bring in a cake from Sugarcreek, or could you do a big tray of your cinnamon rolls and stick a candle in one? I'd rather do the rolls myself. They're better than any cake and Earl loves them. Let me know what you'd charge for a tray. If we end up on the 12th we'd still like to do it, just a week early. Please don't let on to Earl if he comes in before then.\n\nAnd could we have a backup coffee pot handy this time? I know you felt bad when the urn quit around 8:15 last year, but those things happen. I remember you said you'd have a spare next time so I figured I'd ask while we're getting everything set up.\n\nThanks Rhonda, everybody looks forward to coming back every year.\n\nGary",
+  "words": 434,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.20839063823223114,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.017158817499876022,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.8984375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 6.610116958618164,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 16.9,
+    "effort": "low",
+    "output_tokens": 543,
+    "input_tokens": 21067
+  }
+}

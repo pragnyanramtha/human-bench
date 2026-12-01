@@ -1,0 +1,82 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "email-19",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "floor",
+  "reason": "does task",
+  "gates": {
+    "checks": true,
+    "floor": false,
+    "detector": false
+  },
+  "output": "Beth love,\n\nJust replying to you, not the group. I’ve just landed off a Lagos, so bear with me if this comes out a bit backwards. I get why you don’t fancy a whole weekend in the cottage. Things were said on both sides at Lowri’s 40th in November, and that reply this morning can’t have felt great. I’ve a feeling she’s sorry about how it all went, even if she’s too stubborn to say it. But I’m not asking you to sort things out with her or pretend everything’s fine.\n\nWould you think about coming down just for the meal on Saturday? Give Friday at the cottage and the paddleboarding a miss. You’d only need to be in Tenby for six on the 13th. It’s about two and a half hours on the train from Cardiff Central, and I’ll pick you up at the station. I’ve got the twin room, so you can kip in with me. We can get ready together and head over to Caffi Harbwr for half seven.\n\nNia rang me in tears last week asking if I thought you were still coming. She doesn’t know you’ve pulled out yet. I’m only telling you because you said you wouldn’t be welcome, and I know for a fact she wants you there. I remember you sitting with her in the Heath every night when her mam was bad in 2019. There’s a reason it’s you she’s asked to do the reading at Margam on 17th April.\n\nI swapped my Orlando with Kerry from work to get this weekend off, and you know how much I wanted that night stop. The bit I was looking forward to was sitting round the table with you and Nia. I’d hate for you to miss that and wish afterwards you’d come, even just for tea.\n\nHave a think when you’ve had a bit of space, and hang on before you send Lowri the £85. No need to answer me today.\n\nSiân xx",
+  "words": 331,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": false,
+    "failed_questions": [
+      "does_task"
+    ],
+    "reasons": [
+      "Never says Nia will remember who wasn't there, and doesn't say Bethan is stubborn like Lowri (only Lowri is called stubborn), so two required points are missing."
+    ]
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.22148750722408295,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.1718149036169052,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -2.21875,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 3.542198419570923,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 20.7,
+    "effort": "low",
+    "output_tokens": 412,
+    "input_tokens": 14800
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "email-17",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.36, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Subject: Re: Our plan for next year\n\nDear Amma, Appa, Kiran, Divya and all,\n\nAmma and Appa, I’m genuinely thrilled you’re coming. I don’t want that to get lost in the logistics. Anika has already laminated a welcome timetable, which includes “Paati teaches us rasam, Tuesdays.” Apparently nobody thought to ask Paati about her availability.\n\nKiran, you’re right. I should have spoken to you before I started the visa paperwork. The agent needed my sponsor letter and bank statements, so I got on with those, but that was exactly when I should have looped you in. I’m sorry you found out when it already looked like everything was settled. I don’t think you’re trying to spoil anything, and I’m glad you said what was worrying you.\n\nThe idea first came up on the phone in August, when Rohan showed Appa the vegetable patch on video and Appa said, “I could grow drumsticks there.” That was the first I’d heard of it. The plan now is to come in the first week of April and head back by the end of September 2027. The long-term UK visitor visa allows up to six months per visit, but that’s a limit, not a commitment to stay the whole six months.\n\nOn Appa’s heart, you’re right that we can’t assume hospital treatment will be free for visitors. I’ve got a travel insurance quote for about £640 each for the six months, with pre-existing cardiac cover. The agent says it covers Appa’s stent, but before we buy it I’ll get that confirmed in writing and check what the policy would actually pay for if Appa needed emergency treatment or admission, and what the exclusions are. Dr. Prakash has agreed to review Appa in March before they fly and do a video consult in July. Appa, if you’re happy for him to, he’s also willing to share his notes with me so we have them to hand. If anything urgent happens, we’ll call 999 rather than wait to speak to anyone. Leicester Royal is about 15 minutes away, and I know half the cardiology team there, but that’s no substitute for having the cover and follow-up sorted.\n\nAnd six months away is a long time, especially when, as you say, Amma hasn’t been away for more than six weeks since Paati died. Amma, the annexe at the back is finished now. It’s all on the ground floor, no steps, and you’ll have your own shower with a grab rail. But having your own space here isn’t the same as being at home. The return ticket is flexible, so if six weeks turns out to be enough, or you want to go back at any point, we can change it. You don’t have to decide that now.\n\nI hadn’t taken the Pune plans for Ganesh Chaturthi into account. One option is for Amma and Appa to fly to Pune from here in September and finish the trip with you. Or if you’d all rather come here in August, I’d love to have you and I’ll cover the flights for the Pune gang. We can talk about what people actually want to do before anyone books anything.\n\nCould we all get on a video call this Sunday at 4 pm UK time / 9.30 pm India time? I’d much rather we talked it through together, and heard what Amma and Appa want, than tried to settle it all by email.\n\nLove,  \nMeera",
+  "words": 574,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.35614457726478577,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.3306910991668701,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.125,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 8.282456398010254,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 22.9,
+    "effort": "low",
+    "output_tokens": 774,
+    "input_tokens": 39871
+  }
+}

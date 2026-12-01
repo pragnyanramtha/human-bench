@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "email-20",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.36, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: Priya Menon <priya.menon@routewell.example>  \nSubject: RE: FW: Security questionnaire discrepancy - Brazos Freight / Routewell\n\nPriya,\n\nThanks for telling me what happened. I’ll handle Greg before his 4pm. I’ll tell him how the old language got into Q14 and what we’re doing to correct it. I’m not going to make you the whole explanation when nobody owns the library we ask you to pull answers from.\n\nI won’t pretend I didn’t have a moment when I saw Dana’s email. We’ve been on Brazos since February, and at $186k ARR for three years, it’s my biggest deal of the year. I’ve already told my wife we’d finally take that Big Bend trip off the commission. That’s me getting ahead of myself, not something you need to carry. When I think about your work on Brazos, I think about that night in September when the route import broke and you stayed on until 9 rebuilding their demo environment. One copy-paste mistake doesn’t erase that. Please don’t beat yourself up.\n\nYes, please rewrite Q14 tonight and send it to me first, not Dana. Let’s say it plainly: our SOC 2 Type I report was issued in April. We don’t have a Type II report yet. The audit window closes Jan 31, and the report is expected by March. I’ll review it with you before anything goes back to Brazos.\n\nI talked to Marcus. He can meet with Dana and her legal team Thursday at 2, and I’d like you on that call with us. Can you hold the time? Marcus also confirmed we can give them a bridge letter from the auditor. We can offer it and let Dana tell us whether it helps under their policy.\n\nDana’s been strict but fair. I think this is fixable if we’re straight with her and move quickly. We’ll do that together.\n\nJordan",
+  "words": 303,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3560788333415985,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.22548072040081024,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.84765625,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 7.465219020843506,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 16.5,
+    "effort": "low",
+    "output_tokens": 403,
+    "input_tokens": 14789
+  }
+}

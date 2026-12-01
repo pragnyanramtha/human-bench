@@ -1,0 +1,83 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "personal-02",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "floor",
+  "reason": "does task, facts",
+  "gates": {
+    "checks": true,
+    "floor": false,
+    "detector": false
+  },
+  "output": "Dear Kelechi,\n\nYou said if I was serious, I should put it in writing. A proper letter, not a voice note. So here you are, Mr Obi. I’ve gone to the Post Office and everything. I hope you’re on the train when you open this, and I hope the person next to you is wondering who still gets letters that aren’t asking for money.\n\nI’ve been thinking about what you said at my birthday. Nine years at the firm and, according to you, every day is the same spreadsheet. You said it like a joke, but you’ve been making that joke for a while now. And at your birthday you said, “I just want to do something that matters before 40.” I don’t think you were joking then.\n\nI’m not saying quantity surveying doesn’t matter. Somebody has to check those costings, and if it were me there’d be a whole floor missing. But I do think you’re wasting a bit of yourself doing work you’ve stopped caring about. I’ve known you since Unilag, so allow me to be rude for one paragraph. You’re good at what you do. That doesn’t mean you have to keep doing it until they give you a clock.\n\nAnd no, this isn’t just because you got an A in further maths. Well done, sir, we’ve all heard. It’s because I remember you in Moremi before exams, tutoring half the hostel when you had your own work to do. People came back to ask you things they were too embarrassed to ask in class. You never made a big show of how easy it was for you. You just tried another way of explaining it.\n\nLook at my nephew at Christmas. The rest of us were trying to get food on the table and you were moving jollof around on plates to explain fractions. He still talks about it. Not because he’s suddenly passionate about fractions, let’s not get carried away. He talks about it because he got it, and because you made him laugh while he was getting it. You’re patient without being solemn, and you know how to explain something without making the person feel stupid for not knowing it already. Kids notice that. They’ll risk getting an answer wrong in front of you if they know you won’t make them regret opening their mouths.\n\nLast month, one of my Year 11s, Damola, finally got simultaneous equations after three weeks. I’d watched him get halfway through and give up so many times that I could tell when he was about to put his pen down. Then one day he got to the end, looked at his page and shouted, “Is that all??” The whole class clapped. I laughed, partly because I’d been saying yes, that really is all, for three weeks. But mostly because he was so pleased with himself he forgot to pretend he didn’t care. I wish you could have seen him.\n\nNow, before you accuse me of trying to recruit you with one nice story: I cried in the car park twice in my first term in 2019. Not once, twice. I went back in the next morning both times, but I can’t tell you I went in cheerfully. The marking can feel endless. Behaviour some days is wahala, and being funny and patient won’t save every lesson. It got better for me. I got better at knowing what to let go, when to ask for help and how to start again with a class after a rotten Tuesday. But I still have days when I get home and don’t want anybody to ask me a single question, including what I want for dinner.\n\nAt our school in Peckham, we’ve got about 1,100 kids, and two Year 9 maths groups have had a supply teacher since September. That’s not me trying to make those classes your responsibility. You haven’t even agreed to a cup of tea about this. It’s just what made me think of you when you were talking at my birthday. I see those kids every week. I know what it’s worth to have the same person there who remembers what you got stuck on last time and can help you take another run at it. I can picture you doing that.\n\nThe route I wanted you to look at is the salaried one. You’d be paid while you train, it takes a year, and the start is September 2027. You’d take a pay cut in the first year, and I’m not going to wave that away. There’s a pension, there are school holidays, and the pay can go up as you progress, but none of that tells you whether the first-year numbers work for you. Ask for the actual salary and do the sums. Finally, a spreadsheet you might enjoy opening.\n\nAnd if your objection is that you’re 34, abeg. A woman in my department started at 41. You wouldn’t be turning up with nothing. You’d be turning up with nine years of working with people, explaining numbers and keeping a straight face when somebody insists their figures are right. All useful. Especially the straight face.\n\nI meant to get this to you before the training partnership’s open evening in Lewisham on Thursday 19 November. That one’s gone, which serves me right for making such a ceremony of putting it in writing. But the September 2027 start is still what I want you to look into. Will you come with me to their next open evening? I’ll find out when it is. We can ask what the training week actually looks like, what support you get when a class is giving you grief, and what they pay. No signing anything. You don’t even have to tell me what you think on the way home.\n\nIf you go and decide it’s not for you, fair enough. I’d rather you said that after talking to the people who run it than laughed it off because I brought it up at a birthday. I think you’d be good at this, Kelechi. And I think there’d be days when you’d come home tired and still want to tell somebody what happened at work. You haven’t had many of those lately.\n\nText me when you get this. I’m not asking you to buy a stamp.\n\nYour friend",
+  "words": 1054,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": false,
+    "failed_questions": [
+      "does_task",
+      "facts"
+    ],
+    "reasons": [
+      "The letter says the 19 November open evening has already passed and asks Kelechi to attend a later, unspecified one, instead of asking him to come on 19 November as the request says. That also contradicts the stated date."
+    ]
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.45065543055534363,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.3377254009246826,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.474609375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 3.075749635696411,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 45.6,
+    "effort": "low",
+    "output_tokens": 1322,
+    "input_tokens": 19427
+  }
+}

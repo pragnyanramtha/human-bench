@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "forum-16",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.38, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Renee, I’m really sorry your toe hurt and that you had to go to urgent care. Not being able to wear shoes comfortably for a week sounds miserable. You’ve been coming to Lotus Garden for two years, and I don’t want you to think I shrugged this off when you came in. I took it seriously then, and I still do.\n\nWhen you came back on November 2 and showed me your toe, I offered to refund the full $45 for your October 24 deluxe pedicure. I also offered to pay your urgent care copay if you brought in the receipt. I did say no to the $300 cash and a year of free pedicures you asked for. I want to be clear that saying no to that didn’t mean I was taking back my first offer. **The full $45 refund and payment of your urgent care copay with the receipt are still on the table.**\n\nVy told me she remembers you asking her to trim the cuticle a little more and that she said she didn’t want to take off too much. I wasn’t part of that conversation, and I’m not bringing it up to blame you for asking for what you wanted. I also want to clear up what was said about her English. Vy was born here in Houston and speaks English. She’s quiet, especially with people she doesn’t know well, but that’s not the same as not understanding. She’s been licensed for three years.\n\nFor anyone reading who has questions about how we clean our tools: we sterilize our reusable tools in an autoclave and open the sealed pouch in front of each customer. We use a new file and buffer for every customer, and you can take them home afterward. We also put a new plastic liner in the pedicure tub every time. We passed our state inspection in August with no violations, and the report is on the wall at the salon. That doesn’t tell us what caused your toe problem, Renee, but I do want people to know what we do between customers. If the state contacts me, I’ll cooperate.\n\nI opened Lotus Garden in 2007 after working for my aunt. In 19 years here in Houston, this is the first infection complaint I’ve received. That doesn’t make your complaint any less important. It does hurt to read comments saying all salons like mine are dirty, and I hope people won’t judge everyone who does this work that way.\n\nMarisol, thank you for sharing what you’ve seen at the salon and for being kind to both of us. Renee, please call me at the salon or stop by and ask for me. I’d rather sit down and listen than go back and forth here. I hope your toe is doing better.",
+  "words": 468,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3814913332462311,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.22247357666492462,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.234375,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -4.3179192543029785,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 24.3,
+    "effort": "low",
+    "output_tokens": 604,
+    "input_tokens": 19712
+  }
+}

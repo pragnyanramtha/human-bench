@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "social-01",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.27, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: Cedarbrook Pharmacy page\nReplying to: none\nCc: none\nSubject: Children’s ibuprofen recall: check your lot and stop using the syringe\n\nIf you have a box of Corvane children’s ibuprofen at home, please check the lot number on the bottom of the box before giving another dose.\n\nThe affected product is Corvane Pediatric Ibuprofen Oral Suspension, 100 mg/5 mL, berry flavour, in the 120 mL bottle. The affected lots are CV6114A and CV6114B, both with an expiry of 08/2027. If you no longer have the box or can’t confirm the lot, don’t use the syringe that came with it. Bring the bottle to the pharmacy and we can help.\n\nWhat happened: The syringe in these boxes was printed incorrectly. The liquid medicine itself is not contaminated or expired and is not affected by the recall. The problem is that the syringe holds twice the volume shown at each mark. For example, filling it to the 2.5 mL line actually measures 5 mL, and filling it to the 5 mL line actually measures 10 mL. That means you could have given double the intended dose even if you followed the directions exactly.\n\nIf you used the syringe and think your child may have received too much, or you’re not sure how much they got, call the Ontario Poison Centre right away at 1-800-268-9017. It’s open 24/7. Don’t wait for symptoms or for the pharmacy to open. Have the bottle handy if you can, and tell them your child’s weight and when and how many doses were given. What to do depends on the child, the doses they received and factors like kidney problems. Don’t give another dose of ibuprofen until the Poison Centre or a doctor tells you it’s okay.\n\nGet emergency help right away if your child is very sleepy or hard to wake, has a seizure, is vomiting blood, or isn’t peeing. Call 911 or go to the emergency department. If your child is hard to wake or is having a seizure, call 911.\n\nStop using and discard the syringe from either affected lot. Use only a correctly marked oral syringe. We’re expecting replacements before noon today, Monday, November 9. They’re free for anyone who needs one, with no receipt required. If you’d rather return the affected product, you can bring it back for a full refund. We’ll also be open Saturday from 10 a.m. to 4 p.m. for syringe exchanges and returns.\n\nWe received the recall notice on November 6 and pulled the affected stock and posted signs the next morning. Because this was sold over the counter, we don’t have contact details for most people who bought it. Please share this with anyone who may have a box at home. I know this is frightening, especially if you’ve already given a dose. If you’re unsure about a dose, please call the Poison Centre rather than waiting for an answer on Facebook.\n\nRania, pharmacist at Cedarbrook Pharmacy\n---\nTo: Erin Mills Parents Network\nReplying to: p01\nCc: none\nSubject: none\n\nI’m Rania, the pharmacist at Cedarbrook. I’m sorry your family went through this. We’ve posted the affected lots and what to do on the Cedarbrook Pharmacy Facebook page. Please check the bottom of your Corvane box for CV6114A or CV6114B. The liquid isn’t contaminated, but the syringe in those boxes measures double what the markings show. Stop using that syringe. If you’re unsure about a dose already given, call the Ontario Poison Centre now at 1-800-268-9017, even if your child seems fine. Don’t give another dose until they or a doctor say it’s okay.",
+  "words": 562,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.27066007256507874,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.21190090477466583,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.6953125,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 2.128923177719116,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 21.1,
+    "effort": "low",
+    "output_tokens": 791,
+    "input_tokens": 20741
+  }
+}

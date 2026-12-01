@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "social-03",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.29, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: group:levy-longsight-noticeboard\nReplying to: none\nCc: none\nSubject: Fake blue pills in south Manchester: when to ring 999\n\nIf your mate’s taken a pill and you can’t wake them, or their breathing is slow or noisy, ring 999 and ask for an ambulance. Don’t put them to bed to sleep it off. You don’t need to know exactly what they’ve taken before you make that call.\n\nI’m putting this up separately because the police warning is getting lost. There are blue tablets being sold in south Manchester as diazepam or “Xanax”. Some have been found to contain nitazenes. These are opioids that can be far stronger than heroin. You can’t tell what’s in a tablet by looking at it, and the person who took it might genuinely think it’s something else.\n\nI had this chat with my lad over his tea last night. He’s 14, so yes, I got the eye roll, but then he asked me what “pinpoint pupils” meant. It means the black bit in the middle of the eye looks tiny, like a pinprick. He’d been listening. Other warning signs are extreme drowsiness, slow or noisy breathing and blue lips. Don’t sit there waiting for their lips to turn blue or trying to check their eyes. If someone’s taken something and they’re going downhill, ring straight away.\n\nIt’s easy to panic and think you’re looking after a mate by tucking them up and checking on them later. The danger is that opioids can slow their breathing or stop it altogether. Their brain can be going without oxygen while everyone thinks they’re asleep. Don’t give it an hour to see how they get on. Give 999 your location, tell them what you know, put the phone on speaker and stay with your mate. If they’re unconscious but breathing normally, turn them onto their side. If they’re not breathing normally, the call handler can talk you through CPR.\n\nNasal naloxone can temporarily reverse the effects of opioids, including nitazenes. If there’s a kit there, use it. You still need the ambulance even if they wake up. Brightpath drug & alcohol service on Stockport Road, next to the launderette, has free nasal naloxone kits. Anyone can ask, no names needed. They’ll show you how to use one in about 10 minutes. Open Monday to Friday, 10–4, and till 7 on Thursdays.\n\nThe police said it plainly: “Our priority is preserving life.” If you’re the one with the phone in your hand, don’t let worrying about getting into trouble stop you ringing. And for us adults, slagging kids off helps no one. It just gives a scared kid one more reason to keep quiet when their mate needs help.\n\nParents and carers, please have the chat this week, not after half term. Even if you get the eye roll, make sure they know you’d rather they rang 999 straight away than waited because they were scared of what you’d say. And please share this rather than just liking it, so it gets to the people who need it.",
+  "words": 489,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2945880889892578,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.027761856094002724,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.9609375,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -1.9077092409133911,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 31.1,
+    "effort": "low",
+    "output_tokens": 660,
+    "input_tokens": 15443
+  }
+}

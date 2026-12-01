@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "forum-05",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.26, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: help/t-2291\nReplying to: p02\nCc: none\nSubject: PR #812 changed the default wavelength frame in 2.5.0\n\nPlease reopen this thread. I did read the changelog. The entry for PR #812 says “Refactor LineList and spectral frame handling.” What the diff shows, and the changelog doesn’t say, is that the default for wave_frame in LineList changed from 'air' to 'vacuum'. That changes the fit even if you don’t touch your config.\n\nMy spectra are calibrated in air. In 2.5.0, leaving wave_frame unset means those same spectra are fitted against vacuum rest wavelengths. At H-alpha, the vacuum rest wavelength is about 1.00028 times the air value. That gives a lower inferred redshift, which matches both the direction and the size of the offset I reported (about 83 km/s).\n\nFor anyone finding this thread with air-calibrated optical spectra: use LineList(..., wave_frame='air') to keep the 2.4.3 behavior. That fixed it for me.\n\nI’m frustrated that this was marked solved as a likely calibration problem. I spent two days re-reducing the arc lamps for 40 spectra when there was nothing wrong with the calibration. Identical fits on your data don’t rule out a change on mine: a setup that already specifies vacuum, for example, wouldn’t test what happens when the frame is left unset. m_okonkwo also reported a possible offset on long-slit data. I don’t know whether it has the same cause, but the workaround gives them something specific to check.\n\nCould a maintainer add a line to CHANGES.md saying “LineList now defaults to vacuum rest wavelengths; for air-calibrated spectra, set wave_frame='air' explicitly”? A warning when wave_frame is omitted would also help people catch this before they start recalibrating.",
+  "words": 258,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2559463381767273,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.2835368812084198,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 3.734375,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -1.4203226566314697,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 43.1,
+    "effort": "low",
+    "output_tokens": 402,
+    "input_tokens": 15458
+  }
+}

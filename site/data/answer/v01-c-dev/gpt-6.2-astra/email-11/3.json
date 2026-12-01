@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "email-11",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.18, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: rhonda@lindenpikediner.example\nReplying to: none\nCc: none\nSubject: drivers christmas breakfast Dec 19\n\nHi Rhonda its Gary from the bus garage. Can we get the back room for our Christmas breakfast Saturday Dec 19 at 7am same as always? If the 19th is no good could you do Saturday the 12th instead, same room and time? Dwayne sent me the list off the board and he's got 19 drivers and 3 from the shop, then Earl and his wife Carol makes 24. I'll get you the final count by the Wednesday before like I did last year so you know how much to fix.\n\nThe big pans of eggs and home fries with biscuits and gravy worked good for us. Can we do that again and let everybody order their own meat off the menu? The $11 a head was fair and if its gone up a little that's fine, just let me know what it is now so I can tell the guys. Separate checks again please if you can. One thing on the food, Patsy can't do eggs anymore. Could she get a bowl of oatmeal or pancakes if you can do those without eggs? Whatever's easiest for you that she can eat is fine.\n\nLonnie is on a walker since his hip. Can he come in that side door where there's no steps? If you can have it unlocked a little before 7 I'll tell him to come around that way and I'll meet him there. Also you mentioned having a backup coffee pot after that urn quit about 8:15 last year. Could you have one handy for us? Those things quit when they quit, nobody held it against you. I just know how much coffee this bunch can go through.\n\nOne other thing Rhonda, keep this part quiet if Earl comes in. His last day driving is Friday the 18th after 31 years, so if we get the 19th it'll be the very next morning. Carol says he'd be embarrassed by a big speech so we aren't doing that, but we don't want to let him go without doing a little something. Would it be ok to bring in a cake from Sugarcreek or could you do a big tray of your cinnamon rolls and put a candle in one for Earl? I'd rather do the rolls myself, they're better than any cake and Earl loves them. Let me know what you'd charge for enough to go around. Sugarcreek needs 5 days notice if we go that way, but I wanted to ask you first.\n\nThanks Rhonda, we sure do like having it at your place every year.\n\nGary",
+  "words": 430,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.17920809984207153,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.014504547230899334,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -2.390625,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 2.2352585792541504,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 25.1,
+    "effort": "low",
+    "output_tokens": 535,
+    "input_tokens": 16120
+  }
+}

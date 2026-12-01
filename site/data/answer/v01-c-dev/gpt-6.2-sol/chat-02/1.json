@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "chat-02",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.17, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: #maintenance\nReplying to: s03\nCc: none\nSubject: none\n\nDana, yes. If you’ve already changed the oil once, you can do this in two or three hours with a helper. $465 isn’t a ripoff for the work, but it’s a job worth learning on your own boat.\n\nOne thing I’d do differently from Hector: skip the green automotive antifreeze on the raw-water side. The 3GM30F has two separate circuits. The closed side circulates engine coolant through a heat exchanger. That side just needs a strength check with a hydrometer suited to the coolant. A proper 50/50 mix should cover you at −20°F; go by what the tester says. The raw-water side takes in river water, runs it through the heat exchanger, and sends it out the exhaust. That’s the side where trapped water can freeze and crack things. Green automotive antifreeze is toxic and isn’t rated for that job. Use pink propylene glycol RV/marine antifreeze rated for the job, and potable-water-rated pink for the domestic system. Neither kind belongs in the river.\n\nI’d do it in this order:\n\n1. Warm the engine, then change the oil and filter while it’s warm. Top up the fuel tank, add stabilizer per the label, and run the engine for about 10 minutes to get treated fuel through the system. Do that with the normal cooling-water supply open. Then shut down and set up for the raw-water flush.\n\n2. Before restarting for the flush, set up to catch everything coming out of the exhaust, including the first water out. Have your helper watch the flow and the collection while you tend the feed. With the raw-water seacock closed, feed the antifreeze through the strainer at idle, following Yanmar’s and the antifreeze maker’s winterizing instructions. Keep the pump wet. If the feed runs low or the exhaust flow stops, shut down right away. Check a sample of the discharged mix using the product maker’s recommended method to make sure it meets the winter protection you need. Seeing pink only tells you some of it got through. Shut down when you’re done and leave the seacock closed. Put a note at the start panel so you remember to reopen it before starting in spring. If you want to inspect the impeller, pull it with the engine off. Either way, keep a spare aboard.\n\n3. For the domestic water, switch off the water-heater breaker before draining anything, and leave it off until the heater is full again in spring. Drain the freshwater tank and the water heater first. The heater bypass valve on your Catalina is behind the companionway steps. Use it or you’ll waste six gallons of pink filling the heater. Then follow the system and antifreeze makers’ instructions to get protection through the hot and cold lines and every outlet. Catch that discharge too, and take all the collected winterizing discharge for proper disposal.\n\nFigure roughly two gallons for the engine and another two or three for the water system. That’s a shopping estimate, not a stopping point. Buy enough to finish both procedures and verify protection. The pink stuff runs about $6 a gallon at West Marine or Walmart.\n\nThat Christmas freeze a few years back broke exhaust elbows or strainers on three boats on C dock. All three had skipped or rushed the raw-water side. That’s the part I wouldn’t hurry.\n\nI can come down to Sea Wren Saturday morning if you’d like a second set of hands.",
+  "words": 566,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.16760171949863434,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.0569317527115345,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.0225830078125,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 4.8881402015686035,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 21.5,
+    "effort": "low",
+    "output_tokens": 721,
+    "input_tokens": 20416
+  }
+}

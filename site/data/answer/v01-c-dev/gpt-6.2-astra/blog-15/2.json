@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "blog-15",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.27, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: lindqvist-family-blog\nReplying to: none\nCc: none\nSubject: Fernhollow Photo is officially a thing!!\n\nI started my own wedding photography business!! It’s called Fernhollow Photo, it’s real, and yes Dad, I have the health insurance part figured out. I wanted to tell everybody at once and preferably not while Aunt Ruthie is standing there holding a turkey that weighs as much as one of her grandkids. Also I’m excited and Thanksgiving is too long to wait.\n\nOn October 6 Marisol told me she was closing Rosebud Lane at the end of the month. I shot for her for four years, so it’s still a little weird to write that in the past tense. You guys have heard most of the stories. The goats, the stolen lens cap, the grandpa with the roller rink toast who made me cry on the job. What you don’t hear as much about is Marisol, because usually by the time I sit down to write one of these I’m more interested in telling you about the goats.\n\nMarisol basically taught me everything. There’s taking a good picture and then there’s figuring out which person in a room full of 150 people you ought to be pointing the camera at. I learned a lot of that second part just watching where she looked. And when she told six of her couples who needed a photographer for next year that they should book me, that was four years of working together and her being willing to put her name behind mine. That means a lot to me. All six booked, by the way.\n\nI know from the outside this probably looks like Marisol told me in October and three weeks later I went, sure, how hard can owning a business be? Please give me a little credit. I’ve been planning some version of this in my head for two years. Admittedly in most of those versions I pictured a more dignified moment than filing the LLC on my lunch break in my car outside a Fred Meyer. But that’s where I was on October 22, looking at the words “Fernhollow Photo LLC” on a screen and crying a little in a grocery store parking lot. I really wanted to call Grandma right then but I knew if I did the rest of you would hear about it in approximately nine minutes.\n\nGrandma, the name is for you. It’s the fern hollow trail behind your old place in Gresham. That’s where I took my first real pictures with your Pentax. I was thinking about how you let me actually use it, not just hold it for a second and hand it back, which is a pretty big distinction when you’re the kid who wants the camera. Now people hand me money to take pictures of the most important day of their lives and somehow that feels perfectly reasonable to me because you handed me that Pentax first. Anyway. I wanted you to know where your name is in all this, even if it doesn’t actually say Lindqvist on the front.\n\nThe website went live November 1. My first booking that was completely mine was Dahlia and Ken, who are getting married at Timberline on June 12. They’d seen the pictures I took of a couple at Multnomah Falls for Rosebud Lane and wanted to know if I could shoot their wedding. I’ve shot a lot of weddings at this point. I thought I knew what it felt like to put a wedding on the calendar. Turns out it’s a whole different deal when two people go looking for the person who took a picture they loved and the person they’re looking for is you. June 12 is going to be a good day.\n\nSo here’s the actual plan, for those of you related to me who enjoy an actual plan (hi Dad). I have 14 weddings booked for 2027. Six are the couples Marisol sent my way and eight found me on their own. Deposits are coming in, June already has four weddings, and in September I get to go all the way out to Wallowa Lake. Jae will second shoot the big weddings with me, paid per wedding, so I don’t have to figure out how to be at both ends of an aisle at once. And Dad, specifically: I picked a marketplace health insurance plan on November 5. Coverage starts January 1. You can ask me about Timberline over turkey instead. I know why you ask about the insurance stuff and I love you.\n\nAm I scared? A little, yeah. When you spend two years thinking about doing something you get pretty comfortable with the part where you’re thinking about it. I’m getting used to the part where it’s my name on the paperwork. Sam made me a cake to celebrate and wrote FERNHOLOW across the top. One L short. Luckily he is not in charge of the paperwork. We ate it anyway.\n\nMom, yes, Sam is coming to Thanksgiving, and we’re bringing the rolls and the cranberry thing. I’ll bring the camera too. Anybody want free family pictures at Ruthie’s? Let me know and we can sneak outside for a few minutes before dinner while everybody’s shirts are still clean. Uncle Greg, if you’re in, bring a coat this year. Grandma, I’d really like one of just you and me. I’ll let somebody else hold the camera for that one.\n\nLove you guys. I’m really happy I get to tell you this.",
+  "words": 903,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.26861366629600525,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.019462691619992256,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.5234375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 1.0318678617477417,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 70.5,
+    "effort": "low",
+    "output_tokens": 1109,
+    "input_tokens": 16372
+  }
+}

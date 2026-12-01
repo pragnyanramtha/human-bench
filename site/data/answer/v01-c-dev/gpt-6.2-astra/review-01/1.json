@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "review-01",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.21, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: kitbash-market/murmur-dialogue/reviews\nReplying to: none\nCc: none\nSubject: 4 stars — still using Murmur for Lanternfolk, but we’re staying on 3.1.4\n\nIf you’re looking at the $29 listing today, the thing I’d want to know before buying is that 3.2.0 has a save bug, and Ines has said it’s the last version she’ll make. I’m giving Murmur four stars for what I’ve been able to make with it since 2022. I’ve taken one off because this is a serious bug in the version you get today, and there’s no ongoing support.\n\nHere’s exactly what broke for us. When we updated the plugin to 3.2.0 and loaded a save made in 3.1.x, every Murmur variable went back to its default. In Lanternfolk that means you can pay the ferryman, save, come back and have him ask you for the fare again. The distinction that matters if this just happened to you: our old save wasn’t wiped. The dialogue state was still there when we went back a version.\n\nWhat worked for us: back up your project and saves first. Get the 3.1.4 release and replace the Murmur folder inside your project’s addons folder with the one from 3.1.4. Then load a 3.1.x save and check a choice you know you’ve already made. Our ferryman remembered the payment again. Someone else in the bug thread confirmed the rollback worked for them too. We’re keeping a copy of 3.1.4 with the project and not updating. I can vouch for that with our old saves, not for saves made in 3.2.0.\n\nThat ferryman was the whole of Lanternfolk once. I made his scene in one weekend with Murmur in 2022. That was the weekend I decided to quit my job at the mobile studio. We’re at 412 dialogue nodes now, and the same tool I used for that first conversation is how we get the text out to translators and back into the game in nine languages. I honestly don’t think Lanternfolk would exist without it.\n\nI get why people are angry about the update. I’d be upset too if I bought it today and found out about this by loading my game. But I don’t think “took our money and ran” is fair. I paid $19 in 2022 and got four years of updates. The source is MIT-licensed now, which means any of us can fork it. I might have a look myself after launch, but please don’t buy it on the assumption that somebody will fix it.\n\nThanks, Ines. That weekend with the ferryman changed what I thought I could make. I’m glad you made the tool I got to make it with.",
+  "words": 420,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2115602344274521,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.037022560834884644,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.65625,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 2.2604658603668213,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 68.4,
+    "effort": "low",
+    "output_tokens": 600,
+    "input_tokens": 15700
+  }
+}

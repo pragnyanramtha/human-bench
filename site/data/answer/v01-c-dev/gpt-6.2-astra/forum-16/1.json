@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "forum-16",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.39, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Mrs. Renee, I’m sorry your toe hurt so much. A week of not being able to wear your shoes is a long time when you’re trying to go about your day. You’ve been coming to me for two years, and I’m sorry you left the salon feeling like I shrugged this off. I’m glad you came back to show me your toe.\n\nWhen you came in on November 2, I offered to refund the full $45 for your October 24 deluxe pedicure. I also offered to pay your urgent care copay if you brought me the receipt. I know a refund doesn’t give you back the week you spent hurting. You asked for $300 in cash and a year of free pedicures. I did say no to that, but I still want to give you the refund and cover your copay. That offer is still open.\n\nVy, my niece, did your pedicure that Saturday. She remembers you asking her to trim the cuticle a little more because you like a clean look. She remembers saying she didn’t want to take too much off, and you telling her that was how you usually had it done. I don’t bring that up to blame you. I bring it up because you said she couldn’t understand what you wanted. Vy is quiet, especially with people she doesn’t know well, but she speaks English and she understood what you were asking for. She was born here in Houston and has been a licensed nail technician for three years.\n\nFor the neighbors asking about our tools: we sterilize our metal tools in an autoclave and open the sealed pouch in front of each customer. Each person gets a new file and buffer to take home, and we use a fresh plastic liner in the tub for every pedicure. We passed our state inspection in August with no violations. The report is on the wall if anyone would like to read it.\n\nI worked for my aunt before I opened Lotus Garden in 2007. In 19 years here, this is the first infection complaint anyone has brought to me. That doesn’t make your concern any less important, Mrs. Renee. It does hurt to read that people think all the nail salons around here are dirty. I can only speak for my shop, and I’m happy to show anyone how we get ready for their pedicure. Marisol, thank you for asking what happened and for sharing what you’ve seen when you sit in our chairs.\n\nMrs. Renee, I hope your toe is feeling better. Please call me at the salon and ask for Thu, or stop by if you’d rather talk in person. I’d like to hear how you’re doing and take care of the refund and copay like I offered.",
+  "words": 464,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.388857364654541,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.2070973515510559,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.11669921875,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 2.679117202758789,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 105.9,
+    "effort": "low",
+    "output_tokens": 555,
+    "input_tokens": 14767
+  }
+}

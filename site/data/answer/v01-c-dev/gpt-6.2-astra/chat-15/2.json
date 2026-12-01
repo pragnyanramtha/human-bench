@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "chat-15",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.35, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Ciarán, the logger shows **6 hours 10 minutes above 8°C**. The four insulin vials are cleared for use. None of the vaccines are cleared yet. They’re quarantined, not written off.\n\nThe Friday overnight minimum was 4.1°C, which was normal. It went above 8°C at 22:50 on Saturday, peaked at 11.6°C at 02:15 on Sunday and came back below 8°C at 05:00 on Sunday. The alarm was still beeping when I found it at 07:55 this morning. The ThermaTrak keeps beeping until someone resets it, even after the temperature comes back down. It only sounds in the room, so nobody got an alert over the weekend.\n\nThe door hadn’t clicked fully shut. There was a box of Hartmann’s bags from Saturday’s delivery stacked against it, and the seal is cracked at the bottom left. I had to lean on the door with my hip this morning to get it to click. From what I found, I think it was the box and the seal together.\n\nFor your credit call, the stock in the fridge was:\n\n- 14 DHPPi\n- 9 lepto L4\n- 6 intranasal kennel cough\n- 3 rabies\n- 2 cat flu/FeLV combos\n- 4 vials of insulin\n\n**About €1,150 at cost** for the lot, including the insulin. That’s the value of what was in the fridge, not a confirmed loss.\n\nI rang the Munster Vet Supplies tech line at 08:40 and spoke to Niamh, the pharmacist. Her first instruction was to quarantine everything and not use it. She then checked the manufacturer’s storage sheet for the insulin we actually stock against our logger readings and cleared all four vials for use. That clearance was for the insulin only.\n\nNiamh asked us to email the logger CSV and the batch numbers so they can check the vaccines with the manufacturers. She said they’ll come back to us by Wednesday. I’ve put all the vaccines in a sealed bag labelled **DO NOT USE** in the lab fridge. I checked it at 5.2°C and started a new temp sheet for it. I wouldn’t bin any of it before we hear back.\n\nAoife, keep this afternoon’s three boosters on hold for now. If the vaccines are cleared, we can rebook for Thursday or Friday. If we need stock sooner, we can ask Carrigaline for a loan. Same goes for Bonnie on Wednesday if we’re still waiting for an answer.\n\nCiarán, can you OK a new door seal and the SMS logger from the supplier catalogue? The logger is about €180. I’d also add a fridge-door check to the closing checklist: make sure nothing’s resting against it, close it until it clicks and give it a gentle pull before leaving.",
+  "words": 447,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3538779020309448,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.2122342437505722,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 2.296875,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 1.341415286064148,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 34.4,
+    "effort": "low",
+    "output_tokens": 604,
+    "input_tokens": 14834
+  }
+}

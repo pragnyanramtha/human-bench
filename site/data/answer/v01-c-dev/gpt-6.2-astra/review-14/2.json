@@ -1,0 +1,79 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "review-14",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "checks",
+  "reason": "formatting",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "**One star for now: Ask Stackhouse to put support response times in writing**\n\nBridger Bend Community Library has one branch, two full-time staff members, volunteers, and about 2,300 active cardholders. In June 2026, we signed a three-year contract with Stackhouse Cloud at $14,200 a year. The software looked good in the demo, and I still prefer the staff interface to our old one. My one-star rating is about what happened when we needed help after the migration.\n\nOur catalog and circulation system went live October 19. Since October 28, the only way we’ve been able to check books out in the system is offline, on one laptop. Our holds queue was wiped, and we lost the record of about 640 holds. One patron drove 40 minutes to pick up the large-print Westerns he’d put on hold. We had no record of his request, and he went home without his books. A volunteer has been writing down checkouts on index cards.\n\nBefore we signed, our sales rep promised “a dedicated migration specialist.” What we got was a shared inbox. In the first 12 days our support ticket was open, we received three replies. Each said the issue had been “escalated to engineering.” Our library’s line item was on the agenda for the November 18 county budget hearing. At $14,200 a year, I need to be able to tell our commissioners more than that.\n\nI’m asking someone senior at Stackhouse to call me this week, give me the name of the person responsible for our case, and explain what it will take to restore normal checkouts and whether our holds can be recovered. I’ll revisit this rating if Stackhouse fixes the problems.\n\nMy advice to other small-library directors: before you sign, get support response times in writing. Ask who will call you if your only branch can’t check out books, how soon they’ll call, and how often you’ll hear from them until service is back.",
+  "words": 323,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "format",
+        "kind": "formatting",
+        "detail": "not allowed in review: bold"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.4729079306125641,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.9972650408744812,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 4.09375,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 1.966055989265442,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 61.2,
+    "effort": "low",
+    "output_tokens": 412,
+    "input_tokens": 14316
+  }
+}

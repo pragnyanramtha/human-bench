@@ -1,0 +1,79 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "email-07",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "checks",
+  "reason": "assistant talk or a placeholder",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "**Subject: Order TH-48217 marked delivered but never received – replacement or refund by 13 November**\n\nHi Tiny Hands Edu Supplies team,\n\nI’m following up on order TH-48217, which I placed on 21 October and paid for by card. The total was R1,640, including R95 for delivery. The courier says the parcel was delivered, but it never arrived at Bergview Pre-Primary in Plumstead. After two emails and a phone call, I’m frustrated that I still don’t have a clear answer about what you’re going to do to fix this.\n\nThe tracking shows that the parcel was delivered on Tuesday, 3 November at 11:42 and signed for by “M. Adams”. Nobody by that name works at the school. Our gate guard, Uncle Faizel, keeps a book of every delivery, and there’s no entry for this parcel on 3 November. I’ve also checked that the delivery address on the order is correct.\n\nI emailed on 4 and 6 November and got exactly the same reply both times: “We have escalated your query to our courier partner.” When I phoned on Friday, I spent 38 minutes on hold, only to be told that nothing could be done until the courier finished its investigation, which could take up to 10 working days.\n\nI understand that you need to find out what happened to the parcel, but that’s between you and the courier. I placed my order with Tiny Hands and paid you for delivery. I didn’t choose the courier, and I shouldn’t have to chase them or wait for their investigation to end before you resolve this.\n\nThe order was for six tubs of finger paint, four bags of playdough, 200 paper plates, googly eyes, glitter glue and two rolls of brown paper. My class made their mask patterns last week, and I’ve been telling the kids for a week that the paint is “coming soon”. We need the supplies to finish the props for our end-of-year concert on 27 November. I paid for all of this out of my own pocket, and R1,640 is a lot of money on a teacher’s salary. I’ve ordered from you three times before without an issue, which makes the way this has been handled all the more disappointing.\n\nPlease **resend the full order at no extra cost or refund the full R1,640, including delivery, to the card I paid with by Friday, 13 November**. I’d appreciate a reply from someone who can confirm which of those two options you’re going ahead with and when I can expect the replacement or refund. Another templated update about the investigation won’t resolve this.\n\nIf I don’t get a clear answer by Friday, I’ll raise a chargeback with my bank and leave a review describing what happened. I’d much rather get this sorted directly with you.\n\nRegards,  \n[Your name]",
+  "words": 467,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "wrapper",
+        "kind": "assistant talk or a placeholder",
+        "detail": "[Your name]"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.48186278343200684,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.6450662016868591,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 4.5,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 6.354808330535889,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 15.4,
+    "effort": "low",
+    "output_tokens": 597,
+    "input_tokens": 19330
+  }
+}

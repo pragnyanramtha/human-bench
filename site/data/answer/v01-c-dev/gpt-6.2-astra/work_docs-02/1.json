@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "work_docs-02",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.42, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: Shared/Ops & HR\nReplying to: none\nCc: none\nSubject: DRAFT for review — Brian’s notes for Embakasi, Monday 30 November\n\nBrian,\n\nFirst thing on Monday, the guys need to hear that Friday was our mistake. The 9am Kisumu departure matters, but please don’t open with the trucks. Some of the guys have rent due on the 1st and they’ve spent the weekend without pay they had every reason to count on.\n\nWhat happened on Friday\n\nThe bank changed its bulk payment template on Wednesday. We sent Friday’s file using the old format. The beneficiary reference was longer than the 20 characters the bank now allows, so at 1:52pm it rejected the whole file. None of the 212 payments went through. The rejection notice went to the old Finance mailbox and Kevin only saw it after 5, by which time we’d missed the bank cut-off. That’s the answer if someone asks why we didn’t fix it on Friday. Nobody on the list caused the rejection. In particular, don’t let the 14 outstanding phone numbers get mixed up with the reason Friday’s pay failed. The numbers are for the M-Pesa payment we’re making instead.\n\nAt 5:30, before you speak to everybody\n\nFind Joseph and get his account of where things stand that morning. He’s heard that Ouma and two others are asking people to wait for their pay before loading. Don’t assume they’ve already stopped. Ask Joseph to give you a minute with Ouma privately before you address the shift.\n\nI’d start with, “Ouma, I wanted to speak to you first. We let you down on Friday. What have the guys been told so far?” Give him time to answer. He has a family and rent to think about; there’s no need to bring his personal circumstances up in front of anyone. Don’t ask him to quiet the others or to promise they’ll load. You’re going to give everyone the same facts yourself.\n\nWhat I’d say to the shift at 6\n\n“Morning, guys. On behalf of management, I’m sorry. You did the work and we owed you your pay on Friday. We used the wrong bank file format and missed the rejection notice until it was too late to put it right that day. That was our mistake, not yours.\n\n“We’re paying by M-Pesa instead. Everyone on the affected list is due their full Friday pay plus KES 500 for lunch and fare, together in the same batch. The company is paying the M-Pesa charges. Kevin’s estimate for the money to reach the confirmed phones is by 11 this morning. That’s an estimate, not a guarantee. I’ll tell you when Finance confirms what’s actually gone through.\n\n“Peninah has confirmed 198 numbers. She couldn’t reach 14 people and she’ll be here from 7:30 with the list. If you’re not sure about your number, see her privately so she can check it with you. She can print your payslip too. What questions can I answer now?”\n\nHold the line on the time, Brian. In Mombasa in 2024 we said “by lunch”, the money came at 4 and half the shift sat down. If someone asks, “So if we load now, will it be in before the trucks leave?”, the answer is, “I can’t promise that. The 9am departure doesn’t change the payment time, and you’re owed that money whether or not the trucks leave on time.” For anyone correcting a number at 7:30, don’t promise they’ll make the 11am estimate. Ask Peninah to check with Kevin whether the corrected number made the batch and come back to that person directly.\n\nIf they won’t load\n\nAsk Ouma and the others what they’re asking for and listen to the answer. If they say they won’t start until they see the money, don’t argue about what’s showing on somebody’s phone. Tell them you understand the concern, ask if they’re willing to start on the payment information you’ve given them, and take their answer without an ultimatum.\n\nIf loading stops or they decline to start, involve HR straight away. The procedure is joint Ops and HR handling, not a decision for you or Joseph to take alone. WhatsApp me before I board if anything changes. I’m up from 4:30 and my flight leaves at 7:05, so don’t wait for Peninah to arrive to flag a stoppage. Before I board, let’s confirm who in HR you’ll work with while I’m in the air. Keep a factual note with Joseph: when loading was due to start, what the workers said, which trucks are affected and what update you agreed to give. No dismissals on Monday, no threats about contracts or future shifts, and no suggestion that the KES 500 depends on loading.\n\nOn the Ops side, have Joseph check what’s already loaded and how much loading time each Kisumu truck still needs. Work back from 9 rather than waiting until 9 to discover we’ve missed the slot. As soon as departure looks doubtful, alert dispatch and have them call the mill to ask what offloading slot is available if we’re late. Don’t promise the mill a departure you can’t confirm, and don’t use the slot to put pressure on the guys.\n\nKeep the pay complaint open regardless of what happens with loading. Joseph is the first point for grievances, then HR within 48 hours. A stoppage isn’t the grievance channel, but that’s a distinction for us to handle properly, not a reason to send people away. Agree when you’ll next come back to the group and keep that appointment even if you have no fresh news. If 11 comes and somebody still hasn’t received their money, have Peninah check their entry with Kevin. Tell them what’s confirmed and when you’ll update them again. The time you can promise is the time you’ll come back to them, not the time their phone will ping.\n\nAchieng",
+  "words": 954,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.41527843475341797,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.0636630728840828,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.349609375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 6.938065052032471,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 93.9,
+    "effort": "low",
+    "output_tokens": 1248,
+    "input_tokens": 15984
+  }
+}

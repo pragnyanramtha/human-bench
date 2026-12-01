@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "review-04",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.21, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: reviews/arroyo-precision-works\nReplying to: none\nCc: none\nSubject: 5/5 — Caught my drawing error, and both camera parts fit on the first try\n\nWe needed two parts for our near-IR camera before our November 18 observing run at Palomar: an adapter plate to mount the camera to the dewar, and a light baffle tube with internal threads. Both were 6061-T6 aluminum with black anodizing. The big vendor quoted us six weeks, which would have put delivery after the run. Arroyo quoted 21 days. It took nine days from our purchase order to having both finished parts in my hands. We did pay a rush setup fee, so that’s the context for the turnaround, but nine days was still a very happy surprise.\n\nThe biggest reason I’d go back to Arroyo is a question they asked before they cut the plate. I’d copied a bolt circle dimension from our previous camera drawing and left it as 4.125. That number was in inches. Everything else on the sheet was in millimeters. That was my mistake, and Tiff caught it during setup. Ruben emailed me with the exact dimension and pointed out that if they read it as 4.125 mm, the screws would land inside the bore. He asked if I meant 104.8 mm instead. I could check the old drawing and give him a definite yes. They actually read the drawing, worked out why it didn’t make sense, and checked with me rather than quietly guessing what I wanted.\n\nOn Friday, Ruben let me know the parts were back from anodizing, sent the inspection sheet, and drove them over to Robinson himself at no charge for delivery. I was so relieved I could’ve hugged him. It meant we could do the fit test on Monday instead of spending that day wondering when a box would show up.\n\nAt the fit test, all eight screws went into the dewar without forcing a single one. The dial indicator showed less than 0.01 mm of variation across the plate face. The baffle threaded in smoothly, and the black anodizing was even, with no bare spots. For the check that mattered most on the camera, we left the lab lights on and took a 300-second dark frame. It looked the same as the closed-dewar frame: no sign of a light leak.\n\nI’d order from Arroyo again, and I’d like to see Purchasing add them to the preferred list. Getting the parts early gave us time to test before Palomar. Getting that email from Ruben meant we spent the time testing the camera, not reordering a plate.",
+  "words": 407,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.20747853815555573,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.26780566573143005,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 3.5625,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 6.521491527557373,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 51.1,
+    "effort": "low",
+    "output_tokens": 546,
+    "input_tokens": 15700
+  }
+}

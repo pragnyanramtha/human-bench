@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "work_docs-07",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.59, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "**Date:** November ___, 2026  \n**To:** Mrs. Okafor  \n**Copy to:** Transportation Office  \n**Re:** Amara Okafor’s afternoon drop-off on October 27, 2026 — Bus 41, Elementary Route 9\n\nDear Mrs. Okafor,\n\nI am writing in response to your complaint dated October 29 about Amara’s ride home from Fairmont Elementary on Tuesday, October 27. My supervisor, Darlene, gave me a copy of the complaint on November 3 and asked me to provide a written statement. I want to explain to you what I saw at Amara’s stop, why I kept her on the bus, and how I made sure she got back to the school office.\n\nI understand from your complaint that you were there to meet Amara and waved to me from across Brandt Street. From where you were, you could see the bus arrive and then leave with your daughter still on it. You knew you were there for her, but you had no way of knowing that I had not seen you. I have grandchildren, and I would be frightened to see a bus pull away with one of them when I was expecting them to get off. I am sorry for the worry that caused you that afternoon.\n\nI was driving Bus 41 on the Route 9 elementary afternoon run. Amara’s stop at Kessler Avenue and Brandt Street is scheduled for 3:50 p.m. I arrived at 3:52 p.m. and waited until about 3:55 p.m. During that time, I looked for an adult at the corner to receive Amara. I did not see anyone there. You explained that you were parked across Brandt Street by the laundromat. There was a box truck parked on that side of the street that afternoon. I cannot say whether the truck was between us when you waved. What I can say is that I did not see you or your wave. That is why I did not wave back.\n\nAmara is in kindergarten and has a green tag on her bag. The tag tells me that an adult must be at the stop to receive her. Under the district’s rule for kindergarten riders, if I cannot see an adult at the stop to meet a child, the child stays on the bus and returns to school, and the school office contacts the parent. I could not let Amara off on her own or assume that an adult was waiting for her somewhere outside my view. I still had 14 children on board and three more stops to make. I could not leave the children unattended to get off the bus and look for someone across the street. I kept Amara with me and followed the district’s return procedure.\n\nYou also reported that I drove away laughing. I want to address that directly: I was not laughing. As we pulled away from the stop, I was telling a fourth-grade student in seat 2 to sit back down. I was speaking to that student about staying seated while the bus was moving. I was not responding to you or making light of Amara’s situation.\n\nAt 3:56 p.m., I radioed dispatch to report that Amara was still on the bus. Gloria at dispatch called Fairmont Elementary. I then continued to the three remaining stops before returning to the school. I want you to know what that part of the ride was like for Amara. She was coloring on her folder and asked if she could ride some more. I told her we were going on a little extra trip. She did not appear upset to me. I know you could not see how she was doing during that time or hear what I said to her. At 4:31 p.m., I brought Amara back to Fairmont. I walked her into the office myself and left her in the care of Mrs. Petrakis.\n\nAs part of its review, I ask the Transportation Office to pull and preserve the available camera footage from Bus 41 for the October 27 afternoon run. In particular, I ask that the office review the time we spent at Kessler and Brandt, from our arrival at 3:52 p.m. through our departure at about 3:55 p.m. and my radio call at 3:56 p.m. The recording can provide a record of the stop and of what was happening on the bus as we pulled away. I ask that this statement and the office’s findings be kept with the complaint in my file.\n\nI have driven a school bus for 28 years without a write-up. I take the responsibility of handing a young child over to an adult seriously. For future drop-offs, Mrs. Okafor, I would appreciate it if you could wait at the corner on the bus side of the street. If you drive to the stop, please step out of your car and stand where I can see you clearly on that side before I arrive. That way, I can see that you are there for Amara before she steps off the bus.\n\nI am glad to keep driving Amara. I hope this account answers your questions about where she was that afternoon and why I brought her back to Fairmont. I want you to be able to count on me both to let Amara off when I see you there to meet her and to keep her safe when I do not.\n\nRespectfully,\n\n[Driver’s name]  \nSchool Bus Driver, Bus 41  \nElementary Route 9",
+  "words": 898,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.5908246636390686,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.32913264632225037,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.4921875,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 4.2533040046691895,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 39.8,
+    "effort": "low",
+    "output_tokens": 1113,
+    "input_tokens": 14577
+  }
+}

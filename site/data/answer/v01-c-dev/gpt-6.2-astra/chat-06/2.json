@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "chat-06",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.30, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: #jobs\nReplying to: none\nCc: none\nSubject: Desert Palms rekey\n\n@marco, you told me Saturday all 14 units at Desert Palms were done and you’d dropped the keys with Yvette. She called Lupe at 7:50 this morning. The tenant in 9B lost her key, Yvette needs three copies today, and I’ve got nothing to cut from. Not one of those 14 units is in the code sheet. My black pinning tray is still on the counter in the leasing office with the pins in it.\n\nGet back out there today. Check in with Yvette and get 9B decoded first. Put the address, unit and code in the sheet and call me as soon as it’s in so I can cut those three keys. Don’t make Yvette wait on the other 13. Get all 14 decoded and logged today if you can. If there are units you can’t get into, tell me which ones before you leave so we can set a time with Yvette to finish up. Pick up my tray and the pins and bring them back to the shop.\n\nI’m pissed, Marco. I told everybody in August: codes go in the sheet the same day, before you leave the van. Then in September I had to tell you again on the Kessler job. You do good work with your hands. That’s why it gets under my skin that we have to send you back to a job you already did because you didn’t write it down. From here on out, check the sheet against your work order before you call me and say a job is done. If a unit’s missing, you’re not done.",
+  "words": 266,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3044937551021576,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.013789243996143341,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -2.171875,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -2.0196845531463623,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 16.0,
+    "effort": "low",
+    "output_tokens": 355,
+    "input_tokens": 15129
+  }
+}

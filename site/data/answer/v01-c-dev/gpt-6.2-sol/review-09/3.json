@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "review-09",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.36, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "4 out of 5 stars. I’d buy the Lindqvist Optics PT-20 again, but I wouldn’t tell every small church to spend what we did.\n\nWe paid Chancel AV $2,140 for the camera in February 2026, plus $95 for the wall mount. It replaced the webcam we’d been using to livestream worship since 2020. Our nave is 92 feet long, and the camera is on the balcony rail at the back. That distance is the main reason the 20x optical zoom was worth paying for. We can get a close shot of the pulpit without giving up a wide shot of the nave. Delores, one of our homebound members, called to say she could finally read the hymn numbers on the board. That told me more about the upgrade than the spec sheet did.\n\nSetup was manageable. PoE meant one cable up to the balcony for power and the network connection. The camera does 1080p at 60 frames per second and has both NDI HX and plain HDMI out. We use NDI HX to bring the picture into OBS on the old office PC, then stream to our YouTube channel, where we have 30 to 60 viewers most Sundays. The manual is thin and badly translated. Marcy at Chancel AV was excellent on the phone, which mattered more to me than a long list of features.\n\nWe have nine presets: altar, pulpit, lectern, font, choir loft, piano, a wide shot, and two for the chancel steps. Erik, our 16-year-old acolyte, learned to run the camera from the free web app on a tablet in one afternoon. The first Sunday wasn’t quite so smooth: by the sermon, the presets had drifted a few degrees. The 2.4 firmware update in March fixed that for us. Autofocus is still an issue. If someone walks between the camera and the pulpit, it hunts for focus, so we lock the focus on our presets.\n\nThe best test was our Easter Vigil in April. We sang “Christ the Lord Is Risen Today” for the first time that evening with only candles lit. The picture got grainy, but you could still see what was happening. With the old webcam, candlelight looked like nothing but dots. I wouldn’t call the low-light picture sharp, but it let people at home see that part of the service.\n\nOne thing the camera didn’t fix was our sound. Audio isn’t the camera’s job, and if people are telling you they can’t hear the readings, this purchase won’t solve that problem. I’d put money toward sound first in that case.\n\nFor us, the long room, the zoom, and the ability to hand the controls to a volunteer made it worth the cost. If you’re a congregation under 100, especially if your camera can sit closer to the front, you might do just fine with something cheaper. I’d start by asking what people at home are having trouble seeing or hearing, then spend the money on that.",
+  "words": 492,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.35642173886299133,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.20412737131118774,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 3.0,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 7.605438232421875,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 21.7,
+    "effort": "low",
+    "output_tokens": 628,
+    "input_tokens": 19374
+  }
+}

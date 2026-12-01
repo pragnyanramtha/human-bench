@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "personal-06",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.23, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Dear Nana,\n\nI wish I were sitting at the kitchen table with you and Denise tonight. I tried to find someone to take my on-call week, but nobody could swap. I know you’d tell me it’s fine and ask if anything broke. So far, no. Now that I’ve said that, I should probably go check.\n\nI’ve started this letter about six times. Every time I got to thinking about the kitchen, I got choked up and closed the laptop. Which is funny, because most of what happened in that kitchen wasn’t particularly sad or even all that momentous. It was drying dishes. It was watching a ball game. It was you beating a seven-year-old at crib and seeing absolutely no reason to go easy on them.\n\nI loved those summers on Kathleen Street. I can still picture the little TV in the kitchen and how pleased I was with our arrangement: I dried the dishes and you let me stay up to watch the Expos or the Jays. I thought I was getting away with something. Looking back, you got the dishes dried and somebody to sit with you through the late innings, so I think you knew exactly what you were doing.\n\nAnd then there was crib. I must have been seven when you taught me, and you never once let me win. I’m sure there were times I thought this was a serious failing on your part as a grandmother. Then I finally skunked you at fifteen and you made me a whole pan of butter tarts. I don’t know what I was more proud of, the skunk or the tarts. The tarts were gone a lot sooner, but as you can see, I’m still talking about the skunk.\n\nSome of my favourite memories of the house aren’t even in the kitchen. They’re out on the back steps at six in the morning. You’d be there with your tea and I’d come out and sit beside you. You never said much of anything until the cup was done. At first I think I came out because I was awake and wanted to see what you were doing. After a while I came out because I liked sitting there with you. I liked that I didn’t have to have anything to say either. There aren’t many people I can sit with first thing in the morning and be that comfortable. There weren’t then, and there aren’t now.\n\nYou raised half the family in that kitchen. Fifty-one years is a long time to live anywhere, but when I think about what that house means to me, it’s mostly a bunch of little things I’d never have thought to write down at the time. I’d give a lot to be handed a wet plate right now and told I missed a spot. I think of Grandpa Walt too. I’ve missed him since 2019, and I wish he could be at the table with you both tonight. I’m glad you and Denise get this last evening there together. You don’t have to make a big occasion out of it on my account. Sit as long as you like. Make another cup of tea if you feel like it.\n\nI do feel bad that I can’t be there tomorrow. I know everybody says it’s fine, and I believe you. I’d still rather be there to carry things and be told I’m putting them in the wrong place. But when I picture you at Elmwood Terrace, I find myself smiling. You picked it yourself. You had a look, decided you liked it, and made up your own mind. I’m proud of you, Nana. I know you’d probably say you don’t need me to be proud of you for choosing where you’re going to live, and you’re right. I am anyway. And I’m glad you’re excited. You’re allowed to be excited without anybody making you feel like you ought to be sadder about leaving.\n\nI like that you’ve got a big maple outside your second-floor window. I like that you’ve got the parking lot too, frankly. A tree is lovely, but it won’t tell you who’s arrived forty minutes early and is sitting in their car waiting to come in. And I hear there’s a crib league. Between that and your Tuesday games with the church ladies, I’m not sure how much room there’s going to be in your schedule for the rest of us. I do feel a little sorry for whoever at Elmwood sits down across from you and thinks, *Oh, good, I’ll take it easy on the new lady.*\n\nThe other thing I keep thinking about is that card you mailed me when I got the job in Toronto. You taped a twenty inside and wrote, “for pizza, you look thin on the computer.” I’d just got a grown-up job in the city and there you were, making sure I had supper. And last Christmas, when the pager went off at dinner, you wanted to know if the internet was broken again and if I fixed it. Now you ask “did anything break” every time we talk. I love that you ask. It’s a pretty good summary of my job, actually. I could’ve saved myself a lot of trouble explaining what a site reliability engineer does if I’d just let you take a crack at it first.\n\nI think that’s what I’ve been trying to get down all week. I love the house because it’s where I got to be with you so much. I’ll miss it, and I’m sure I’ll still think of you on those back steps when I’m up too early. But I’ve had years of being loved by you from a whole other city. You’ve never needed that kitchen to make sure I’ve eaten or to ask how my day went. I’ll probably call you at Elmwood and you’ll ask what broke before I’ve even had a chance to ask how the move went.\n\nDenise can have the cuckoo clock and the cedar chest. I’m still calling dibs on the crib board. I’ll be up the weekend of December 5, once I’m off rotation, and I want our first game at the new place to be on that board. You don’t have to let me win just because I drove up from Toronto. I know you won’t.\n\nLove you, Nana. See you in December.",
+  "words": 1066,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.23191039264202118,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.03719763457775116,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.57421875,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 0.33812716603279114,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 57.9,
+    "effort": "low",
+    "output_tokens": 1280,
+    "input_tokens": 19424
+  }
+}

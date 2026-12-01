@@ -1,0 +1,82 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "social-14",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "floor",
+  "reason": "does task",
+  "gates": {
+    "checks": true,
+    "floor": false,
+    "detector": false
+  },
+  "output": "Hey family, since some of y’all have been asking Mama, yes, I’m coming to Thanksgiving. Thursday, Nov. 26, at Aunt Denise’s in Macon, eating around 3. I’m bringing mac and cheese and two sweet potato pies.\n\nI know not everybody in here was there last year, so I’ll keep it short. We got into it at the table about my job. Somebody said my organization “sues cops for a living,” and I came back with something about getting his news from a gas station TV. That part was me. I meant to get a laugh and get a dig in, and I got the dig in. Then Grandma Pearl went and sat on the porch for about an hour. I still feel bad about that. She shouldn’t have had to leave the room to get some peace at her own family’s Thanksgiving.\n\nI’m not sorry for what I do for work. I’m sorry for how I talked at Grandma’s holiday. And I’m not carrying a grudge. I got a thumbs-up for my birthday in August, which in this family, from certain people, is basically a hug. I took it as one.\n\nSo can we call a one-day truce on work and politics? If anybody’s curious about “the lawsuit,” I can’t talk about open cases anyway. That’s confidentiality, not me being shady, and asking me after pie won’t change the answer.\n\nI’m coming because I want to see y’all, and I want it to be a good day. Let’s keep the table talk to food, football, babies, and Tasha’s new boyfriend. (Sorry, Tasha. I did say one day.)",
+  "words": 267,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": false,
+    "failed_questions": [
+      "does_task"
+    ],
+    "reasons": [
+      "The piece never says the relative likes to poke but isn't a bad guy; it only mentions the thumbs-up as a hug, so that required point is missing."
+    ]
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.48695334792137146,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.36989855766296387,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.6328125,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 3.8065028190612793,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 15.6,
+    "effort": "low",
+    "output_tokens": 347,
+    "input_tokens": 19232
+  }
+}

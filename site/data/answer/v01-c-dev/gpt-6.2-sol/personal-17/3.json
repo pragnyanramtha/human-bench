@@ -1,0 +1,79 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "personal-17",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "checks",
+  "reason": "formatting",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "**To whoever’s putting their rubbish in the grey bin at No. 14**\n\nI know this is going through everyone’s door, and most of you have nothing to do with it. But whoever’s been using my bin for the last month, pack it in. I’m not paying for your rubbish anymore.\n\nIt’s the grey Greenmount Bins one with **14 painted in white on the lid**. I put it out on Tuesday night for collection Wednesday morning. Last Tuesday I got home from work at about three in the morning and the lid wouldn’t even close. There were three black bags in it that weren’t mine, one with nappies in it. This isn’t someone dropping in an empty crisp packet on the way past. It’s full bags, week after week.\n\nGreenmount charges me 41 cent a kilo. My last bill was €63.20 for two months, when it’s usually around €25. I rent the house, but that bill comes out of my pocket. Funny how handy my bin is when someone else is paying for it.\n\nI found a gas bill envelope in one of the bags with Aughrim Terrace on it, but the name was torn off. A fella across the road saw a car pull up on Tuesday evening but didn’t see who it was. So I’m not pointing fingers at anyone. Whoever’s doing it knows well enough who they are.\n\nI work nights, so I’m not always home when the bin goes out. That doesn’t mean I haven’t noticed or that I’m going to let it slide. If you’re stuck for a bin, knock at No. 14 and I’ll tell you who to ring. I’d much rather have that conversation than come home from a shift and have to fish someone else’s nappies out of my bin.\n\nIf it keeps happening, I’ll put a padlock on it. I shouldn’t have to. Just stop putting your bags in my bin. Simple as.\n\n**No. 14, Aughrim Terrace**",
+  "words": 325,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "format",
+        "kind": "formatting",
+        "detail": "not allowed in personal: bold"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3912324011325836,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.9021062254905701,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 5.3125,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -0.8796629309654236,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 18.8,
+    "effort": "low",
+    "output_tokens": 416,
+    "input_tokens": 19198
+  }
+}

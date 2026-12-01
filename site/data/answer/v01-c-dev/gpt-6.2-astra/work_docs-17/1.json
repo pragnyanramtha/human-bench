@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "work_docs-17",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.33, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "## Proposal: Set January 15 as our H-1B registration intake deadline\n\nI’d like us to set January 15 as our internal intake deadline for the March 2027 H-1B cap season. Right now, we send a questionnaire whenever an employer asks and don’t give them a return date. Last season, we filed 14 registrations for six employers. Nine of the 14 came in during the final week of February, and Rosa logged roughly 11 hours of overtime the week the registration window opened. That concentration of work has more to do with our process than with client delay. One HR contact told me she’d have happily sent everything in January if we’d asked.\n\nThe registration itself is straightforward, but a passport error can invalidate a selection. Two days before last season’s window opened, we received a passport scan for a Brightwater Analytics beneficiary. The passport had expired in October. Rosa caught it when she checked the dates. An earlier deadline gives us time to make that check and work through any correction with HR before it becomes urgent.\n\nHere’s what would change:\n\n- **Week of December 7:** Send engagement letters and a one-page questionnaire to employers, with January 15 clearly marked as our intake deadline.\n- **January 15:** Close regular intake. We’ll consider later requests case by case.\n- **After January 15:** Rosa owns the tracker and gets a clean six weeks to chase gaps, verify passport details, and let each employer know what’s still outstanding.\n\nJanuary 15 is realistic: HR teams are back from the holidays, their budgets are set, and they already plan for the $215 registration fee per beneficiary in Q1. The benefit for employers is a clear date and time to resolve questions without a last-minute scramble. I’d like Marcus and me to agree on the date Thursday so we can send the letters the week of December 7.",
+  "words": 312,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.33408141136169434,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.9994907379150391,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 14.125,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 9.98487377166748,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 43.1,
+    "effort": "low",
+    "output_tokens": 387,
+    "input_tokens": 14347
+  }
+}

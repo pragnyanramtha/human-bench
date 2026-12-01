@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "work_docs-17",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.39, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "## Proposal: Set January 15 as our H-1B registration intake deadline\n\nI’d like us to agree on Thursday to set January 15 as our internal intake deadline for the coming cap season. Right now, we send the questionnaire whenever an employer asks, without giving them a date to work toward. Last season, we filed 14 registrations for six employers, and nine of the 14 came in during the final week of February. Rosa logged roughly 11 hours of overtime the week the registration window opened. That crunch was largely a result of how we scheduled intake. One HR contact told me she’d have been happy to send everything in January if we’d asked.\n\nThe registration itself is straightforward, but a wrong passport can invalidate a selection. Two days before the window opened last season, we received a passport scan for a Brightwater Analytics beneficiary that had expired in October. Rosa caught it when she checked the dates. An earlier review gives us time to resolve an issue like that without asking HR or the beneficiary to turn something around at the last minute.\n\nHere’s what would change:\n\n- **Week of December 7:** Send engagement letters and a one-page questionnaire to employers, with January 15 as the requested return date.\n- **January 15:** Close regular intake and handle later requests case by case. By mid-January, HR teams are back from the holidays and their budgets are set. Employers already budget for the $215 registration fee per beneficiary in Q1.\n- **After January 15:** Rosa owns the tracker and gets a clean six weeks to chase gaps, confirm passport details, and flag anything that needs legal review.\n\nIf Marcus and I agree on Thursday, we can send the December letters on schedule. Employers will know what we need and when, and we’ll have time to check their registrations carefully.",
+  "words": 307,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3930383026599884,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.9995186924934387,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 10.6875,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 7.274522304534912,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 15.3,
+    "effort": "low",
+    "output_tokens": 372,
+    "input_tokens": 14347
+  }
+}

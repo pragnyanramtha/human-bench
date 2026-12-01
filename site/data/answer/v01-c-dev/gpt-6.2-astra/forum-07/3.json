@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "forum-07",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "pass",
+  "reason": "",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": true
+  },
+  "output": "First time posting in this thread. I usually just read what everyone else shares, but today Mrs. H.’s daughter came into the pharmacy to return her mum’s unused blister packs. I’ve been home for a few hours and I’m still thinking about it.\n\nMrs. H. was one of my weekly blister pack patients for years. She liked to bring me things when she came to pick up her meds. Usually it was something she’d baked. Once it was a jar of pickles, and to be honest I had no idea what to do with a whole jar of pickles. During Ramadan she still brought me cake. She’d wrap my piece in foil, put my name on it and remind me it was for after sunset. I spend a good part of my day reminding people when to take things. It was nice having somebody at the counter looking after me for a change.\n\nA few years ago I spotted an interaction on a new prescription and called the prescriber to sort it out. After that Mrs. H. told people I’d saved her life. I was always a bit embarrassed by that. It was a phone call, the kind any of us would have made. Funny what stays with each person. She remembered the phone call. I remember her writing my name on a piece of foil.\n\nHer daughter brought me a card today, too. Mrs. H. had written it for me a long time ago and never given it to me. In it she called me her daughter. I didn’t know she thought of me that way. A colleague took over the counter for a few minutes and I went in the back and cried.\n\nMy father was a pharmacist in Egypt. He knew whole families, and growing up I thought that was something particular to the place where we lived. I thought working in a pharmacy in Canada would be different. But when someone comes in every week for years, of course you get attached. I’m not sure why I expected otherwise.\n\nSchool taught me how to spot that interaction. I knew who to call and what to ask. Nobody taught me how to stand across the counter from a woman who’s just lost her mum, with the packs I’d made for her mum between us. I think part of why it’s hitting me now is that for years I never had to think about how to say goodbye to Mrs. H. I always figured I’d see her next week.\n\nHave any of you had a patient like that? If you feel like sharing, I’d love to hear what you remember about them.",
+  "words": 444,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.08885686844587326,
+      "cutoff": 0.16412107646465302,
+      "reads_human": true,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.027289047837257385,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.8515625,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -2.6846959590911865,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 25.3,
+    "effort": "low",
+    "output_tokens": 518,
+    "input_tokens": 14385
+  }
+}

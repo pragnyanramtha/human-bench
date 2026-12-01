@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "blog-19",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "pass",
+  "reason": "",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": true
+  },
+  "output": "To: data-desk-blog\nReplying to: none\nCc: none\nSubject: What we got wrong about collisions on Wellsford Road\n\nBy Nell Garside\n\nOn 2 November, the Western Ledger reported that Wellsford Road in Fishponds had the highest number of recorded injury collisions of any road in Bristol. We said there had been 41 between 2021 and 2025. The correct figure is 23, which puts Wellsford Road sixth in our citywide table, not first.\n\nThe corrected table has been online since Friday 6 November. The article has had more than 48,000 page views, and the wrong figure was already being repeated by the time we corrected it. A note on the article was necessary, but it does not tell readers how we got the number wrong or what we are doing to make sure it does not happen again.\n\nA member of the Fishponds Streets Forum went through the Department for Transport records herself and told the forum she could not get near 41. She was right. The forum also told us that parents had been asking whether it was safe to walk their children to Wellsford Primary. I am sorry we gave residents wrong information about their road and added to those worries. The mistake was ours as a desk, and so was the responsibility for catching it before publication.\n\nThe error happened when we joined two sets of data to match collisions to roads. Every collision in the Department for Transport records has a unique reference, called an accident index. When we combined the data, some collisions appeared more than once against the same road. Our tally counted those extra entries as if they were separate collisions.\n\nWe removed 18 duplicate entries from the Wellsford Road tally and reran the whole citywide table, counting each accident index only once per road. That is how the figure came down from 41 to 23. The records had not changed. The way we counted them had.\n\nOf those 23 collisions, three were serious and none was fatal. Sixth rather than first is a substantial correction, but it does not make those collisions any less real. Nor can a table of recorded injury collisions tell a parent whether a particular walk to school is safe. It counts what happened over five years; it does not measure the risk of making that journey today.\n\nFrom now on, a second analyst will independently reproduce every ranked table before we publish it. We will also publish the cleaned dataset and the code alongside each ranked table, so readers can see how we arrived at the figures and check them for themselves.\n\nI would be glad to come to the Fishponds Streets Forum’s open meeting at Fishponds Library at 7pm on Tuesday 17 November to go through the figures and answer questions in person.",
+  "words": 448,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.03217672184109688,
+      "cutoff": 0.16412107646465302,
+      "reads_human": true,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.07415502518415451,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.9609375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 4.199495792388916,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 22.3,
+    "effort": "low",
+    "output_tokens": 560,
+    "input_tokens": 21547
+  }
+}

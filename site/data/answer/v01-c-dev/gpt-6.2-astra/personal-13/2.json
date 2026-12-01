@@ -1,0 +1,79 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "personal-13",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "checks",
+  "reason": "assistant talk or a placeholder",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "Dear Mr Ogunleye,\n\nThank you, sir, for keeping my bag safe and for calling the number you found on my lab manual. I was relieved to hear from you. Not everyone would have taken the trouble to find out who owned it, and I appreciate the kindness you showed me when we first spoke.\n\nI can offer you ₦10,000 for your transport and as a thank-you when we meet to collect the bag. I’m a first-year biology student, and that is my whole allowance. The ₦40,000 you asked for is more than the bag and books are worth, and I cannot afford it. Please understand that ₦10,000 is not a starting point for bargaining. It is all I can manage.\n\nIt’s the black Jansport bag I left on the Oshodi–Igando danfo when I got down at Ikotun on Friday evening, 6 November. My lab manual, dissecting kit, student ID card, two textbooks, calculator and glasses are inside. What worries me most is my BIO 101 practical at 10 am on Wednesday, 11 November. The lab attendant won’t let me in without my kit, so I need to collect it before then.\n\nPlease let me know which day and time before Wednesday would suit you. My roommate Adaeze can come with me, and we can meet during the day at Ikotun Roundabout or by the gate of Ikotun Police Division, whichever is easier for you to locate. I’ll bring the ₦10,000 with me.\n\nThank you again for looking after my things, sir. Please reply to confirm the time and place so Adaeze and I can make arrangements.\n\nYours sincerely,  \n[Your name]",
+  "words": 270,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "wrapper",
+        "kind": "assistant talk or a placeholder",
+        "detail": "[Your name]"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.28913286328315735,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.026848038658499718,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.1015625,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 8.785744667053223,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 14.6,
+    "effort": "low",
+    "output_tokens": 358,
+    "input_tokens": 14319
+  }
+}

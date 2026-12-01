@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "email-20",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.33, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: Priya Menon <priya.menon@routewell.example>  \nSubject: RE: FW: Security questionnaire discrepancy - Brazos Freight / Routewell\n\nPriya,\n\nThanks for owning this. I’ll handle Greg before his 4pm. I’ll tell him what happened, including that Q14 came from a library nobody owns and that the draft answer was still sitting there for anyone to use. I’m not going to put this all on you. When the route import broke in September, you stayed on until 9 rebuilding the Brazos demo environment. I remember that, and one missed answer doesn’t undo it.\n\nI won’t pretend I’m not nervous. At $186k ARR on a three-year term, this is my biggest deal of the year, and we’ve been at it since February. I already told my wife we’d finally do the Big Bend trip off this commission, which was probably me getting ahead of myself. That’s on me. I’m telling you because you’re right that this one matters to me, not because I want you worrying about my number or my vacation.\n\nCan you rewrite Q14 tonight and send it just to me for review? Let’s be explicit: our SOC 2 Type I report was issued in April. We don’t have a Type II report yet. The audit window closes Jan 31, and we expect the report by March. Please hold off on sending anything to Dana. I’ll take care of getting the correction to her after I’ve talked to Greg.\n\nMarcus can join a call with Dana and her legal team Thursday at 2. Can you hold that time and join us too? Marcus can walk them through the audit timeline, and he confirmed we can offer a bridge letter from the auditor. I’ll coordinate with Dana.\n\nI think this is fixable if we’re straight with Dana and move quickly. She’s been strict but fair. Please don’t beat yourself up over this. I’m glad you’re on this account with me.\n\nJordan",
+  "words": 313,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.32667532563209534,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.12614986300468445,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.6875,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 9.001243591308594,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 21.5,
+    "effort": "low",
+    "output_tokens": 412,
+    "input_tokens": 14789
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "chat-03",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.23, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: @mia\nReplying to: [i04]\nCc: none\nSubject: none\n\nmia, you don’t owe me a sorry. i’m sorry i went quiet on you. i should’ve checked in yesterday. your ceiling’s all over your bed and the best your grub of a landlord can come up with is “lodge a maintenance request”. no wonder you’re not ok.\n\nSam’s taken my shift so i’m off all day tomorrow. Dad’s said i can use the trailer. what time do you need to be out of Priya’s? i’ll come round before then, we’ll load up the bags and take them back to ours. Ruby’s said the couch is yours for as long as you want. fair warning, Clover reckons anyone on that couch is there for her to sleep on. and before you tell me it’s too much driving, you came all the way out to Gatton at 2am when my car carked it after the Toowoomba gig. didn’t even give me shit for it. let me do a trailer run mate.\n\nJono’s cousin has a working Yamaha you can have. i know it’s not your Nord and it doesn’t bring the notebooks back. your songs are the best thing about our band, but you don’t have to play on thursday or work out what comes next this week. Tully’s spoken to Dee at the Lantern Room about a benefit gig on Sat 28th. Hollow Pines are keen to play and all the door money would go to you. only if you’re up for it, and you wouldn’t have to play or organise a thing.\n\nplease don’t call it quits and head back to Rocky just because you need somewhere to sleep on wednesday. come stay here first. Rocky’ll still be there if that’s what you want once you’ve had a bit of time. all i need from you today is a time for tomorrow.",
+  "words": 302,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2297147512435913,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.022343439981341362,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.65625,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -2.1489667892456055,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 275.2,
+    "effort": "low",
+    "output_tokens": 398,
+    "input_tokens": 15225
+  }
+}

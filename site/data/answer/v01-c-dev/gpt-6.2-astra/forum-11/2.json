@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "forum-11",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.25, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Hi D. Bergeron, Hélène here. You’re right that people who paid me $60 for bread deserve a straight answer. Here it is: **we’re staying right where we are on Fairmount, and every carnet is still good.** Marc-Antoine, your cousin got it half right. The building was sold. I’m the one who bought it! I wanted to save that news for the reopening, but I’d much rather tell you now than have anybody spend two weeks wondering what happened to their money.\n\nLet me start with the carnets. We sold 214 of them in October, at $60 for 12 loaves. They have no expiry date. To the person who has seven loaves left: you still have seven loaves. You can come in before January 4 and use your carnet as usual, or you can put it back in the kitchen drawer and bring it in after we reopen. There’s no rush to use it up before the work starts. And if you’d rather have your money back, come see me at the bakery and I’ll give you a refund, no questions asked. In January, every carnet holder also gets a croissant on me.\n\n**We’ll be closed January 4 through 18 for the work. We reopen Tuesday, January 19 at 7 a.m.** That’s the morning you can come back for your baguette. Saturday, January 23 is when I’d like you all to come celebrate with us. More on that in a minute.\n\nI owe you a better explanation than that sign. My nephew Thomas wrote it at six in the morning. “Grande nouvelle bientôt!” was his idea, but I was the one who said, “Yes, put it up.” I had just bought the building, so to me there was only one thing “grande nouvelle” could mean. Of course, nobody on the sidewalk knew that. And Jules, you did see half-empty shelves on the 28th. We sold everything we had for Christmas Eve, including 400 bûches. That’s the explanation for the shelves. Once I read the thread, I could see how the sign, the shelves and the news about the sale looked from your side of the window.\n\nNow I get to tell you the part I’ve been keeping to myself. M. Ferland is 81 and retiring to Sherbrooke to be with his daughter. Before he offered the building to anybody else, he came to me and asked if I wanted to buy it. We signed at the notary’s on December 15. For 17 years that man has come in every morning for his baguette, *pas trop cuite*. He cried a little at the notary’s. I think of all the mornings I’ve stood there picking out the palest baguette for him, and then there we were, sitting beside each other signing the papers. Of all the people I could have bought this place from, I’m glad it was him.\n\nFor our neighbours upstairs, the news is simpler: the three apartments stay rented, with the same tenants at the same rent. I’ve promised the tenants that in writing. I know some of you reading about the sale were thinking about the people who live over the bakery as much as you were thinking about us downstairs. They’re staying in their homes.\n\nAs for what we’re doing in those two weeks, anybody who’s had to listen to me complain about the oven can probably guess. Our old oven dates from 1998 and it’s broken down three times this year. We have a new four-deck oven coming from a supplier in Laval. We’re also taking over the space at the back that the dépanneur used for storage. There’s room for six small tables back there. Since we opened in March 2009, I’ve had to hand people their coffee and send them on their way even when they’d have liked to stay a few minutes. Six tables might not sound like much, but I’m looking forward to being able to say, “Go on, have a seat.”\n\nPriya, thank you for speaking up for me, and thank you to everyone who did. I remember those Saturday chocolatines. I understand why people worry. We’ve lost enough small shops in Mile End that when brown paper or a sign goes up in a window, people wonder if they’ll ever get to walk through that door again. I will say that seeing the word “scam” hurt after 17 years on this street. But asking what happens to the bread you paid for is a fair question, and you shouldn’t have had to ask the board to get an answer from me.\n\nSo please come by **Saturday, January 23**, at Le Pétrin Doré, 5 rue Fairmount. There’ll be free coffee and a piece of the new bread for everyone. No carnet needed. D. Bergeron, that invitation is for you too. I’d have enjoyed getting to surprise you all that Saturday, but now that you know, I get to look forward to it with you. Come see the oven, try the bread, and for once you can sit down to eat it.\n\nHélène  \nBoulangerie Le Pétrin Doré",
+  "words": 844,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2540392577648163,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.07973278313875198,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.337890625,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -4.120734214782715,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 76.1,
+    "effort": "low",
+    "output_tokens": 1073,
+    "input_tokens": 14974
+  }
+}

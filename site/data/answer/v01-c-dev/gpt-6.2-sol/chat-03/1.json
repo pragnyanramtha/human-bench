@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "chat-03",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.35, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: @mia\nReplying to: i04\nCc: none\nSubject: none\n\nhey mate, sorry i went quiet after sunday. you don’t have to apologise for not replying. your bloody ceiling came down. and that maintenance portal text is taking the piss.\n\nSam’s taken my shift so i’m off all day tomorrow. Dad said we can use the trailer, so i can come round to Priya’s in the morning and get the bags out of the garage before she needs you out. Ruby says you can crash on our couch for as long as you want. only catch is Clover will absolutely try to sleep on you. just tell me what time works and i’ll be there. you don’t have to sort or repack anything tonight.\n\nalso, Tully asked Dee about doing a benefit and she’s offered us Sat 28th at the Lantern Room, all the door money to you. Hollow Pines said they’d play too. only if you’re up for us doing it, and you don’t have to play or organise a thing. Jono’s cousin has an old Yamaha you can have as well. not a Nord, but it works. when you feel like it we can dig through old rehearsal recordings and voice notes and see what we’ve still got of the songs. yours are the best thing about Soft Servo. don’t reckon you need to decide whether you’re done with the band while your notebooks are still wet.\n\nRocky will still be there in a week. give yourself a few nights somewhere you’re not on a deadline before you decide anything, yeah? you drove out to Gatton at 2am when my car carked it after the Toowoomba gig and didn’t even give me shit for it. let me do the trailer run. we can figure out the rest once your stuff’s here.",
+  "words": 293,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.34664487838745117,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.038666557520627975,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.7421875,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -2.2934415340423584,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 13.9,
+    "effort": "low",
+    "output_tokens": 377,
+    "input_tokens": 20170
+  }
+}

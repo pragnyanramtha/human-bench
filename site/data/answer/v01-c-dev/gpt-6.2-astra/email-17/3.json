@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "email-17",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.31, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Dear all,\n\nI’ve just come off nights and read your email, Kiran. I’m so happy that Amma and Appa are coming. Anika has already laminated a welcome timetable. “Paati teaches us rasam, Tuesdays” is on it in ink, Amma, though I’ve told her she still has to ask you.\n\nKiran, I’m sorry you found out about the visa paperwork after I’d started it. You’re right. I should have rung you when the agent asked for my sponsor letter and bank statements. That was the point when a conversation about next summer started to turn into an actual plan, and you should have been part of that conversation.\n\nAppa, I keep thinking of that call in August when Rohan took the phone out to show you the vegetable patch. You said, “I could grow drumsticks there.” That was the first I heard of your idea to come for the summer. I’d love for you to have an ordinary Tuesday in the garden with Rohan, and not have all of us counting down the days from the moment you arrive.\n\nOn Appa’s heart, I’m glad you asked, Kiran. With the angioplasty only last year, I don’t want us relying on the fact that I’m a doctor, or assuming NHS treatment would be free. Dr. Prakash has agreed to review you in March before you fly, Appa, and to see you by video in July. He’s happy to share his notes with me if you’d like him to. Let’s see what he says in March before we settle the flights.\n\nI’ve got a travel insurance quote of about £640 each for the six months, including pre-existing cardiac cover. The agent says it covers the stent. It’s still only a quote, so I’ll get that confirmed in writing and check exactly what the policy pays for before we buy it. If there’s an emergency here, we’ll ring 999 straight away. Leicester Royal is about 15 minutes from the house, and I know a lot of the cardiology team there.\n\nAmma, six weeks and six months are very different, and I can understand wanting your own house and your own people. The UK long-term visitor visa allows a maximum of six months per visit. The first week of April to the end of September 2027 is the plan, not a promise you have to make to us. We’ll get a flexible return ticket so you can go home whenever you want. While you’re here, the annexe at the back is finished: all on the ground floor, no steps, and your own shower with a grab rail.\n\nI’d still like us to find a way to do Ganesh Chaturthi in Pune. Amma and Appa could finish their stay in Leicester in September and fly to Pune for it before going back to Bangalore. Or, Kiran and Divya, if you’d all like to come here in August while the children are off school, I’d be happy to cover your flights. I know that’s not the same as having everyone at yours for the festival.\n\nCould we all get on a video call this Sunday at 4 pm UK time, 9.30 pm in India? I’d like to hear what you’d hoped for in Pune, Kiran and Divya, and what feels right to you both, Amma and Appa.\n\nLove,  \nMeera",
+  "words": 551,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3050543963909149,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.2910192310810089,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.765625,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 6.122793197631836,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 27.8,
+    "effort": "low",
+    "output_tokens": 695,
+    "input_tokens": 14957
+  }
+}

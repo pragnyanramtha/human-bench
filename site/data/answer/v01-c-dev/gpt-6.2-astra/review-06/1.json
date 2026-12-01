@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "review-06",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "pass",
+  "reason": "",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": true
+  },
+  "output": "To: chefmarket:review:KCK-4471\nReplying to: none\nCc: none\nSubject: Recurring E34 lockouts on our refurbished Vantorre CX-10\n\nWe paid $14,800 including GST for a refurbished Vantorre CX-10 from Kelsall. It was commissioned at our Fitzroy bistro on 14 September. The listing said the steam generator had been descaled and pressure tested, the core probe calibrated, and parts and labour covered for six months.\n\nBy 22 September the oven had logged nine E34 faults since delivery. E34 is a low water level fault in the steam generator. It was locking us out of steam and combi modes. The tech recorded inlet pressure at 320 kPa, within spec, replaced the level sensor under warranty and ran three steam cycles without a fault.\n\nOn 3 October I reported four more E34s that week. We’d also checked the core probe twice in a lamb shoulder: both times the oven read 63°C and our Thermapen read 70°C. On 6 October the tech recalibrated the probe to within one degree. He also found heavy scale in the generator, descaled and flushed it, and recommended a water softener.\n\nOn Saturday 24 October, E34 locked us out at 6.10 pm with a full book of 60 covers. We finished the lamb on the stove and in the deck oven, took the pork belly off the menu and wore the cost.\n\nKelsall reported another E34 and further scale at the 27 October callout. They put it down to site water and said they’d charge $280 plus GST ($308 total) rather than cover the visit under warranty. Our water supplier quoted an average hardness for Fitzroy of about 15 mg/L as CaCO3, which is soft. That’s a supply average, not a test at the oven, so it doesn’t settle where the scale came from. What concerns us is that the first heavy scale finding was only three weeks after commissioning. Before spending this much on a refurbished combi again, I’d ask for the descale record, a hardness test at commissioning and the water-related warranty exclusions in writing.",
+  "words": 320,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.15330882370471954,
+      "cutoff": 0.16412107646465302,
+      "reads_human": true,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.027637653052806854,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.078125,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 3.470945358276367,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 63.2,
+    "effort": "low",
+    "output_tokens": 457,
+    "input_tokens": 15856
+  }
+}

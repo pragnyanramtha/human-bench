@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "email-20",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.38, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: Priya Menon <priya.menon@routewell.example>  \nSubject: RE: FW: Security questionnaire discrepancy - Brazos Freight / Routewell\n\nHey Priya,\n\nThanks for owning it. Please don’t beat yourself up over this. I haven’t forgotten that you stayed on until 9 in September rebuilding their demo environment when the route import broke. One copy-paste mistake doesn’t erase everything you’ve done on this account. And we’ve got a questionnaire library full of old answers that nobody owns. That’s not just on you.\n\nI’m not going to throw you under the bus with Greg. I’ll handle that conversation and walk him through what happened and how we’re fixing it. You and I are going to get this back on track together.\n\nI won’t pretend I’m not stressed. It’s $186K ARR on a three-year term, I’ve been working it since February, and it’s my biggest deal of the year. I already told my wife we’d finally do Big Bend with the commission, so I may have gotten a little ahead of myself there. But Dana’s strict and she’s fair. I think we can fix this if we’re straight with her quickly.\n\nCan you update Q14 tonight and send it to me first, not Dana? It should say our Type I report was issued in April, the Type II audit window closes January 31, and we expect the report by March. We don’t have a Type II report today, and that needs to be clear.\n\nMarcus can do Thursday at 2 with Dana and their legal team, and I’d like you on that call too. He can walk them through the timeline and explain that we can provide a bridge letter from the auditor. It’s not a substitute for the Type II report, but we can ask if it helps with their review in the meantime.\n\nThanks for jumping on this. Send me the draft when it’s ready and we’ll go from there.\n\nJordan",
+  "words": 312,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3829306364059448,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.025426270440220833,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.90234375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 9.281668663024902,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 15.2,
+    "effort": "low",
+    "output_tokens": 405,
+    "input_tokens": 19740
+  }
+}

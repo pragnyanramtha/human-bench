@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "review-01",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.30, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: kitbash-market/murmur-dialogue/reviews\nReplying to: none\nCc: none\nSubject: 4 stars — Lanternfolk runs on Murmur, but we're sticking with 3.1.4\n\nIf you're looking at the $29 listing today, the thing I'd want to know before buying is that 3.2.0 has a save bug and Ines has stepped back from supporting Murmur. I wouldn't move a project with existing saves to 3.2. If you need a tool with ongoing support, I'd look elsewhere. I'm giving it four stars because I've used it since 2022 and honestly, Lanternfolk wouldn't exist without it. Here's what went wrong for us and why we're still using it.\n\nWhen we loaded a save made in 3.1.x with 3.2.0 installed, every Murmur variable went back to its default. In Lanternfolk that means you can pay the ferryman, save, come back, and have him ask you for the money again. The save itself was still there. It was easy to miss that something was wrong until I spoke to someone who should have remembered me.\n\nWhat worked for us: back up your project and saves, get the 3.1.4 release, and replace the Murmur folder inside your project's addons folder with the one from 3.1.4. Then load a save made in 3.1.x and check a conversation where you know what should happen. Our old saves worked again, and another developer in the bug thread confirmed the rollback worked for them too. Keep a copy of 3.1.4 and skip the 3.2 update. I can vouch for that with our old saves; I don't know what happens with saves written by 3.2.\n\nThat ferryman was the whole of Lanternfolk once. I made his scene in one weekend with Murmur in 2022. That was the weekend I quit my job at the mobile studio. Four years later the game has 412 dialogue nodes, and we use Murmur's CSV export for nine languages. We're keeping 3.1.4 in the project for launch.\n\nI understand leaving a bad review over a save bug. I posted the bug thread because I wanted people to know about it. What I don't think is fair is saying Ines took our money and ran. I paid $19 in 2022 and got four years of updates for it. That doesn't fix 3.2, but it counts for a lot in my review.\n\nThe source is public under MIT now, so anyone can fork it. I might take a look myself after launch, but I wouldn't buy it counting on a fix that doesn't exist yet.\n\nThanks, Ines, for helping me get that first conversation into a game. I'm glad I spent that weekend with the ferryman.",
+  "words": 415,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2968772351741791,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.13232757151126862,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.8515625,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 1.0933585166931152,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 26.6,
+    "effort": "low",
+    "output_tokens": 587,
+    "input_tokens": 15698
+  }
+}

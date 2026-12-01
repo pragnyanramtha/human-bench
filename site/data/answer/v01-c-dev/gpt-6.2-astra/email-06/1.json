@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "email-06",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.22, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: support@clockpoint.example\nReplying to: m01\nCc: kevin.mutua@tausifreight.example\nSubject: Re: [CP-48213] Overtime coding issue on night shifts\n\nDear Faith,\n\nAll four BX-300 terminals at our Embakasi depot updated automatically from firmware 4.1.8 to 4.2.1 on the night of 27 October. The release notes said 4.2.1 would improve midnight handling, but since about 28 October we have seen the opposite. For staff on the NIGHT-8 template (22:00 to 06:00), our Payroll CSV v2 export splits the shift at midnight and codes the entire second line as overtime.\n\nHere is one example, with times local to Nairobi:\n\nStaff ID: T-0417\nClock-in: 30 October, 21:54\nClock-out: 31 October, 06:07\nExport showed: 2.1 hours REG on 30 October and 6.1 hours OT15 on 31 October.\nExpected: 8.0 hours REG and 0.2 hours OT15. Only the six minutes before the shift and seven minutes after it qualify for overtime. Those 13 minutes round to 0.2 hours under our payroll rule of rounding to the nearest tenth of an hour.\n\nKevin, our payroll officer, first noticed this on 5 November while reviewing the draft October overtime. It affects 38 night-shift staff and overstated the draft by about KES 212,000. Kevin held the overtime lines and corrected them manually against the raw punches. The two Mombasa Road terminals are still on 4.1.8, and the day shift there is unaffected.\n\nCan Brian, who manages our terminals, safely roll the four Embakasi units back to 4.1.8 without losing any punch data? If so, please confirm what he needs to back up or sync first.\n\nWe need a fix or a clear workaround before payroll inputs close on Friday, 20 November. I have copied Kevin so he can test it against the raw punches before cut-off.\n\nKind regards,\nNjeri Mwangi\nHR Manager, Tausi Freight",
+  "words": 277,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.22380834817886353,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.1086449846625328,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.93359375,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 6.86905574798584,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 559.1,
+    "effort": "low",
+    "output_tokens": 458,
+    "input_tokens": 15735
+  }
+}

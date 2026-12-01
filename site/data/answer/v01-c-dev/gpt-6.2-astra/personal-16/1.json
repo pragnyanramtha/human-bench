@@ -1,0 +1,79 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "personal-16",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "checks",
+  "reason": "formatting",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "**Why the pier reads warmer than the offshore buoy**\n\nDear divers and tidepoolers,\n\nSeveral of you have asked why the pier logger reads warmer than the offshore buoy. In October, the pier averaged 15.9 °C and the buoy averaged 14.1 °C. That 1.8 °C difference is real. It tells us something about the water in the bay, and I want to explain why I don’t think it’s a fault in the logger.\n\nThe logger is strapped to a piling at a depth of 3 metres, about 150 metres from shore. The buoy measures just below the surface, but it’s about 25 kilometres offshore in deep water. Sunlight warms the shallow nearshore water, and the bay is partly sheltered from the upwelling that brings cold water to the surface offshore. One reader sent me a screenshot with the two records plotted together. Thank you for that: it made it easy to see that the gap widens on sunny afternoons. In winter, the difference shrinks to about 0.4 °C.\n\nI check the instrument, too. It records every 10 minutes. I pull it every six weeks to download the data and replace the battery once a year. For the calibration check, I compare the logger with a lab reference thermometer in two baths: an ice bath and a room-temperature bath. At the last check, in September 2026, the logger read 0.12 °C high, well within spec and far short of the October gap. In August I found a barnacle colony and a decorator crab living on the housing. I scraped the housing clean; the readings didn’t change.\n\nThe buoy and the pier logger answer different questions. If you’re diving the breakwater, the pier reading is the more relevant number. If you’d like to look at the record yourself, email me and I’ll send you the raw CSV.",
+  "words": 304,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "format",
+        "kind": "formatting",
+        "detail": "not allowed in personal: bold"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.38687849044799805,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.47046640515327454,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 2.4375,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 5.2285614013671875,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 122.9,
+    "effort": "low",
+    "output_tokens": 391,
+    "input_tokens": 14323
+  }
+}

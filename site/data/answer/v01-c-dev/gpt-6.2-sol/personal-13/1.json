@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "personal-13",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.39, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Good evening, Mr Kehinde Ogunleye.\n\nThank you again for picking up my bag and calling the number on my lab manual. I appreciate that you kept it safe and took the time to reach me. Many people would have just left it there, so I didn’t take your first call for granted.\n\nPlease, sir, I can offer ₦10,000 to cover your transport and to thank you for returning the bag. That is all I can manage from my allowance. I know you asked for ₦40,000 when we spoke again, but I can’t afford that amount. I can give you the ₦10,000 when we meet and you hand me the bag.\n\nIt’s the black Jansport I left in the Oshodi–Igando danfo on Friday evening, 6 November, when I got down at Ikotun. My lab manual, dissecting kit, student ID card, two textbooks, calculator and glasses are inside. My BIO 101 practical is at 10 a.m. on Wednesday, 11 November, and the lab attendant won’t let me in without my kit. That’s why I’m asking to collect the bag before Wednesday.\n\nPlease let me know which day and time before Wednesday would work for you. My roommate Adaeze can come with me, and we can meet during the day at Ikotun Roundabout or by the gate of the Ikotun Police Division, whichever is easier for you to get to. If there’s another busy public spot around Ikotun that’s more convenient for you, you can suggest it.\n\nI’d appreciate it if you could reply today so I can make arrangements with Adaeze. Thank you again, sir.",
+  "words": 263,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.38819774985313416,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.03748713806271553,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.109375,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 4.845344066619873,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 10.2,
+    "effort": "low",
+    "output_tokens": 351,
+    "input_tokens": 19268
+  }
+}

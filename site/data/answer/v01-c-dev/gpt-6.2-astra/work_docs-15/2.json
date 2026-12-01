@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "work_docs-15",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.43, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Lee,\n\nI reckon it’s worth us going halves on that dumper in Faversham. It’s a 2019 tracked one, 500kg, and the bloke wants £1,650 or near offer. He says it had new tracks last spring. At the asking price that’s **£825 each**. I’ve got room under the lean-to at the yard, so we can keep it covered without paying for storage.\n\nHere’s what we spent this year. We hired the tracked dumper from Sittingbourne for 14 days at £85 a day. That’s £1,190 just for the hire. Add £30 every time they delivered it and we were at roughly **£1,600 all in**. So buying this one outright would only cost £50 more between us than we’ve spent hiring this year.\n\nIf we use it as much again, it pays for itself in about a year. Even at half that use, it’s about two years. That’s before servicing and repairs, but we’ve already got three patio digs and the Boughton drive booked in for spring.\n\nYou’ll remember Hernhill in September. Sittingbourne hadn’t got one, so we barrowed six ton of muck, the job took two extra days and your back was gone for a week. Then there was the delivery that turned up at eleven. Half the morning gone waiting for a machine we’d paid for by the day.\n\nI’d split servicing and normal wear and tear 50/50. If one of us breaks it through something he’s done, he pays for the repair. If we find we’re not using it enough, we can sell it and split the money. They tend to hold their value.\n\nCome and have a look at it with me this Saturday before someone else has it. We can check the tracks, see it running and decide between us what it’s worth.",
+  "words": 295,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.4286663830280304,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.1413297802209854,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.6484375,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -0.0873759388923645,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 20.3,
+    "effort": "low",
+    "output_tokens": 387,
+    "input_tokens": 14277
+  }
+}

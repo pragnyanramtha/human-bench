@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "chat-15",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.38, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Ciarán, here’s the full picture for your 2pm call.\n\n**Logger:** It went above 8°C at 22:50 on Saturday and came back below 8°C at 05:00 on Sunday. That’s 6 hours 10 minutes out of range. The peak was 11.6°C at 02:15 on Sunday. Friday night’s minimum was 4.1°C, which was normal.\n\n**Door:** I found the alarm beeping at 07:55 this morning. The door hadn’t clicked fully shut and there was a box of Hartmann’s bags from Saturday’s delivery stacked against it. Saturday clinic ran late with the RTA collie and the delivery went away in a rush at closing. Even with the box out of the way this morning, I had to lean on the door with my hip to get it to click. The seal is cracked at the bottom left, so I think it was the box and the seal together. The alarm keeps beeping until it’s reset, and the old ThermaTrak only beeps locally. There’s no text alert if nobody’s here.\n\n**Stock in the fridge:** 14 DHPPi, 9 Lepto L4, 6 intranasal kennel cough, 3 rabies, 2 cat flu/FeLV combos and 4 vials of insulin. Roughly €1,150 at cost for the lot.\n\n**What the tech line said:** I rang Munster Vet Supplies at 08:40 and spoke to Niamh, the pharmacist. Her initial advice was to quarantine everything, not use it, and email the logger CSV and batch numbers. They’ll check with the manufacturers and come back to us by Wednesday. She checked the manufacturer’s storage sheet for the insulin we actually stock against the logger readings and **cleared all four insulin vials for use**. None of the vaccines have been cleared.\n\nThe vaccines are in a sealed bag marked **DO NOT USE** in the lab fridge. I checked it at 5.2°C and started a new temp sheet for it. I wouldn’t bin anything until we hear back. Some of it may be fine, but that’s for the manufacturers to confirm.\n\nAoife, yes, hold this afternoon’s three boosters. If we get the all-clear on Wednesday, we can rebook for Thurs/Fri. If we need stock before then, including for Bonnie on Wednesday, we can borrow from Carrigaline rather than count on having an answer in time.\n\nCan you OK a replacement door seal and the SMS logger from the supplier catalogue? The logger is about €180. I’d also add a fridge door check to the closing checklist: make sure there’s nothing against it and give it a tug after it clicks shut.",
+  "words": 413,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3804275095462799,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.24681448936462402,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.6875,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -0.004561483860015869,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 14.9,
+    "effort": "low",
+    "output_tokens": 573,
+    "input_tokens": 19781
+  }
+}

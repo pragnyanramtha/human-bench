@@ -1,0 +1,79 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "personal-17",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "checks",
+  "reason": "formatting",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "**A note from No. 14: please stop putting rubbish in my bin**\n\nHi neighbours,\n\nThis is only aimed at whoever’s been putting their rubbish in my grey bin. It’s the Greenmount Bins one with **14 painted in white on the lid**. I put it out on Tuesday night for collection on Wednesday morning. It’s not a communal bin, and I’m not paying for someone else’s rubbish anymore.\n\nI got home at three in the morning after working a gig last Tuesday and the lid wouldn’t even close. There were three black bags in it that weren’t mine, one with nappies in it. It’s not the odd takeaway box or a bit of wrapper. It’s full bags, nearly every week for a month now.\n\nGreenmount charges me 41 cent a kilo. My last bill was €63.20 for two months. It’s usually around €25. I rent No. 14, but that bill comes to me. Whoever’s doing this gets to forget about their rubbish the minute they drop it in, and I get to pay for it. Handy enough for one of us.\n\nThere was a gas bill envelope in one of the bags with Aughrim Terrace on it, but the name was torn off. Someone across the road saw a car pull up on Tuesday evening but didn’t see who it was. I don’t know who’s doing it, and I’m not going around accusing anyone. I just want it to stop.\n\nIf you’re stuck for a bin or don’t know who to ring, knock at No. 14 and I’ll point you in the right direction. I’d much rather have that conversation than come home from another night shift and find I’ve no room for my own rubbish. Just because I work nights and haven’t said anything till now doesn’t mean I’m going to keep putting up with it.\n\nIf it keeps happening, I’ll put a padlock on the bin. I’d rather not have to. Just use your own bin. It’s that simple.\n\nCheers,  \nNo. 14, Aughrim Terrace",
+  "words": 335,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "format",
+        "kind": "formatting",
+        "detail": "not allowed in personal: bold"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3473919928073883,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.9934396147727966,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 3.5,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -2.1004526615142822,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 19.3,
+    "effort": "low",
+    "output_tokens": 430,
+    "input_tokens": 19194
+  }
+}

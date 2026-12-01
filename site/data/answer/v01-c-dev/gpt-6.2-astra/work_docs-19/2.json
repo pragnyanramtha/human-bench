@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "work_docs-19",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.26, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Thanks, Deirdre. I really appreciate you asking me before this goes to SMT. I understand why Bronwyn needs Noma with 24 little ones in Grade 00, and I’m not asking you to change the allocation. I am sad about it, though. Noma’s been with me in the Seahorses for all three years I’ve been teaching. In my first year she showed me everything from the sign-in sheets to how to manage the parent WhatsApp group. I’m glad she’ll still be just across the courtyard, but I’ll miss having her in the room with me every day.\n\nCould you put two things to SMT for us? I know Charlene only starts on 11 Jan, but would it be possible to arrange for her to spend a day or two with Noma and me in the last week of term (1–4 Dec)? It would give them time for a proper handover while the children are still here. I think seeing how Noma settles everyone at the gate and gets morning ring going would be more useful to Charlene than me trying to explain it all in January.\n\nThen, for the first week back with the children from 14 Jan, could Noma pop across for morning ring, even just for 15 minutes? Luthando and Mia already know her from aftercare, so they’d have a familiar face, and she could teach Charlene one of the isiXhosa songs the children ask for as “Noma’s song”. Those first mornings of Grade R can be hard, and that little bit of overlap would mean a lot.",
+  "words": 259,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2611219882965088,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.21489286422729492,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.6953125,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 4.208266735076904,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 16.5,
+    "effort": "low",
+    "output_tokens": 327,
+    "input_tokens": 14708
+  }
+}

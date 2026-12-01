@@ -1,0 +1,82 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "personal-12",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "floor",
+  "reason": "does task",
+  "gates": {
+    "checks": true,
+    "floor": false,
+    "detector": true
+  },
+  "output": "Dear Mum, Kirsty and Auntie Linda,\n\nKeep this bit of the invite away from Gran! Morag’s said I can have Hair by Morag on Dumbarton Rd all to myself on Saturday 12 December. She shuts at 12 on a Saturday and I’ve got the place from 1, so I thought I’d do all our hair before dinner. My treat, the lot of it. I’m buzzing about getting us all in there together for Gran’s 80th.\n\nMum, can you get Gran to the salon for 1 without telling her why? You’re the best bet for getting her down Dumbarton Rd without her asking twenty questions. Remember at Easter she said she’d “love to go silver properly” but wasn’t paying salon prices? I’d love to tell her she can have it for her birthday if she still fancies it.\n\nIt’s seven heads counting mine, so let me know what you each fancy and I’ll work out who’s in the chair when. Cut and blow-dry for anybody that wants one. Friday 27 November was my cut-off for colours so I could order from the wholesaler. If you’ve not told me your shade already, give me a shout straight away and I’ll see what I can get, but I can’t promise. Linda, at least this time your cooker and the dog are both safe.\n\nKirsty, see if Ava and Ruby fancy wee braids and glitter spray. I bet they’ll both say yes to the glitter! Can somebody bring a bottle of fizz? Morag says that’s fine as long as we tidy up after ourselves.\n\nDinner’s at 8.30 that Saturday at the Italian on Byres Rd. Table for nine, with Uncle Davie and Kirsty’s man meeting us there. Gran’s not actually 80 till Sunday the 13th, but I reckon she deserves the whole weekend.\n\nLove yous xxx",
+  "words": 302,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": false,
+    "failed_questions": [
+      "does_task"
+    ],
+    "reasons": [
+      "The 27 November colour deadline is written as already passed ('was my cut-off... can't promise') rather than as a request for colour choices by that date, so that required point is muddled."
+    ]
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.12881402671337128,
+      "cutoff": 0.16412107646465302,
+      "reads_human": true,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.021935028955340385,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -2.65625,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 1.6826341152191162,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 166.1,
+    "effort": "low",
+    "output_tokens": 394,
+    "input_tokens": 14311
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "personal-16",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "checks",
+  "reason": "formatting",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "**Why the pier reads warmer than the offshore buoy**\n\nDear Monterey divers and tidepoolers,\n\nA few of you have asked why the pier logger reads warmer than the offshore buoy. In October, the pier averaged 15.9 °C and the buoy averaged 14.1 °C, a difference of 1.8 °C. In winter, that gap narrows to about 0.4 °C. One reader emailed me a screenshot with the two records plotted together. Thank you for that: it made a useful detail easy to see. The gap widens on sunny afternoons.\n\nThe logger is strapped to a piling 3 m below the surface, about 150 m from shore. The buoy is about 25 km offshore, where its sensor sits just under the surface in deep water. On sunny days, the shallow water near the pier warms up. This part of the bay is also sheltered from much of the upwelling that brings cold water toward the surface offshore. The afternoon pattern and the smaller winter gap are what I’d expect from those two sites.\n\nI check the logger against a lab reference thermometer at two temperatures: first in an ice bath, then in a room-temperature bath. At its last check, in September 2026, it read 0.12 °C high, well within spec and nowhere near enough to explain the October gap. It records every 10 minutes. I pull it and download the data every six weeks and change the battery once a year. In August, it came up with a barnacle colony and a decorator crab living on the housing. I scraped the housing clean; the readings didn’t change.\n\nBoth instruments are useful. If you want to know the surface temperature offshore, look at the buoy. If you’re diving the breakwater, the pier logger is the closer match for the water you’ll be getting into. If you’d like the raw CSV to plot the data yourself, email me and I’ll send it along.",
+  "words": 318,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "format",
+        "kind": "formatting",
+        "detail": "not allowed in personal: bold"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.39056071639060974,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.3636889159679413,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 2.21875,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 4.071746349334717,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 17.0,
+    "effort": "low",
+    "output_tokens": 404,
+    "input_tokens": 14319
+  }
+}

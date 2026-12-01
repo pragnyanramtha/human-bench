@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "chat-10",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.22, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Rick, I’m pissed. You told Gary I’d list his house for 1%. My listing side is 2.5%, and you never asked me if I’d do it for less. That “family rate” was news to me. Gary’s your buddy. You’re my brother. Neither one of those things makes it your call.\n\nI spent six hours of my Saturday pulling comps, walking through his house and putting together a listing packet. That’s not counting the drive from north Phoenix to Chandler and back. Gary went with ListLite. Fine. It’s his house, and I’m not mad at him. But when you said “that’s business, sis, can’t win ’em all,” that got to me. I know I don’t get every listing. What I’m mad about is that you promised him my time and my commission like they were yours to offer.\n\nI let it go with your softball buddy two years ago. Now, before we’ve even straightened this out, Denise has my cell and thinks I’m available to talk about her rental. I’m not calling Denise. You gave her my number, so please tell her you got ahead of yourself and I’m not available.\n\nI’ll gladly sit down with Mom, you or your kids and talk houses for free. I mean that. But when you offer that to your friends, you get to do them a favor and I’m the one who gives up a Saturday.\n\nFrom now on, ask me first, every time. Don’t give out my number, offer my advice or quote my commission. If somebody needs an agent, just say, “Let me check with my sister.” I’ll tell you if I can help, and I’ll discuss the rate with them myself.\n\nI love you. I’m still coming to Thanksgiving. I’m telling you this now because I’d rather say it straight than sit across from you pretending I’m not mad.",
+  "words": 308,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.21863435208797455,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.21267689764499664,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.24609375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 0.122752845287323,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 26.2,
+    "effort": "low",
+    "output_tokens": 395,
+    "input_tokens": 14339
+  }
+}

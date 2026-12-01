@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "email-14",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "pass",
+  "reason": "",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": true
+  },
+  "output": "To: jan.thornton@mailbox.example\nReplying to: none\nCc: pete.thornton@mailbox.example, carol.rigby@mailbox.example\nSubject: Caravan 2027 costs and weeks\n\nDear Jan, Pete and Carol,\n\nThe park bill for 2027 has come in at £5,087 all in. That is £4,380 for the pitch, £612 for rates and water and £95 for the gas check in March. It has gone up £351 on last year. There is nothing I can do about that as the park sets the fees.\n\nBetween the four of us that works out at £1,271.75 each. Please can you pay me by 31 January 2027 into the usual account, same as before, as I need to pay the park in full by then. If anyone would rather pay in two lots that is fine, £635.87 in December and £635.88 in January.\n\nThere are no clashes with the weeks this year. Carol, I have put you down for Easter and a week in September. Let me know which September week suits you. Pete and Linda have May half term, 29 May to 5 June. Me and Bev are in from 5 to 12 June so we will take over from Pete and Linda on the 5th. Jan has 7 to 14 August for the grandkids.\n\nPete, I went up on 26 October and put a new shower tray in. It was £140 for parts but I am not putting that on the bill. It is done now.\n\nPlease make sure you turn the water off at the stop tap when you leave. The park has been on about it again.\n\nThe park has also said vans over 15 years old need a condition survey before the 2028 season. Ours is 16 year old now so we will need one. Just letting you know now so it is not a surprise next year.\n\nAny problems let me know.\n\nRegards\nMick",
+  "words": 291,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.09095097333192825,
+      "cutoff": 0.16412107646465302,
+      "reads_human": true,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.013467528857290745,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -4.15625,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -2.4106788635253906,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 51.8,
+    "effort": "low",
+    "output_tokens": 414,
+    "input_tokens": 16211
+  }
+}

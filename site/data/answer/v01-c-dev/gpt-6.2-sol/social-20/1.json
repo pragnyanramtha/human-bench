@@ -1,0 +1,82 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "social-20",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "floor",
+  "reason": "does task",
+  "gates": {
+    "checks": true,
+    "floor": false,
+    "detector": true
+  },
+  "output": "To: timeline:jo.vasquez.ink\nReplying to: none\nCc: none\nSubject: none\n\nok I need to vent for a sec because I am so pissed about this.\n\nI drew a moth with a switchblade for my sept 13 flash day. I posted the sheet aug 30. I drew that whole sheet at my kitchen table over like 3 weekends and the moth was my favorite thing on it. Tonight a friend sends me a listing from StickerBurrow Co called “Knife Moth Vinyl Decal.” $6.50 or 3 for $15.\n\nit's my moth. same wing pattern, same little crack in the blade. they didnt even flip it. this isnt somebody seeing my drawing and going oh cool I wanna draw a moth with a knife too. please draw all the moths with knives you want. this is a straight scan of my linework.\n\nI messaged them first. I told them I drew it, I have the original and the dated post, and I asked them to take it down because I didnt give anybody permission to print it. they came back with “Love your work” and then told me “Moths are a very common tattoo motif” and said if I have a registered copyright I can send it through their support form. like yeah man I know moths are common. the exact crack I drew in the exact same spot on the blade is not a common motif.\n\nand here's the part I'm actually the most upset about. somebody paid me to tattoo that design, knowing it was one of one. now there's a sticker out there that makes it look like I turned around and sold the same drawing again. I didnt. I didnt sell the design to anybody, I didnt give them permission, and I'm not getting a cut of the sticker sales. if you're the person wearing that moth and you're reading this, I want you to hear it from me: I kept my word. you paid for a one of one and I still mean that.\n\nwhen I sell flash it's ONE time to ONE person. thats the whole deal. I don't put it back in the binder, I don't tattoo it on the next person who asks, and I sure as hell don't turn it into a 3 for $15 sticker. people trust me when I tell them that, and now I have to explain why something I promised was theirs is on a decal I had nothing to do with. thats what makes me so mad.\n\nmost small shops and independent artists dont have lawyer money to throw at every sticker listing that lifts a drawing. these sticker places know it. it took me longer to draw those damn wings than it probably took them to put the listing up, and now somehow it's my job to jump through hoops to get my own work taken down.\n\nif you wanna help, please report the “Knife Moth Vinyl Decal” listing on StickerBurrow Co and dont buy from them. no need to message anybody or go after them in the comments. just report the listing. I'm posting this here because it's my drawing and my thing to deal with, not the studio's.\n\nok. thanks for reading. I really wish I was just posting a moth tattoo because I liked how it came out.",
+  "words": 543,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": false,
+    "failed_questions": [
+      "does_task"
+    ],
+    "reasons": [
+      "Two required points are missing or only hinted at: it never says the client messaged Jo that night thinking Jo was selling stickers of her tattoo, and it never says the moth was tattooed in the first hour."
+    ]
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.06694279611110687,
+      "cutoff": 0.16412107646465302,
+      "reads_human": true,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.025818197056651115,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.203125,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 0.3476073741912842,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 29.2,
+    "effort": "low",
+    "output_tokens": 657,
+    "input_tokens": 20888
+  }
+}

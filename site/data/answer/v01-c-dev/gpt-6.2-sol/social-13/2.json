@@ -1,0 +1,79 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "social-13",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "checks",
+  "reason": "formatting",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "Some good news: Priya Bhatia is joining us on Monday 16 November. She’s a chartered structural engineer (IStructE) and has spent the last nine years at a consultancy in Coventry. I’m really pleased she’s joining us. If you see her on site, do say hello.\n\nWith Priya on board, our new target for beam calculations and drawings is **10 working days**. In September and October, some were taking five to six weeks. That was too long, and I’m sorry. I said yes to more work than I could get through on my own, and that was my fault.\n\nBy October I was doing site visits in the day and calculations until midnight. My wife had started calling the office “the other house”. But the real problem was what it meant for clients. One couple had their builder waiting and the steel already ordered. I got their calculations to them in three days in the end, but only after they’d chased me twice. They shouldn’t have had to do that.\n\nIf you’re waiting for calculations or drawings now, your job is moving. Please message me directly if you’d like an update.\n\nThere’s also a change to first site visits. **From 1 January 2027, first visits taking place on or after that date will cost £95.** If you go ahead with the work, we’ll deduct the £95 from your fee. **If your visit was already booked when this post went up, it stays free, whatever the date.**\n\nI’ve liked being able to offer a free first visit, but about a third of those visits don’t turn into a job. Charging for that time will help us keep enough space in the diary for the work we’ve already promised.\n\nThanks to everyone who’s been patient with us. I’m looking forward to working with Priya and getting back to turning things around in a time you can plan a build around.",
+  "words": 317,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "format",
+        "kind": "formatting",
+        "detail": "not allowed in social: bold"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.42480579018592834,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.4759035110473633,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 2.0,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -3.906524658203125,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 19.0,
+    "effort": "low",
+    "output_tokens": 507,
+    "input_tokens": 38577
+  }
+}

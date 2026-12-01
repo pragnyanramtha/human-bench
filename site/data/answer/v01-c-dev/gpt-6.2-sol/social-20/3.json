@@ -1,0 +1,82 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "social-20",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "floor",
+  "reason": "does task",
+  "gates": {
+    "checks": true,
+    "floor": false,
+    "detector": true
+  },
+  "output": "To: timeline:jo.vasquez.ink\nReplying to: none\nCc: none\nSubject: none\n\nok I need to vent for a sec. StickerBurrow Co is selling my switchblade moth as a sticker. somebody sent me the listing tonight. it's called “Knife Moth Vinyl Decal” and it's $6.50 or 3 for $15. no I did not make these, no I did not give them permission, and no I am not selling stickers of anybody's tattoo.\n\nI drew that moth at my kitchen table for my sept 13 flash day. I posted the sheet aug 30. it was my favorite thing on there and somebody snagged it in the first hour. I still have the original drawing. you can go back on this page and look at the sheet and then look at the listing. same wing pattern, same little crack in the blade. they didnt even flip it lol. thats not “inspired by.” look at the lines. it's a straight scan of my linework.\n\nI messaged them and asked them to take it down. they hit me with “Love your work” and then told me moths are a common tattoo motif and to send a registered copyright through their support form. like ok?? yes moths are common. I did not invent the moth. I drew THIS moth. if you wanna draw a moth with a knife, go draw a moth with a knife. you dont need mine to do it.\n\nand this is the part I'm actually the most pissed about. when I put up a flash sheet, each design is sold ONE time to ONE person. thats the deal. you paid for a one of one tattoo and I take that seriously. I'm not gonna turn around and put it on a water bottle for $6.50. so if you saw that sticker and wondered if I went back on my word, I didnt. I didn't sell the design to them, I didn't send them the art, and I haven't made a cent off it. I hate that anybody who trusted me to do their tattoo even had to wonder about that.\n\nand the whole “send it through the support form” thing makes me nuts. most small shops dont have lawyer money just sitting around for when somebody decides to print our drawings. these sticker places know that. it takes them like two seconds to tell you to go fill out a form and meanwhile the thing is still up for sale.\n\nanyway if you wanna help, look up StickerBurrow Co's “Knife Moth Vinyl Decal” and report the listing as copied artwork. please dont buy it and dont buy from them. no need to go yell at anybody in their DMs, I just want the listing down. and please leave the studio page out of it. I'm posting this here because it's my drawing and I'm the one asking them to take it down.\n\nrant over. gonna go be mad in my kitchen now",
+  "words": 479,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": false,
+    "failed_questions": [
+      "does_task"
+    ],
+    "reasons": [
+      "The post never says the client messaged Jo tonight thinking Jo was selling stickers of her tattoo; it only hints at this with 'if you saw that sticker and wondered', so that required point is missing."
+    ]
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.02962634153664112,
+      "cutoff": 0.16412107646465302,
+      "reads_human": true,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.029823042452335358,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.435546875,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -1.6905561685562134,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 26.6,
+    "effort": "low",
+    "output_tokens": 597,
+    "input_tokens": 20888
+  }
+}

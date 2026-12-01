@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "social-01",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "pass",
+  "reason": "",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": true
+  },
+  "output": "To: Cedarbrook Pharmacy page\nReplying to: none\nCc: none\nSubject: Children’s ibuprofen recall: check the lot number and stop using the affected syringe\n\nIf you have Corvane children’s ibuprofen at home, please check the lot number on the bottom of the box. The affected lots are CV6114A and CV6114B, both with expiry 08/2027. Look for Corvane Pediatric Ibuprofen Oral Suspension, 100 mg/5 mL, berry flavour, in the 120 mL bottle.\n\nThe recall is for the oral syringe in those boxes. The ibuprofen liquid itself is not contaminated or expired. The syringe markings show half the volume that’s actually in the syringe: filling it to the 2.5 mL line gives 5 mL, and filling it to the 5 mL line gives 10 mL. Using any printed line as directed can give a child about twice the intended dose.\n\nIf you’ve given a dose and there’s any doubt about how much your child received, call the Ontario Poison Centre now at 1-844-764-7669 (1-844-POISON-X). It’s open 24 hours. Don’t wait for symptoms or for the pharmacy to open, and don’t give another dose of ibuprofen until the poison centre or your doctor says it’s OK. If your child is very sleepy, is hard to wake, is vomiting blood, isn’t peeing or has a seizure, call 911 right away.\n\nThe advice for one child may not be right for another. The poison centre will ask about your child’s weight, how much they took and when, and any kidney problems. Have the bottle handy if you can. You don’t need to share your child’s medical details on Facebook.\n\nIf your box matches either lot, stop using the supplied syringe and discard it. Don’t try to correct for the markings yourself. Use only a correctly marked oral syringe. If you no longer have the box and aren’t sure whether yours is affected, set the syringe aside and ask us to help check.\n\nWe expect free replacement syringes before noon today, Monday, November 9. Anyone who needs a replacement can pick one up; no receipt is needed. If you’d rather return the affected product, you can bring it in for a full refund. We’ll also be open Saturday, November 14, from 10 a.m. to 4 p.m. for exchanges.\n\nWe received the notice the evening of November 6 and posted signs the next morning. We don’t have phone numbers for most over-the-counter purchases, so we can’t reach everyone directly. I’m sorry some families are only hearing about this now. Please share this notice with anyone who may have one of these boxes.\n\nRania Haddad, pharmacist\nCedarbrook Pharmacy\n\n---\nTo: Erin Mills Parents Network\nReplying to: p01\nCc: none\nSubject: none\n\nThank you for alerting other parents. I’m sorry your family went through this. We’ve posted the lot numbers, how to check your box and where to get a free replacement syringe on the Cedarbrook Pharmacy page. The problem is the markings on the syringe, not the ibuprofen liquid. If you’ve already given a dose and aren’t sure how much your child received, please call the Ontario Poison Centre now at 1-844-764-7669 rather than waiting for a reply here.\n\nRania, pharmacist at Cedarbrook",
+  "words": 488,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.09425459057092667,
+      "cutoff": 0.16412107646465302,
+      "reads_human": true,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.08016631752252579,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.357421875,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 4.374631404876709,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 60.5,
+    "effort": "low",
+    "output_tokens": 719,
+    "input_tokens": 15792
+  }
+}

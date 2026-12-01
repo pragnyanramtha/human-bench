@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "personal-14",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.35, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Dear Larkspur Lofts neighbors,\n\nI’m Jess Okafor in 5A. I’ve lived here for three years, and I’m writing about the drone I flew from the roof deck on Saturday, October 31, around 4 p.m. I’m a wedding photographer, and I was testing a new drone, a Halvard Mini 4, before a vineyard wedding in Dundee. The flight lasted about 11 minutes. The camera was pointed west toward the river and the Fremont Bridge the entire time. I didn’t point it at anyone’s windows.\n\nI understand why seeing a drone hovering over the courtyard was unsettling, especially without knowing who was flying it or where the camera was pointed. I’m sorry I worried people. If you’d like to see what I recorded, I’m happy to show you the full, unedited footage. You can knock on my door in 5A or email me at jess.okafor@mailbox.example.\n\nI also want to address the note posted in the lobby. It’s reasonable to raise a concern about privacy, but posting my unit number and calling me a creep in a shared space was not okay. It felt like being singled out publicly without a chance to explain. If you have a concern about something I’m doing, please come talk to me directly. I’ll listen.\n\nThe HOA rules don’t currently address drones. I’ll ask the board to add the issue to the agenda for its November 19 meeting at 7 p.m. in the community room. Until the board decides on a rule, I won’t fly from the roof deck again.\n\nThank you for taking the time to read this.\n\nJess Okafor  \nUnit 5A",
+  "words": 266,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.35443612933158875,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.4671604633331299,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 7.90625,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 9.21898078918457,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 15.0,
+    "effort": "low",
+    "output_tokens": 422,
+    "input_tokens": 19284
+  }
+}

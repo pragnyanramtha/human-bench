@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "chat-03",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.24, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: @mia\nReplying to: [i04]\nCc: none\nSubject: none\n\nmia you’ve got nothing to apologise for. sorry i went quiet after that one text. i should’ve checked back in. “please lodge a maintenance request” when there’s half a ceiling on your bed is a fucking joke. absolute grub.\n\nsam took my shift so i’m off all day tomorrow. dad’s said i can borrow the trailer, so tell me what time works at priya’s and i’ll be there. we can get all the bags out of her garage before you have to leave. don’t worry about sorting anything first, we’ll just load it as is. ruby says our couch is yours for as long as you want. fair warning, clover will try to sleep on you. you drove all the way to gatton at 2am when my car carked it after that toowoomba gig and didn’t even whinge. i reckon i can manage a trailer run on a wednesday.\n\nalso, jono’s cousin has a working yamaha you can have. it’s not your nord and i know it doesn’t bring the notebooks back. but it’s there when you feel like playing again. tully spoke to dee at the lantern room and we can have sat the 28th for a benefit gig, all the door money to you. hollow pines are up for playing too. only if you’re keen, and you don’t have to play or organise a thing.\n\nplease give our couch a go before you make a call on rocky. if you still want to go home once you’ve had a bit of breathing room, fair enough. but you don’t have to pack up your life and quit the band because priya needs her couch back on wednesday. your songs are the best thing about this band, mate. for now just tell me when to bring the trailer.",
+  "words": 298,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.24147365987300873,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.026628872379660606,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.0546875,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -2.334644317626953,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 27.1,
+    "effort": "low",
+    "output_tokens": 393,
+    "input_tokens": 15223
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "forum-11",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.30, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "D. Bergeron, Hélène here. You’re right that if you’ve paid me $60 for bread, you shouldn’t have to wait for a surprise to find out what happens to your money. So here’s my straight answer: **Le Pétrin Doré is not closing or moving. I bought the building. And every carnet is still good.**\n\nTo the person who has seven loaves left: you have seven loaves left. Bring your carnet in before the work starts, bring it in when we reopen, or bring it in six months from now. There’s no expiry date. We sold 214 carnets in October, at $60 for 12 loaves, and I’ll honour every loaf that’s still owing. If you’d rather have your money back for the unused part, come see me with your carnet and I’ll give it back to you, no questions asked. Also, there’s a free croissant for every carnet holder in January. That’s a thank-you. It won’t cost you a square in your book.\n\nNow for the news I was trying to keep to myself. Marc-Antoine, your cousin is half right. The building was sold. What he missed is that it was sold to the woman downstairs who makes the bread! M. Ferland offered it to me before he offered it to anybody else, and on December 15 we signed at the notary. I’d pictured telling everyone in the shop so I could see your faces. Well, my nephew showed me this thread, and I can see that my plan for a nice surprise has given quite a few people a bad morning instead. I’m sorry about that.\n\nM. Ferland is 81 and he’s retiring to Sherbrooke to be with his daughter. For 17 years he’s come downstairs every morning for his baguette, *pas trop cuite*. I know which one he wants just by looking at the rack. He cried a little at the notary. I think the part that hasn’t quite sunk in for me is that I’ll still be here making his baguette and he’ll be in Sherbrooke. It means a great deal to me that when he was ready to sell, he thought of asking me first.\n\nAnd since people have asked what a sale means for the people upstairs: **all three apartments are staying rented, with the same tenants at the same rent.** I’ve promised the tenants that in writing. The only extra space the bakery is taking is on the ground floor, at the back, where the dépanneur used to have its storage.\n\nWe’ll be closed for work from January 4 through January 18. **We open again Tuesday, January 19 at 7 a.m.**, right where we’ve been since March 2009, at 5 rue Fairmount. It’s not a vacation, though I appreciate Priya making the case for one. Our oven dates from 1998 and it’s broken down three times this year. We’ve got a new four-deck oven coming from a supplier in Laval. And in that old storage space at the back, we’re putting in six small tables. Six! After all these years of handing somebody a warm croissant and a coffee and having nowhere to offer them a seat, that might be the part I’m most impatient to show you.\n\nAs for the two things that started this thread: the shelves looked half empty on the 28th because we sold everything for Christmas Eve. We made 400 bûches. If you’d seen us getting the last of those out the door, the shelves wouldn’t have seemed quite so mysterious. And the sign was written by my nephew Thomas at six in the morning. “Grande nouvelle bientôt!” was his idea, but I’m the one who said “yes, that’s fine” without thinking how it would read from the other side of the glass. “Closed to put in a new oven, back January 19” would have saved us all some trouble.\n\nI understand why people worry. We’ve lost enough little shops in Mile End that when a sign goes up and someone says the building’s been sold, it’s easy to fear the worst. Asking me what happens to your bread is fair. I’ll also say honestly that seeing the word “scam” hurt. I’ve been on this corner for 17 years. If something I’ve put in the window worries you, please come in and ask me, even if you think it’s going to be an awkward question. I’d much rather answer it across the counter. Priya, thank you for what you said, and thanks to everyone who spoke up for us. Your story about the Saturday chocolatines made me smile.\n\nTuesday is when you can come get your bread again, but **Saturday, January 23 is when we’re having the reopening celebration**, and everyone’s invited. Come have a coffee and a piece of the new bread, on us. You don’t need a carnet, and you don’t need to have been on my side of this thread. D. Bergeron, that invitation is for you too. I’ve spent a good part of my life on this corner, and thanks to M. Ferland I get to spend a good deal more of it here. That’s the news I wanted to celebrate with you. Come in on the 23rd and, for once, I can tell you to sit down and stay a while.\n\nHélène  \nBoulangerie Le Pétrin Doré",
+  "words": 880,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3040466606616974,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.08473231643438339,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.65625,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -2.316803455352783,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 53.7,
+    "effort": "low",
+    "output_tokens": 1130,
+    "input_tokens": 14976
+  }
+}

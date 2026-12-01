@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "blog-19",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "pass",
+  "reason": "",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": true
+  },
+  "output": "To: data-desk-blog\nReplying to: none\nCc: none\nSubject: Why we got the Wellsford Road collision count wrong\n\nBy Nell Garside\n\nOn 2 November we reported that Wellsford Road in Fishponds had recorded 41 injury collisions between 2021 and 2025, more than any other road in Bristol. The correct figure is 23, which puts Wellsford Road sixth. We corrected the table on Friday 6 November and added a note to the article. That note gave the right number, but it did not explain how we came to publish the wrong one.\n\nThe chair of the Fishponds Streets Forum wrote to us after a member went through the Department for Transport’s published records herself and could not get anywhere near 41. She was right. By the time the forum contacted us, parents were asking whether it was safe to walk their children to Wellsford Primary. The original article had 48,200 page views. Changing a figure in a table does not reach everyone who saw it the first time. I am sorry for the worry our reporting caused residents, and particularly those parents. It was our job to check the figure before publication, not a reader’s job to check it afterwards.\n\nThe mistake was in the way we matched collisions to roads. Each collision in the Department for Transport records has its own reference number, called an accident index. When we matched those records to road names, some of the same references appeared twice against the same road. We counted both entries. On Wellsford Road that added 18 to the total, mostly at the junctions with Pell Street and Kingsmere Road. Those were extra entries in our table, not extra collisions in the department’s records.\n\nWe reran the whole city table, counting each accident index only once per road. Kingsmere Road now comes first with 32 recorded injury collisions, followed by Alder Hill (31), Tanner’s Way (28), Crossfield Road (26) and Hambrook Lane (24). Of the 23 collisions on Wellsford Road, three were classed as serious and none was fatal. Moving from first to sixth does not make those injuries any less real. Nor does a five-year count, on its own, tell a parent how safe a particular walk to school is.\n\nResponsibility for the mistake rests with the Data Desk. From now on, before we publish a ranked table, a second analyst will reproduce it and check that the results agree. We will publish the cleaned data and the code alongside the table so that readers can check how we arrived at the figures.\n\nI would be glad to come to the Fishponds Streets Forum’s open meeting at Fishponds Library at 7pm on Tuesday 17 November to answer residents’ questions in person.",
+  "words": 433,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.04492934048175812,
+      "cutoff": 0.16412107646465302,
+      "reads_human": true,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.024266496300697327,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.9609375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 0.5039210319519043,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 526.4,
+    "effort": "low",
+    "output_tokens": 566,
+    "input_tokens": 16604
+  }
+}

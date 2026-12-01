@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "blog-09",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.55, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "# Why you can’t withdraw from Pinha right now\n\n*Inês, Product Designer at Pinha · Tuesday, 10 November 2026*\n\nSince 09:00 on Friday, 6 November, you haven’t been able to withdraw money from Pinha. Northvale Payments, the partner that holds your savings, blocked all outgoing transfers without warning. Deposits and round-ups have stopped too.\n\n**Your money is still in a safeguarded account, separate from Northvale’s own money. Northvale cannot use it as its own. But we can’t move it until Northvale releases it, and we don’t have a confirmed date for when you’ll be able to withdraw.**\n\n**If you need your money urgently for rent, medical costs, or because you’re at risk of losing your job, email `urgent@pinha.example` with `URGENTE` as the subject.** Tell us what you need the money for and when you need it. We’re trying to get individual releases for urgent cases. We can’t promise Northvale will approve them, but this is the best way to flag a deadline to us.\n\n## What happened\n\nOn Wednesday, 4 November, Northvale emailed us to say it was ending its agreement with Pinha. The email called it a “commercial termination,” gave us 30 days’ notice and cited a “risk appetite review.” It didn’t explain what had changed.\n\nTwo days later, at 09:00 on Friday, Northvale stopped all outgoing transfers. That wasn’t what its notice said would happen. Our account manager stopped answering our calls on Friday. We’ve called and got a voicemail in Lithuanian when what we need is someone who can tell us when you’ll get access to your savings.\n\nI’m angry about that. Northvale gave us 30 days’ notice and then blocked your withdrawals after two days. And I’m angry that we put ourselves in a position where one partner could do that. We relied on Northvale alone, with no backup. That was our mistake. You don’t have to choose between being angry at Northvale and being angry at us.\n\n## Where your money is\n\nNorthvale Payments is an electronic money institution based in Vilnius. It holds Pinha customer money in a safeguarded account, separate from the money it uses to run its business. Your savings haven’t been lost. The problem is that you can’t get to them, and neither can we until Northvale releases them.\n\nI designed the screen that says, “Your money is always yours, take it out anytime.” I look at it now and feel sick. You had every reason to take those words literally. We wrote them.\n\nA woman from Porto wrote to us in all caps. She’d spent three years saving for a car deposit, and the dealership had given her until Friday, 13 November. I read her email on the metro and nearly cried. I keep thinking about those three years and that one Friday. Saying her money is safeguarded answers one question. It doesn’t tell her what she’s supposed to do by Friday.\n\n## What we’re doing to restore withdrawals\n\nWe’ve already signed with a new partner, Ostra Bank in Lisbon. To move everyone’s balances over, we still need Northvale to send the file that shows how much each customer has, and we need Banco de Portugal’s approval.\n\nOur current estimate for the migration is **10 to 15 working days**. That’s an estimate, not a countdown to when you can withdraw. Both of those steps are still outstanding, and we don’t control when they’ll happen. Please don’t make a payment commitment based on that estimate.\n\nOn Saturday, 7 November, we filed complaints with Banco de Portugal and the Lithuanian central bank. Rui, our CEO, is spending today on calls with lawyers and Banco de Portugal. We’re working to restore access for everyone while also asking Northvale to release money in individual urgent cases.\n\n## What you can do today\n\n- **If you have an urgent deadline:** Email `urgent@pinha.example` with `URGENTE` as the subject. Put the date you need the money in the message so we can see it straight away.\n- **If you’ve already written to support:** Our three-person team has received about 1,900 emails since Friday. Replies are taking around two days. If you’ve already emailed about something urgent, use the urgent address above rather than waiting for a reply in the general queue.\n- **For your Pinha fee:** We’ve cancelled the monthly fee for November and December for everyone. You don’t need to ask for that.\n\nWe’ll post an update here **every Monday and Thursday** until this is resolved. The next one will be **Thursday, 12 November**, even if we’re still waiting. We’ll tell you what’s changed, what hasn’t and what we’re still waiting for.\n\nI’m sorry we told you that you could take your money out anytime and didn’t have a backup that could make good on that promise. I’m not going to ask you to calm down or be patient. If you have a deadline, please tell us what it is. And on Thursday, whether we have good news or not, we’ll be back here to tell you where things stand.\n\nInês",
+  "words": 835,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.552787184715271,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.9974472522735596,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 3.265625,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -2.5231378078460693,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 29.2,
+    "effort": "low",
+    "output_tokens": 1114,
+    "input_tokens": 19542
+  }
+}

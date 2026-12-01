@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "forum-07",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.28, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "I’ve read this thread for a long time but never posted. Today the daughter of one of my blister pack patients came in to return her mom’s unused packs and her glucose meter. I’ll call her Mrs. H. I’ve been thinking about her since I got home.\n\nMrs. H came in every week for years. She usually brought me something. Sometimes it was cake, and once it was a jar of pickles I had no idea what to do with. During Ramadan one year, she handed me a piece of cake wrapped in foil with my name on it and said, “Don’t eat it until sunset.” I hadn’t reminded her I was fasting. She just remembered.\n\nOnce I caught an interaction with a new prescription and called her doctor to sort it out. After that she told everybody I’d saved her life. I always told her I was just doing my job. She never stopped telling people, though.\n\nWhen her daughter brought the packs back, she also gave me a card. Mrs. H had written it a long time ago but never given it to me. In it, she called me her daughter. I managed to thank her, then went to the back room and cried. My tech covered the counter for a few minutes without asking me to explain.\n\nMy father was a pharmacist in Egypt. He knew whole families. When I was younger, it seemed like he couldn’t go anywhere without running into somebody he knew from the pharmacy. I thought it would be different when I came to Canada. I don’t know why I thought that, but I did. And then here was Mrs. H, remembering when I could eat my cake, and here was her daughter bringing me a card her mom had been holding on to.\n\nIn school they teach you pharmacology. They teach you to catch the interaction and what to say when you call the doctor. Nobody teaches you what to say when someone brings back the blister packs you made for a person you thought you’d see again next week.\n\nI know we’re supposed to keep some professional distance. I think I did. But when you see someone every week for years, you get used to hearing their voice. You start to look forward to seeing them. I think next week I’ll still look up at the door around the time she usually came in.\n\nHas anyone else had a patient like Mrs. H? I’d like to hear about them, if you feel like sharing.",
+  "words": 423,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2754494249820709,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.3709566295146942,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.0234375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -1.2277870178222656,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 19.3,
+    "effort": "low",
+    "output_tokens": 545,
+    "input_tokens": 19328
+  }
+}

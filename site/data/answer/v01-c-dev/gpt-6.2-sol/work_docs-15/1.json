@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "work_docs-15",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.47, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "# Lee — reckon we should go halves on a dumper?\n\nWe’ve been doing jobs together for 15 years, so I thought I’d put the sums down rather than bend your ear about it in the van.\n\nWe hired the tracked dumper from Sittingbourne for 14 days this year. At £85 a day plus £30 delivery each time, we spent roughly **£1,600 all in**. There’s a bloke in Faversham selling a **2019 500kg tracked dumper for £1,650 ono**. That’s **£825 each** at the asking price, and he says it had new tracks last spring. We can keep it under cover in my lean-to at the yard.\n\nIf we use it as much as we did this year, it’ll pay for itself in about a year. Even at half that use, it’s about two years. That’s before servicing and repairs, but we’ve already got three patio digs and the Boughton drive booked in for spring, so it won’t just sit there.\n\nIt’s not only the hire bill, either. In September the hire place didn’t have one, so we barrowed six ton of muck out of the Hernhill job. That cost us two extra days and your back was gone for a week. Then there was the time the delivery driver turned up at 11 and we lost half the morning. With our own, we can get cracking when we turn up.\n\nI’d say we split servicing and normal wear and tear 50/50, and if one of us breaks something, whoever broke it pays. If it turns out we’re not using it enough, we can sell it on. They tend to hold their value.\n\n**Fancy coming to Faversham with me this Saturday to have a look before someone else gets it?** We can see it running, check those tracks and see if he’ll take a bit less. No need to decide till we’ve both seen it.",
+  "words": 314,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.4725611209869385,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.45826447010040283,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 4.15625,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -2.5061285495758057,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 16.0,
+    "effort": "low",
+    "output_tokens": 407,
+    "input_tokens": 19220
+  }
+}

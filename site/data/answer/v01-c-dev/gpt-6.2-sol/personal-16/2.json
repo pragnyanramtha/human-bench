@@ -1,0 +1,79 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "personal-16",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "checks",
+  "reason": "formatting",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "**An open letter: Why the pier runs warmer than the offshore buoy**\n\nA few people have asked why my pier logger reads warmer than the offshore buoy. In October, the pier averaged 15.9 °C and the buoy averaged 14.1 °C—a gap of 1.8 °C. In winter, that gap shrinks to about 0.4 °C. The difference is real, but it’s not a sign that the logger is broken. The two instruments are measuring different water.\n\nMy logger is strapped to a piling 3 meters down, about 150 meters from shore. The buoy is roughly 25 kilometers offshore, with its sensor just below the surface over deep water. The shallow water near the pier warms on sunny afternoons, and this part of the bay is sheltered from the upwelling that helps keep offshore water cold. One reader sent me a screenshot with the two records overlaid. It was genuinely helpful: you could see the gap widen on sunny afternoons.\n\nThe logger takes a reading every 10 minutes. I pull it every six weeks to download the data and replace the battery once a year. To check its calibration, I compare it with a lab reference thermometer at two temperatures: in an ice bath and in a room-temperature water bath. At the last check, in September 2026, the logger read 0.12 °C high, well within spec and far too little to explain the October gap. When I pulled it in August, it had a colony of barnacles and a decorator crab living on the housing. The readings didn’t change after I cleaned it.\n\nNeither instrument is the right one for every question. If you want to know what the water is doing offshore, look at the buoy. If you’re diving the breakwater and want to know what to expect a few meters down, the pier logger is the more relevant number.\n\nIf you’d like the raw CSV to plot or compare for yourself, just email me.",
+  "words": 323,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "format",
+        "kind": "formatting",
+        "detail": "not allowed in personal: bold"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.4759296476840973,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.9633889198303223,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 5.75,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 5.851510047912598,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 12.3,
+    "effort": "low",
+    "output_tokens": 404,
+    "input_tokens": 19268
+  }
+}

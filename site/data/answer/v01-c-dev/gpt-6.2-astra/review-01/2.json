@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "review-01",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.30, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: kitbash-market/murmur-dialogue/reviews\nReplying to: none\nCc: none\nSubject: 4 stars — we built Lanternfolk with Murmur, and we’re staying on 3.1.4\n\nIf you’re looking at Murmur for the first time, the thing I’d want to know before spending $29 is that the version on the listing, 3.2.0, has a save bug. Ines has said this is her last release, so don’t buy it counting on a fix or ongoing support. I’m giving it four stars for what it’s let me make over the last four years, but that bug and the lack of support are why it’s not five.\n\nHere’s what broke for us: when we loaded a save made in 3.1.x into 3.2.0, every Murmur variable went back to its default. In Lanternfolk that meant the ferryman forgot you’d already paid him. You could load the game just fine and only find out something was wrong when he asked you for the fare again.\n\nIf you’ve hit this too, back up your project and saves first. Get the 3.1.4 release and replace the Murmur folder inside your project’s addons folder with the one from 3.1.4. Then try loading a copy of a save from before the update. Our old saves loaded correctly again, and another dev in the bug thread confirmed the rollback worked for them too. We’re keeping a copy of 3.1.4 and skipping the 3.2 update. I can vouch for that working with our 3.1.x saves; I don’t know what it’ll do for a save you’ve overwritten in 3.2.\n\nThat ferryman is also why I wanted to write this. His scene was the whole first prototype of Lanternfolk. I made it in one weekend in 2022 with a $19 copy of Murmur. That was the weekend I decided to quit my job at the mobile studio. Now we’ve got 412 dialogue nodes and nine languages going through Murmur’s CSV export, and that same guy is still there collecting his fare. I honestly don’t think Lanternfolk would exist without this tool.\n\nI understand the one-star reviews about broken saves. I filed the bug thread for a reason. What I don’t think is fair is saying Ines took the money and ran. I paid $19 once and got four years of updates. That matters to me, even though it doesn’t fix 3.2 for anyone buying it tonight.\n\nThe source is public under MIT now, so anyone can fork it. I might take a look myself after launch. For now, 3.1.4 is the version I’m trusting with my game. Thanks, Ines, for helping me get that first scene made.",
+  "words": 408,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2970978915691376,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.30590084195137024,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.380859375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 6.4334716796875,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 69.5,
+    "effort": "low",
+    "output_tokens": 592,
+    "input_tokens": 15700
+  }
+}

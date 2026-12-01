@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "work_docs-19",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.29, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Thanks for asking me, Deirdre. I appreciate you giving me a chance to say what would help before you take this to SMT on Friday. I understand why Bronwyn needs the extra pair of hands with 24 little ones, and I’m not asking you to change the allocation. I am sad about it, though.\n\nNoma’s been with me in the Seahorses for three years, right from my first year of teaching. She showed me everything from how to do the sign-in sheets to how to manage the parent WhatsApp group without losing my mind. I know she’ll only be across the courtyard, but I’ll miss having her in the room with me. The children ask for “Noma’s song” every day, which tells you what her isiXhosa songs at morning ring mean to them.\n\nCould Charlene come in for a day or two between 1 and 4 December, if she’s available, to meet Noma and see the routine while the children are still here? I know she only starts on 11 January, but seeing how Noma takes over at the gate when a child needs a bit longer to say goodbye would be more useful than anything I could put in a handover note.\n\nCould Noma also pop across for morning ring during the first week back, from 14 January, even just for 15 minutes each morning? Luthando and Mia already know her from aftercare, so they’d have a familiar face while everyone settles in, and Charlene and I could learn the songs alongside the children. Those two things would make a real difference to how we start the year.",
+  "words": 269,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2875964641571045,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.480433851480484,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.328125,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 6.528271675109863,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 59.6,
+    "effort": "low",
+    "output_tokens": 334,
+    "input_tokens": 14708
+  }
+}

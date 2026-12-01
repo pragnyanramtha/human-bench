@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "forum-06",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.27, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: t-4471\nReplying to: p01\nCc: none\nSubject: none\n\nOn behalf of Cascade Legal Rights Project, thank you for raising this concern. Getting a letter from a law firm soon after you’ve asked for help with a housing problem can be frightening. It’s reasonable to wonder how the firm got your name, and you deserve a clear answer about what happens to the information you give us.\n\nOur policy prohibits us from sharing, selling or otherwise disclosing information about clinic attendees to landlords or their attorneys. We keep clinic sign-in records within Cascade Legal Rights Project and store them under lock and key.\n\nEviction filings in magistrate court are public records. Some law firms use those filings to send mail to tenants. That is a likely explanation for letters of this kind, but we can’t say how a firm obtained a name for any particular mailing. To protect everyone’s privacy, we won’t confirm whether anyone attended the clinic or discuss anyone’s situation here.\n\nSaturday’s free tenant rights clinic is still happening on November 14, from 10 a.m. to 1 p.m. The library meeting room will be closed for repairs, so we’ll be at the Mt Zion fellowship hall in East Atlanta instead. The side entrance by the parking lot is accessible. No appointment is needed. Our volunteer attorneys and staff can review eviction notices and court papers with you and explain your options.\n\nYou’re welcome at the clinic, and you’re welcome to ask us questions before deciding whether to come. Please leave names, addresses and case details off the public board. If you’d rather talk with us directly about privacy or need help finding the hall, email clinic@cascaderights.example or call our office at 404-555-0187.",
+  "words": 275,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2672346830368042,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.05924112722277641,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.11328125,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 4.651949882507324,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 16.2,
+    "effort": "low",
+    "output_tokens": 361,
+    "input_tokens": 15610
+  }
+}

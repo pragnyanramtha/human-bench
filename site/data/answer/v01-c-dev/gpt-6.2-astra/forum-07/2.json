@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "forum-07",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.22, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "This is my first time posting in this thread. Today Mrs. H.’s daughter came in to return her mum’s unused blister packs. I knew Mrs. H. had died, but seeing those packs come back was hard in a way I hadn’t expected. I’ve been thinking about her since I got home.\n\nMrs. H. came in every week for years. She liked to bring me something when she picked up her pack, usually something to eat. One time during Ramadan she brought me cake. She’d wrapped my piece so I could take it home, and she reminded me to save it for after sunset. What I keep thinking about is that she must have been at home wrapping up that cake, thinking about when I’d be able to eat it. I was there to look after her, and there she was looking after me.\n\nOnce I spotted an interaction on a new prescription and called the doctor to get it sorted out. After that she told people I’d saved her life. I was always a little embarrassed by that. It was a phone call, the kind we all make. I wish now I’d spent a little less time explaining to her that I was just doing my job and a little more time letting her thank me.\n\nAlong with the packs, her daughter brought me a card. Mrs. H. had written it for me some time ago but never got around to giving it to me. I’ll keep her words to myself, but I hadn’t known until I read them that she thought of me as family. My coworker covered the counter for a few minutes so I could go in the back and cry.\n\nMy father was a pharmacist in Egypt. He knew whole families through his pharmacy. I used to think working in Canada would be different. Then someone comes in every week for years, and somewhere in there you stop needing to look at the pickup list to know who you’re going to see that day. I understand my father a little better now.\n\nIn school they taught me how to catch that interaction. Nobody taught me what to say to a daughter standing across the counter with her mum’s medication and a card for me. I hope she knows how much it meant that she thought to bring it in.\n\nDo any of you have a patient you still think about on the day they used to come in?",
+  "words": 412,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.22487586736679077,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.03889470919966698,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -2.46875,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 1.6613543033599854,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 69.0,
+    "effort": "low",
+    "output_tokens": 474,
+    "input_tokens": 14381
+  }
+}

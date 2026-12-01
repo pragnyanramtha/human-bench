@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "forum-19",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.37, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Sizwe, **key out, laaitie. Don’t crank it again, don’t top it up with diesel, and don’t drive it. Get it towed.** Check your insurance policy for roadside towing before you pay a tow guy cash. Most policies include it.\n\nKobus means well, but that’s old Land Rover advice. Your D-Max is a modern common-rail diesel. Adding diesel doesn’t get rid of the petrol, and every time you crank it the pump is turning without the lubrication it gets from diesel.\n\nBecause it knocked, stalled and you cranked it a few more times, there could be damage to the high-pressure pump or injectors. That doesn’t mean the engine is finished, and it doesn’t mean you’re in for R40 000. Get the pump and injectors checked first. If they’re okay, a tank drain, line flush, new fuel filter and bleed usually comes to **R2 500–R4 500**. Nobody can promise you a total tonight sitting next to the bakkie in the dark.\n\nMy shop’s in Umbilo. We’re open Saturday 7 to 12. Thabo can check it first thing and, if all’s well, get it drained. But borrow a bakkie for the cake and sound anyway. Don’t plan your wedding around a drained tank.\n\nAnd if you’re feeling like the only oke who’s ever done this: in my first year as an apprentice, in ’95, I put diesel in the boss’s Golf. He still tells that story at every braai. You’ll laugh about this one too. Just not with the key in your hand.\n\nCongrats to you both, man.",
+  "words": 255,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.36691179871559143,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.038055334240198135,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.9921875,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -4.181422710418701,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 12.6,
+    "effort": "low",
+    "output_tokens": 351,
+    "input_tokens": 19740
+  }
+}

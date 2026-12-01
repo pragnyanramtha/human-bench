@@ -106,23 +106,23 @@ J = `reports/judge-cpu-baselines.md`; E = `experiments/judge_cpu/README.md`.
 
 | Paper material | Numerical evidence |
 |---|---|
-| Abstract, introduction, score definition, conclusion | R; L (212 tasks, 132 public = 52 + 80, 80 held-out; eleven models, three samples; overall 1.9–23.1%; public 2.3–22.0%, held-out 1.2–25.0%; all-task quality 27.0–83.3%); C (801 human texts) |
+| Abstract, introduction, score definition, conclusion | R; L (212 tasks, 132 public = 52 + 80, 80 held-out; thirteen models, three samples; overall 1.9–23.1%; public 2.3–22.0%, held-out 1.2–25.0%; all-task quality 27.0–83.3%); C (801 human texts) |
 | Task channels and modes | L and current task YAML files, recomputed in section G of checker: human-reference tasks 16 review, 10 email, 9 personal, 8 forum, 5 blog, 4 work documents; invented 10 per channel and modes 36/13/23/8 |
 | Table 1: AI-text detectors | R detector and reference-count tables; C thresholds; E preprocessing |
 | Table 2: models, reasoning effort, judges | R Runs (effort per model, checked by the script); `floor.py` company routing |
 | Reasoning-effort control (setup, limitations) | `reports/effort-control-v0.1.md`: 66 tasks, two outputs; Fable 17.4% high against 17.4% low, 0.0 [−6.8, 6.8]; Astra 14.4% medium against 9.8% high, −4.5 [−10.6, 0.8]; Sol 13.6% low against 10.6% high, −3.0 [−7.6, 2.3] |
 | How outputs were collected | R Runs: hosted clients or a hosted inference service, default effort, tools off, one fixed system line, client framing |
 | Table 3 (leaderboard), Tables 7–8 (outcomes, kind breakdown), Figures 4–6 | First three model tables of R: overall, public, held-out and all-task quality; the three failed outcomes over all tasks; scores by kind of task. All rows and intervals checked; overall ordering and point estimates also checked against L; the figures' data checked against the same tables |
-| Figure 3 | C: 801 human scores, threshold 0.1641, human median 0.012; L: 4,181 outputs passed the first two gates, 716 of them at or below the threshold (17%), median 0.33 |
+| Figure 3 | C: 801 human scores, threshold 0.1641, human median 0.012; L: 5,213 outputs passed the first two gates, 918 of them at or below the threshold (18%), median 0.32 |
 | Table 4: the four AI-text detectors used for AI-text detector | First detailed pass-all-gates table of R, all rows checked |
-| Table 5: programmatic-check failures and waiver | First failure-kind table of R, columns 0/1/2/3/8; ten models have formatting as largest kind, including the three GPT models other than Luna; Astra's increase is 1.9 points |
+| Table 5: programmatic-check failures and waiver | First failure-kind table of R, columns 0/1/2/3/8; twelve of thirteen models have formatting as largest kind (Luna is the exception); GPT-6.2 Astra's increase, 2.0 points, is the largest |
 | Table 6: surface features | S, all model cells checked; human row 12%, 18.6 words/sentence, 416 words; 156 outputs except MiniMax 153 |
-| Public pooled outcomes (secondary part) | L: 1,455 / 343 / 2,129 / 429 of 4,356 (33.4 / 7.9 / 48.9 / 9.8%) |
-| Private pooled outcomes (secondary part) | L: 790 / 227 / 1,336 / 287 of 2,640 (29.9 / 8.6 / 50.6 / 10.9%) |
-| Real-writing pooled outcomes | L: 677 / 68 / 910 / 61 of 1,716 (39.5 / 4.0 / 53.0 / 3.6%); 18 of 52 tasks have passed outputs |
-| Pass concentration | L: email 26/330, blog 19/165, others 16/1,221 on 37 tasks; no work-document pass |
-| Conditional unflagged shares | L: Fable 17/88 (19.3%), Sol 13/131 (9.9%) |
-| Ledger size and sampling | L: 6,996 rows = 4,356 public + 2,640 private; 156 per model on human-reference tasks, 240 per model per synthetic split |
+| Public pooled outcomes (secondary part) | L: 1,590 / 363 / 2,621 / 574 of 5,148 (30.9 / 7.1 / 50.9 / 11.1%) |
+| Private pooled outcomes (secondary part) | L: 860 / 242 / 1,674 / 344 of 3,120 (27.6 / 7.8 / 53.7 / 11.0%) |
+| Real-writing pooled outcomes | L: 734 / 68 / 1,113 / 113 of 2,028 (36.2 / 3.4 / 54.9 / 5.6%); 25 of 52 tasks have passed outputs |
+| Pass concentration | L: email 40/390, blog 34/195, others 39/1,443 on 37 tasks; no work-document pass |
+| Conditional unflagged shares | L: highest GPT-6.2 Astra 30/128 (23.4%) |
+| Ledger size and sampling | L: 8,268 rows = 5,148 public + 3,120 private; 156 per model on human-reference tasks, 240 per model per synthetic split |
 | Manifest and probe | M: 319 selected, 57 active, 52 panel-usable; R: five flagged; M: 19 pinned, 38 unpinned |
 | Reference selection, dates and median | M sourcing section; S median 416 words |
 | Judge references and junk | R plus validation `stats`: Sonnet 217/217, Terra 208/217; each rejects 260 junk pieces |
@@ -197,6 +197,7 @@ experimental results. No remaining experimental result lacks a report or read-on
 
 ## Claims revised or removed
 
+- 2026-12-01: GPT-6.2 Sol and GPT-6.2 Astra added (13 models, both at their default low effort, judged by Claude Sonnet 5.5). GPT-6.2 Astra is second overall (18.7%) with an interval that overlaps Fable's, so "Fable stands clear" was removed; it has the highest human-reference point estimate (19.2%), and the two GPT-6.2 models are the only ones that score higher on human-reference tasks than on held-out tasks. The surface-feature table includes both; its ranges are unchanged.
 - Sol no longer has a higher public point estimate than Astra; Astra is now second publicly.
 - Sol no longer has the highest real-writing point estimate: Fable 10.9%, Astra 9.0%, Sol 8.3%, with overlapping intervals.
 - Fable no longer stands out *only* on synthetic tasks; it has the highest real-writing point estimate too.

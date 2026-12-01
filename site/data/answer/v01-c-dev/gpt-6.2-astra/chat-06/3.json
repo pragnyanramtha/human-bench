@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "chat-06",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.28, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: #jobs\nReplying to: none\nCc: none\nSubject: Desert Palms\n\nMarco, you told me Saturday all 14 units at Desert Palms were done and you’d dropped the keys with Yvette. This morning Lupe checked the sheet. Not one code for the whole job. Yvette called at 7:50 because the tenant in 9B lost her key and needs three copies today. I’ve got nothing to cut from. And my black pinning tray is sitting on the leasing office counter with the pins still in it.\n\nI’m pissed, Marco. I put this out to everybody in August. Every rekey, every master job: address, unit and code in the sheet SAME DAY, before you leave the van. It’s not optional. In September I had to tell you to get the Kessler codes in the sheet. Now I’m telling you again, and Yvette and her tenant are the ones waiting.\n\nGet with Yvette and go back out there today. Decode 9B first and get it in the sheet. Call me as soon as it’s in so I can cut those three keys. Don’t wait until you’ve worked through the rest of the building to call. Decode and log all 14 today if you can. If there are units you can’t get into, tell me which ones before you head back so we can arrange access with Yvette. Pick up my tray and bring it back to the shop.\n\nYou’re good with your hands. I trust your work on a lock. I need to be able to trust that when you tell me a job is done, the next guy can open the sheet and cut a key. That’s part of the job too.",
+  "words": 269,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2791284918785095,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.01523500680923462,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -4.3125,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -1.3746492862701416,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 22.4,
+    "effort": "low",
+    "output_tokens": 357,
+    "input_tokens": 15131
+  }
+}

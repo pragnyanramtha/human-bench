@@ -26,7 +26,7 @@ REPO = Path(__file__).resolve().parents[1]
 HEADLINE = "editlens-llama-3.2-3b"
 
 # The versions of the source files that paper/humanbench.tex was last checked against (first 16 hex of SHA-256).
-SNAPSHOT = {'NOTICE.md': 'dae39ce1e2757681', 'README.md': '294907650f74f4b7', 'private/judge_cache/in/humans.jsonl': '9cf6fa977c640539', 'reports/calibration-v0.1.json': '48d2806683d4ad3f', 'reports/judge-cpu-baselines.md': 'ad3eaad82778f09f', 'reports/ledger-v0.1.jsonl': '022fca01054bd436', 'reports/results-v0.1.md': 'd170258a60184419', 'reports/surface-features-v0.1.md': '151916a221356a41', 'reports/workspace-format-v0.1.md': '13d84a4f4dcb9af1', 'scripts/audit/card_prompt.md': 'e495515818b7aaa9', 'scripts/refcards/build_prompt.md': '8e724098ade3c986', 'scripts/refcards/memprobe.py': '7ef0ba4f5570fbe3', 'src/humanbench/harness/report_v01.py': '3b1f79aeb7bd219e', 'src/humanbench/refs.py': '029c9987aa2141df', 'src/humanbench/scoring/floor.py': '757abc9d2e35c97d', 'src/humanbench/scoring/verifiers.py': '8e5fdb9f418a5bc4', 'tasks/ref/MANIFEST.json': '696bae4cbdc1846c', 'tasks/ref/MANIFEST.md': '35d0c9916128187b', 'tasks/ref/ref-review-02/card.yaml': '11048fe278003169', 'reports/effort-control-v0.1.md': '30ac9f6af4d6dd25', 'tasks/dev/work_docs-15/card.yaml': '851315ee142c15c3'}
+SNAPSHOT = {'NOTICE.md': 'dae39ce1e2757681', 'README.md': '9f6185a7bc1a8f8d', 'private/judge_cache/in/humans.jsonl': '9cf6fa977c640539', 'reports/calibration-v0.1.json': '48d2806683d4ad3f', 'reports/judge-cpu-baselines.md': 'ad3eaad82778f09f', 'reports/ledger-v0.1.jsonl': '3121e2fe755484be', 'reports/results-v0.1.md': '38084840fb941bfe', 'reports/surface-features-v0.1.md': 'f6c88d46a9ba0d7f', 'reports/workspace-format-v0.1.md': '13d84a4f4dcb9af1', 'scripts/audit/card_prompt.md': 'e495515818b7aaa9', 'scripts/refcards/build_prompt.md': '8e724098ade3c986', 'scripts/refcards/memprobe.py': '7ef0ba4f5570fbe3', 'src/humanbench/harness/report_v01.py': '3b1f79aeb7bd219e', 'src/humanbench/refs.py': '029c9987aa2141df', 'src/humanbench/scoring/floor.py': '7e64dc2faf89f061', 'src/humanbench/scoring/verifiers.py': '8e5fdb9f418a5bc4', 'tasks/ref/MANIFEST.json': '13e7a4c13b49a7b5', 'tasks/ref/MANIFEST.md': '546fddccf3928f1c', 'tasks/ref/ref-review-02/card.yaml': '11048fe278003169', 'reports/effort-control-v0.1.md': '30ac9f6af4d6dd25', 'tasks/dev/work_docs-15/card.yaml': '851315ee142c15c3'}
 import hashlib
 
 # A source under private/ is not distributed: where it is absent it cannot be compared and is skipped.
@@ -288,7 +288,7 @@ for rs in (ref,):
 require(f'{len(rows):,}')
 require(f'{len(won)} of {len(cards)} tasks')
 require(f'{len(cards)} usable for every launch model')
-for m in ('claude-fable-5-2', 'gpt-6.1-sol'):
+for m in ('gpt-6.2-astra',):
     good = [r for r in ref if r['model']==m and r['scripted'] and r['floor']==1]
     n = sum(human(r) for r in good)
     require(f'{n} of {len(good)} ({pct(n,len(good))}\\%)')
@@ -323,14 +323,14 @@ require(f'{len(manifest["cards"])} texts were selected')
 def value(x):
     return float(nums([x])[0])
 fmt_count = sum(value(c[0]) == max(value(x) for x in c[:8]) for c in ref_fail.values())
-words = {8:'eight',9:'nine',10:'ten',11:'eleven'}
-require(f'formatting as the most frequent programmatic-check failure for {words[fmt_count]} of eleven models')
+words = {8:'eight',9:'nine',10:'ten',11:'eleven',12:'twelve',13:'thirteen'}
+require(f'formatting as the most frequent programmatic-check failure for {words[fmt_count]} of {words[len(models)]} models')
 waivers = {m:value(c[8])-value(ref_all[m][0]) for m,c in ref_fail.items()}
 winner=max(waivers,key=waivers.get)
-require(f'raises Astra by {waivers[winner]:.1f} percentage points')
-assert winner=='gpt-6-astra'
+require(f'raises GPT-6.2 Astra by {waivers[winner]:.1f} percentage points')
+assert winner=='gpt-6.2-astra'
 private_lower = sum(value(board[m][2]) < value(kinds_t[m][1]) for m in models)
-require(f'yet {words[private_lower]} of the eleven models score lower')
+require(f'yet {words[private_lower]} of the {words[len(models)]} models score lower')
 # Validate detector table, formerly unchecked.
 pos=tex.index('\\label{tab:detectors}')
 detblock=tex[tex.rindex('\\begin{tabular}',0,pos):pos]
@@ -366,12 +366,12 @@ require(f'{min(quality.values()):.1f}\\% to {max(quality.values()):.1f}\\%'.repl
 assert max(public_scores,key=public_scores.get)=='claude-fable-5-2'
 assert min(public_scores,key=public_scores.get)=='gpt-6-luna'
 assert public_scores['gpt-6-astra']>public_scores['gpt-6.1-sol']
-assert sorted(public_scores,key=public_scores.get,reverse=True).index('deepseek-v4p1-flash-1017')==6
+assert sorted(public_scores,key=public_scores.get,reverse=True).index('deepseek-v4p1-flash-1017')==8
 private_scores={m:value(board[m][2]) for m in models}
-assert sorted(private_scores,key=private_scores.get,reverse=True).index('deepseek-v4p1-flash-1017')==1
+assert sorted(private_scores,key=private_scores.get,reverse=True).index('deepseek-v4p1-flash-1017')==2
 assert all(value(kinds_t[m][0])<value(kinds_t[m][1]) for m in models)
 assert sum(value(kinds_t[m][0])==0 for m in models)==2
-assert sorted(kinds_t,key=lambda m:value(kinds_t[m][0]),reverse=True)[:3]==['claude-fable-5-2','gpt-6-astra','gpt-6.1-sol']
+assert sorted(kinds_t,key=lambda m:value(kinds_t[m][0]),reverse=True)[:3]==['gpt-6.2-astra','gpt-6.2-sol','claude-fable-5-2']
 largest=Counter()
 for m in models:
     counts=Counter(stop(r) for r in rows if r['model']==m)
@@ -431,12 +431,14 @@ require(f"the median human text scores {det['human_median']:.3f} and the median 
 require(f"{round(100 * det['humans_at_or_below'] / det['humans'])}\\% of them stay at or below")
 nine = sum(max(('failed task checks', 'failed quality review', 'flagged as AI'), key=lambda k: fd['models'][m]['outcomes'][k])
            == 'flagged as AI' for m in board)
-require(f'the most common failure for {words[nine]} of the eleven models')
-assert all(fd['models'][m][k][0] == max(fd['models'][x][k][0] for x in board) for k in ('ref', 'dev', 'test')
-           for m in ['claude-fable-5-2'])  # "the highest point estimate in all three panels"
-assert all(fd['models'][m]['ref'][0] < min(fd['models'][m]['dev'][0], fd['models'][m]['test'][0]) for m in board)
+require(f'the most common failure for {words[nine]} of the {words[len(board)]} models')
+assert all(fd['models'][m][k][0] == max(fd['models'][x][k][0] for x in board)
+           for m, k in (('gpt-6.2-astra', 'ref'), ('claude-fable-5-2', 'dev'), ('claude-fable-5-2', 'test')))
+# "GPT-6.2 Astra has the highest point estimate in the left panel and Claude Fable 5.2 in the other two"
+assert all(fd['models'][m]['ref'][0] < fd['models'][m]['dev'][0] for m in board)
+assert sorted(m for m in board if fd['models'][m]['ref'][0] >= fd['models'][m]['test'][0]) == ['gpt-6.2-astra', 'gpt-6.2-sol']
 top, second = (fd['models'][m]['overall'] for m in list(board)[:2])
-assert top[1] > second[2]  # "Claude Fable 5.2 stands clear": its interval does not reach the next model's
+assert list(board)[:2] == ['claude-fable-5-2', 'gpt-6.2-astra'] and top[1] <= second[2]  # "lead with overlapping intervals"
 print(f"   figure data: {len(board)} models x 10 values match the report; detector panel {det['humans']} human texts, "
       f"{det['answers_reaching_gate']} outputs, {det['answers_at_or_below']} at or below the threshold")
 

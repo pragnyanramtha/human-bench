@@ -7,7 +7,7 @@
 
 <h3 align="center">Can AI write like a human?</h3>
 
-<p align="center">We gave 11 models everyday writing jobs and ran the answers past an AI detector.</p>
+<p align="center">We gave 13 models everyday writing jobs and ran the answers past an AI detector.</p>
 
 <p align="center">
   <a href="https://humanbench.agent7.dev"><img src="https://img.shields.io/badge/Leaderboard-2B4EE6?style=for-the-badge" alt="Leaderboard"></a>
@@ -16,23 +16,25 @@
   <a href="#quickstart"><img src="https://img.shields.io/badge/Quickstart-5E6673?style=for-the-badge" alt="Quickstart"></a>
 </p>
 
-HumanBench gives a model an everyday writing task (an email, a forum reply, a review, a post, a work document; 250 to 4,000 words; any tone) and puts each output through three gates. v0.1 is a research preview: 11 models, 212 tasks, 3 samples per task.
+HumanBench gives a model an everyday writing task (an email, a forum reply, a review, a post, a work document; 250 to 4,000 words; any tone) and puts each output through three gates. v0.1 is a research preview: 13 models, 212 tasks, 3 samples per task.
 
 ## Leaderboard (v0.1)
 
 | # | Model | HumanBench score | Public | Held-out | Answer quality |
 |---|---|---|---|---|---|
 | 1 | Claude Fable 5.2 | **23.1%** [18.9, 27.8] | 22.0% | 25.0% | 58.5% |
-| 2 | GPT-6 Astra | **12.6%** [8.8, 16.5] | 13.6% | 10.8% | 83.3% |
-| 3 | GPT-6.1 Terra | **11.5%** [7.7, 15.4] | 11.6% | 11.2% | 70.9% |
-| 4 | Claude Opus 5.5 | **11.3%** [8.0, 14.9] | 10.4% | 12.9% | 57.1% |
-| 5 | Claude Sonnet 5.5 | **11.0%** [7.9, 14.5] | 10.4% | 12.1% | 51.9% |
-| 6 | GPT-6.1 Sol | **11.0%** [7.4, 14.8] | 11.9% | 9.6% | 81.6% |
-| 7 | DeepSeek V4.1 Flash 1017 | **9.7%** [6.9, 12.9] | 7.6% | 13.3% | 60.8% |
-| 8 | Kimi K3.1 Pro | **7.9%** [5.0, 11.0] | 7.3% | 8.8% | 70.3% |
-| 9 | Claude Haiku 5.5 | **7.1%** [4.4, 10.1] | 5.8% | 9.2% | 41.0% |
-| 10 | MiniMax M3.1 Flash | **5.5%** [3.5, 7.7] | 5.6% | 5.4% | 27.0% |
-| 11 | GPT-6 Luna | **1.9%** [0.6, 3.3] | 2.3% | 1.2% | 54.9% |
+| 2 | GPT-6.2 Astra | **18.7%** [14.3, 23.1] | 21.2% | 14.6% | 82.5% |
+| 3 | GPT-6.2 Sol | **13.1%** [9.3, 17.0] | 15.4% | 9.2% | 79.7% |
+| 4 | GPT-6 Astra | **12.6%** [8.8, 16.5] | 13.6% | 10.8% | 83.3% |
+| 5 | GPT-6.1 Terra | **11.5%** [7.7, 15.4] | 11.6% | 11.2% | 70.9% |
+| 6 | Claude Opus 5.5 | **11.3%** [8.0, 14.9] | 10.4% | 12.9% | 57.1% |
+| 7 | Claude Sonnet 5.5 | **11.0%** [7.9, 14.5] | 10.4% | 12.1% | 51.9% |
+| 8 | GPT-6.1 Sol | **11.0%** [7.4, 14.8] | 11.9% | 9.6% | 81.6% |
+| 9 | DeepSeek V4.1 Flash 1017 | **9.7%** [6.9, 12.9] | 7.6% | 13.3% | 60.8% |
+| 10 | Kimi K3.1 Pro | **7.9%** [5.0, 11.0] | 7.3% | 8.8% | 70.3% |
+| 11 | Claude Haiku 5.5 | **7.1%** [4.4, 10.1] | 5.8% | 9.2% | 41.0% |
+| 12 | MiniMax M3.1 Flash | **5.5%** [3.5, 7.7] | 5.6% | 5.4% | 27.0% |
+| 13 | GPT-6 Luna | **1.9%** [0.6, 3.3] | 2.3% | 1.2% | 54.9% |
 
 Brackets are 95% bootstrap intervals over tasks. Scores are low because the detector flags most outputs. Every table: [reports/results-v0.1.md](reports/results-v0.1.md).
 
@@ -117,7 +119,7 @@ Working files go under `private/`, which git ignores. The report uses the publis
 - **Old human text against new model text.** The human calibration texts and human references were written before 2022-11-30, mostly 1999 to 2017. A detector may separate them from model text partly by period, source or formatting.
 - **The detector is older than the models.** A newer model is more likely to fall outside what the detector learned, so a higher score may reflect the detector's age.
 - **Models under test helped make the benchmark.** Synthetic tasks were drafted by Claude Opus 5.5 and revised by GPT-6.1 Sol; human-reference tasks were built and audited by GPT-6.1 Sol; the judges are Claude Sonnet 5.5 and GPT-6.1 Terra. A model family may be helped by material it wrote or hurt by a rival's judge. Neither effect is measured.
-- **Reasoning effort differs between models.** Each model ran at its own default: Claude Fable 5.2 and Claude Sonnet 5.5 high; Claude Opus 5.5, Claude Haiku 5.5, GPT-6 Astra and GPT-6 Luna medium; GPT-6.1 Sol and GPT-6.1 Terra low; open-weight models at the provider default. A control on 66 public tasks found no gain from more effort: Claude Fable 5.2 at low scored the same, and GPT-6 Astra and GPT-6.1 Sol at high scored 4.5 and 3.0 points lower, with intervals that include zero ([reports/effort-control-v0.1.md](reports/effort-control-v0.1.md)).
+- **Reasoning effort differs between models.** Each model ran at its own default: Claude Fable 5.2 and Claude Sonnet 5.5 high; Claude Opus 5.5, Claude Haiku 5.5, GPT-6 Astra and GPT-6 Luna medium; GPT-6.2 Sol, GPT-6.2 Astra, GPT-6.1 Sol and GPT-6.1 Terra low; open-weight models at the provider default. A control on 66 public tasks found no gain from more effort: Claude Fable 5.2 at low scored the same, and GPT-6 Astra and GPT-6.1 Sol at high scored 4.5 and 3.0 points lower, with intervals that include zero ([reports/effort-control-v0.1.md](reports/effort-control-v0.1.md)).
 - **How models were accessed.** Outputs were collected through each provider's hosted client or a hosted inference service, with tools off, default sampling and the fixed system line. Client software can add framing text of its own around a request, which could not be removed; an output that repeated any of it was discarded and regenerated. Access differed between model families, and results may differ from other ways of calling the same models.
 - **Two judges, not equally strict.** A judge never scores its own company's model: Claude Sonnet 5.5 judges every model except Anthropic's, which GPT-6.1 Terra judges. On 377 outputs both read, they passed 86.5% and 79.3% and agreed on 87.0%. In validation both rejected all 260 junk outputs; Claude Sonnet 5.5 passed all 217 reference texts and GPT-6.1 Terra 208. Anthropic models therefore face a slightly stricter judge.
 - **The audit is done by a model and is not stable.** On a second look at tasks still in the audit loop, the auditor raised new findings on 37 of 72 it had passed earlier. A clean audit means no blocker or major finding in one pass, not that a second pass would find nothing.

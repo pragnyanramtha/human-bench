@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "review-04",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.19, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: reviews/arroyo-precision-works\nReplying to: none\nCc: none\nSubject: 5/5 — Caught my drawing error and delivered in nine days\n\nWe ordered two parts from Arroyo Precision Works for our near-IR camera: an adapter plate to mount the camera to the dewar, and a threaded light baffle. We needed both for our November 18 observing run at Palomar. A larger vendor quoted us six weeks. Arroyo quoted 21 days, and the parts were at Robinson Lab nine days after we placed the order. We did pay a rush setup fee, so I wouldn’t take nine days as their standard turnaround. But that was 12 days ahead of what they promised us, and it meant we could test the camera on Monday instead of getting the parts just as we needed to leave.\n\nThe best reason I can give for choosing Arroyo is what happened before they cut the plate. I’d copied a bolt circle dimension from the previous camera drawing and left it as 4.125. That was inches; everything else on the sheet was in millimeters. My mistake. Tiff caught it during setup because, at 4.125 mm, the screws would have landed inside the bore. Ruben emailed me with the exact dimension, explained what didn’t make sense, and asked if I meant 104.8 mm. I could confirm it right away. They actually read the drawing, and I appreciated that they checked with me rather than quietly making even a very good guess.\n\nRuben drove the finished parts to Robinson himself on Friday, at no charge for delivery. I was so happy to see him with that plate and baffle that I nearly hugged him. On Monday, all eight screws went into the dewar without forcing a single one. The dial indicator showed less than 0.01 mm of variation across the plate face. The black anodize was even, with no bare spots, and the baffle threaded on smoothly. For the light-leak check, we left the lab lights on and took a 300-second dark frame. It looked the same as the frame with the dewar closed. No detectable leak.\n\nFive stars. I’d send our next camera job to Arroyo, and I’d recommend that Purchasing put them on the preferred vendor list. Getting the parts early was a relief, but what I’d want another lab to know is that Tiff spotted a problem I’d missed on my own instrument. Thanks to that one question, we got to spend Monday testing the camera instead of trying to work out why the plate wouldn’t fit.",
+  "words": 400,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.19327884912490845,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.26790469884872437,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.359375,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 5.416836738586426,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 118.5,
+    "effort": "low",
+    "output_tokens": 533,
+    "input_tokens": 15704
+  }
+}

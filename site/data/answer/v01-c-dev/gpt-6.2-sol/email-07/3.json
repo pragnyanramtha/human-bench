@@ -1,0 +1,79 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "email-07",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "checks",
+  "reason": "assistant talk or a placeholder",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "**Subject: Order TH-48217 never arrived — replacement or refund needed by Friday, 13 November**\n\nHi Tiny Hands Edu Supplies team,\n\nI’m writing again about order TH-48217, which I placed on 21 October and paid for by card. The total was R1,640, including R95 for delivery. The courier says it was delivered, but we haven’t received it at Bergview Pre-Primary in Plumstead. At this point, I need you to either resend the order or refund me in full.\n\nThe tracking shows that the parcel was delivered on Tuesday, 3 November at 11:42 and signed for by “M. Adams”. Nobody by that name works at our school. Our gate guard, Uncle Faizel, keeps a book of every delivery, and there’s no entry for this parcel on the 3rd. I’ve also checked that the delivery address on the order was correct.\n\nI emailed on 4 and 6 November and got the same reply both times: “We have escalated your query to our courier partner.” I then spent 38 minutes on hold on Friday, only to be told that nothing could be done until the courier finished its investigation, which could take up to 10 working days. I understand that you need to find out what happened, but I paid Tiny Hands, not the courier. I didn’t choose the courier, and I shouldn’t have to sort this out with them myself.\n\nI bought these supplies with my own money for my class: six tubs of finger paint, four bags of playdough, 200 paper plates, googly eyes, glitter glue and two rolls of brown paper. R1,640 is a lot for me to be out of pocket on a teacher’s salary. The kids made their mask patterns last week, and I’ve been telling them for a week that the paint is “coming soon”. Our end-of-year concert is on 27 November, and we need time to make the props. I’ve ordered from you three times before without a problem, which makes the way this has been handled all the more frustrating.\n\nPlease either resend the full order or issue a full refund of R1,640, including the delivery fee, to the card I paid with by **Friday, 13 November**. If you’re sending a replacement, please send me the new tracking number and expected delivery date so I can plan around it.\n\nI’d appreciate a direct reply from someone who can tell me what you’re going to do, rather than another template saying the query has been escalated. If I don’t receive a concrete response by Friday, I’ll request a chargeback through my bank and leave a review describing what happened.\n\nRegards,  \n[Your name]",
+  "words": 435,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "wrapper",
+        "kind": "assistant talk or a placeholder",
+        "detail": "[Your name]"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.5281520485877991,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.38094374537467957,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 5.53125,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 8.174825668334961,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 19.8,
+    "effort": "low",
+    "output_tokens": 579,
+    "input_tokens": 19334
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "forum-19",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.42, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Sizwe, **key out, bru. Don’t crank it again, don’t top up with diesel, and don’t drive it.** Check your insurance now for roadside towing before you pay a tow guy cash. If you’re sitting somewhere dodgy in the dark, get somewhere safe to wait.\n\nKobus means well, but that’s old Land Rover advice. Your D-Max is common rail. Diesel lubricates the high-pressure pump; petrol doesn’t give it the lubrication it needs. Every time you crank it, that pump turns. Adding diesel on top doesn’t take the petrol out.\n\nYou drove it, it knocked and died, and you cranked it a few times after that. So yes, the pump or injectors **could** be damaged, but that doesn’t mean the engine’s finished or that you’re in for R40 000. Tow it in and let us check the pump and injectors first. If they’re okay, it’s a tank drain, flush the lines, new fuel filter and bleed the system. That’s usually **R2 500 to R4 500**. I can’t promise you a total tonight without seeing it.\n\nMy shop’s in Umbilo, open Saturday 7 till 12. Thabo can check it first thing and drain it if all looks good. **Borrow a bakkie for the cake and sound anyway.** Don’t plan your wedding around us getting yours running by two.\n\nFirst year as an apprentice in ’95, I put diesel in the boss’s Golf. He still tells that story at every braai. At least you’ve got an excuse: nobody thinks straight when they’re doing a seating plan.\n\nCongrats to you both, man. Put the key in your pocket and phone the insurer.",
+  "words": 267,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.41580572724342346,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.19832384586334229,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.0625,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -0.6396685242652893,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 11.8,
+    "effort": "low",
+    "output_tokens": 364,
+    "input_tokens": 19740
+  }
+}

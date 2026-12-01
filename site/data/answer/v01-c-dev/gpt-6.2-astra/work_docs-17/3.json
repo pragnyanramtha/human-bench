@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "work_docs-17",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.37, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "## Proposal: Close H-1B registration intake on January 15\n\nI’d like us to agree on Thursday to set January 15 as our internal intake deadline for cap season, so we can send engagement letters the week of December 7. Right now, we send a questionnaire whenever an employer asks, and we don’t give them a date to work toward. Last March, we filed 14 registrations for six employers. Nine of those 14 came in during the final week of February, and Rosa logged roughly 11 hours of overtime the week the registration window opened. Most of that crunch comes from how we run intake. One HR contact told me she’d have happily sent everything in January if we’d asked.\n\nThe registration itself is straightforward, but an error in the passport information can invalidate a selection. Two days before the window opened last season, Brightwater Analytics sent a passport scan for a beneficiary. The passport had expired in October. We caught it because Rosa checked the dates. Giving her time to make that check and follow up protects both the client and the firm.\n\nHere’s what would change:\n\n- **Week of December 7:** Send each employer an engagement letter and a one-page questionnaire with January 15 clearly marked as our intake deadline.\n- **January 15:** Close regular intake. We’d handle requests after that date case by case. By mid-January, HR teams are back from the holidays and have their budgets set. Employers already budget for the $215 registration fee per beneficiary in Q1.\n- **After January 15:** Rosa owns the tracker and gets a clean six weeks to chase gaps, check passport details, and resolve discrepancies before the window opens.\n\nThe benefit for employers is a clear date to plan around and enough notice to fix a problem if we find one. For us, it means opening week can be about filing registrations we’ve already checked.",
+  "words": 315,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.373156875371933,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.999550998210907,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 9.5,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 6.618824481964111,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 16.0,
+    "effort": "low",
+    "output_tokens": 384,
+    "input_tokens": 14351
+  }
+}

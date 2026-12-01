@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "email-19",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.30, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: Bethan Rees  \nSubject: Re: Nia's hen - Tenby final plan + money!!\n\nHiya Beth,\n\nJust replying to you, not the group. I’ve only just landed off Lagos so my head’s mush, but I wanted to ask you before you write the whole thing off. Would you come just for the meal on Saturday?\n\nI get why you don’t fancy a whole weekend in the cottage pretending everything’s fine. I know it started with the thing about Lowri’s ex at her 40th in November, but you both said things that night. I reckon she’s sorry too, even if she hasn’t said it. You’re both as stubborn as each other sometimes, but you don’t have to sort any of that out to come for dinner.\n\nNia rang me in tears last week asking if you were still coming. She doesn’t know you’ve pulled out. I keep thinking about you sitting with her at the Heath every night when her mam was bad in 2019. You’re doing a reading at Margam on 17th April because you’re that important to her. I think she’ll really feel it if you’re not there in Tenby, and I’d hate for you to wish afterwards that you’d come, even just for a bit.\n\nI swapped my Orlando trip with Kerry to get the weekend off and gave up a night stop I really wanted. That’s not me saying you owe me anything. I was just really looking forward to us all being there for Nia, and I’d love to see you too.\n\nSkip Friday and the paddleboarding. You only need to be in Tenby by six on Saturday. It’s about two and a half hours on the train from Cardiff Central, and I’ll pick you up at the station. I’ve got the twin so you can kip in with me Saturday night. And hang on before you send Lowri the £85, especially as she’s said not to worry about it.\n\nHave a think, will you? No need to reply on the group. Just text me.\n\nSiân xx",
+  "words": 337,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2973344027996063,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.12139078229665756,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -2.8125,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 4.0237298011779785,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 17.1,
+    "effort": "low",
+    "output_tokens": 429,
+    "input_tokens": 19745
+  }
+}

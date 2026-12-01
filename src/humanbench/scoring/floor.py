@@ -67,10 +67,24 @@ COMPANY = (
     ("qwen", "alibaba"),
     ("moonshotai", "moonshot"), ("kimi-", "moonshot"),
     ("minimax", "minimax"), ("glm-", "zhipu"), ("zai-org", "zhipu"),
+    ("thinkingmachines", "thinkingmachines"), ("inkling-", "thinkingmachines"),
 )
 
 
+# Amazon Bedrock ids: optional cross-region prefix, then "<vendor>.<model>" ("us.anthropic.claude-sonnet-5-5").
+_BEDROCK_REGION = re.compile(r"^(us|eu|apac|global|us-gov)\.")
+BEDROCK_VENDORS = {"anthropic": "anthropic", "zai": "zhipu", "qwen": "alibaba", "deepseek": "deepseek",
+                   "minimax": "minimax", "meta": "meta", "mistral": "mistral", "openai": "openai",
+                   "google": "google", "moonshotai": "moonshot", "moonshot": "moonshot"}
+
+
 def company(model: str) -> str:
+    if model.lower().startswith("bedrock:"):
+        name = _BEDROCK_REGION.sub("", model.split(":", 1)[1].lower())
+        vendor = name.split(".", 1)[0]
+        if vendor in BEDROCK_VENDORS and "." in name:
+            return BEDROCK_VENDORS[vendor]
+        raise ValueError(f"unknown company for {model!r}: add its vendor to floor.BEDROCK_VENDORS")
     name = model.split(":", 1)[-1].lower()  # "openrouter:google/gemini-x" -> "google/gemini-x"
     short = name.split("/")[-1]
     for prefix, c in COMPANY:

@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "review-04",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "pass",
+  "reason": "",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": true
+  },
+  "output": "To: reviews/arroyo-precision-works\nReplying to: none\nCc: none\nSubject: 5/5 — Arroyo caught my drawing error, and all eight screws fit on Monday\n\nWe ordered two parts from Arroyo for our near-IR camera: an adapter plate to mount the camera to the dewar and an internally threaded light baffle. We needed both for our November 18 Palomar run. The bigger vendor quoted us six weeks. Arroyo quoted 21 days, and it took nine days from the purchase order to having both parts, black anodized and inspected, in our lab. This was a rush order and we paid a rush setup fee, so I wouldn’t take nine days as their standard turnaround. But it made a real difference to have time to test the assembly before the run.\n\nThe best reason I can give for using Arroyo is a question they asked before they cut the plate. I’d copied a bolt-circle dimension from an older camera drawing and left it as 4.125 inches on a sheet where everything else was in millimeters. That was my mistake. Tiff spotted it during setup: if you took that number as millimeters, the screws would land inside the bore. Ruben emailed me to ask if I meant 104.8 mm. I did. I appreciated that they’d actually read the drawing closely enough to picture where those holes would go, and that even on a rush job they stopped to check with me rather than quietly assuming they knew what I wanted.\n\nRuben drove the finished parts to Robinson himself that Friday, at no charge for delivery. I was so happy to see him with that plate and baffle I nearly hugged him. On Monday I put the plate on the dewar. All eight screws went in without forcing a single one, and the dial indicator showed less than 0.01 mm of variation across the face. The baffle threaded in smoothly. The anodize was even, with no bare spots. For the light-leak check I left the lab lights on and took a 300-second dark frame. It looked the same as the closed-dewar frame. No detectable leak.\n\nI’d like Purchasing to add Arroyo to the preferred list. For other labs weighing a short-run order, the nine-day delivery is the part I was most excited about on Friday. After Monday’s fit test, what I’d want another instrument builder to know is that I handed them a drawing with a mistake in it, they gave me the chance to fix it, and the parts fit the camera the first time. I’d send them our next set of drawings.",
+  "words": 405,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.16332387924194336,
+      "cutoff": 0.16412107646465302,
+      "reads_human": true,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.0915997326374054,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.1337890625,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 3.724454402923584,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 21.2,
+    "effort": "low",
+    "output_tokens": 538,
+    "input_tokens": 15700
+  }
+}

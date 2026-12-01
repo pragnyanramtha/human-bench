@@ -1,0 +1,79 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "review-20",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "checks",
+  "reason": "formatting",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "**Vendor review: Sunbelt Charter Coaches | Nov. 5 client dinner**\n\nI’d hold off on booking Sunbelt for a large group during CES until they can show they’ve fixed their dispatch and have a backup plan. They did a great job on two small airport runs for me last spring, which is why I trusted them with this event.\n\nFor our Thursday, Nov. 5 client dinner, I booked four coaches to pick up 220 guests at their hotel at 6:15 p.m. and take them to a ranch venue in Henderson. Sunbelt confirmed the booking twice in writing, most recently on Tuesday, Nov. 3. We paid $8,400 in full: half in September and the balance seven days before the event.\n\nOnly two coaches showed up. The first was 55 minutes late, and the driver told me he’d been assigned the job at 5 p.m. that day. The second coach broke down on the 215. The AC wasn’t working, and guests spent about 40 minutes on the shoulder. I put 60 guests in Ubers and Lyfts on my company card, at a cost of about $1,900.\n\nDinner started at 8:40 instead of 7. The caterer charged us overtime, and my client is now reviewing whether to keep us for their March event.\n\nI can work around one late bus. What I can’t work around is two coaches not showing up, another breaking down, and no backup or clear communication from dispatch. Corey was the dispatcher listed on the booking, and my calls to the office line have gone to voicemail since Friday. I’ve asked for a refund for the two coaches that never arrived and reimbursement for the rideshares. That’s still unresolved.\n\nIf you’re considering them for a big airport or offsite move, ask who you’ll actually be able to reach on event day and what they’ll do if a coach doesn’t show. I wouldn’t book another large run with them until I had solid answers to both.",
+  "words": 325,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "format",
+        "kind": "formatting",
+        "detail": "not allowed in review: bold"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.44937577843666077,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.9977148175239563,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 4.875,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 0.292316198348999,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 12.7,
+    "effort": "low",
+    "output_tokens": 414,
+    "input_tokens": 19263
+  }
+}

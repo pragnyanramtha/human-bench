@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "work_docs-06",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.30, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: Renters Board / Notices\nReplying to: none\nCc: none\nSubject: Stop using Brightline Pro 6% developer, batch LX2291 – check the bottle base\n\nBefore your next colour, please check every 1L bottle of Brightline Pro 6% (20 vol) Cream Developer. Kelvin Trade have confirmed a filling error: some bottles marked 6% in batch LX2291 may actually contain 12% (40 vol). That’s twice the strength on the label. Stop using that batch now, even if you’ve already had it open and the last colour seemed fine.\n\nWhere to look\n\nTurn the bottle over. The code is printed on the base of the bottle, NOT on the box. Check the open one in your trolley as well as the stock in the back. If you’ve got a full box, check each bottle. Kelvin supplied this batch between 19 October and 5 November 2026. Go by the code, not when you remember buying it. Kelvin say other batches and strengths aren’t affected.\n\nIf it says LX2291, mark it “DO NOT USE” and put it aside, away from the working stock. If you can’t read the code, keep that bottle out of use till Kelvin can confirm it.\n\nWhat we’ve seen in the salon\n\nOn Saturday I used a new bottle from this batch for a bleach retouch. At 18 minutes the hair was already near pale yellow; I’d normally expect that lift to take 35–40 minutes. My client said her crown was burning. I rinsed straight away, but she still had a scalp burn. On Thursday another renter had foils get so hot she thought it was the heater. She’s since checked her bottle: same batch. No burn that time, but the colour was patchy and brassy.\n\nStronger developer can lift hair much faster than you expect and leave it fragile or prone to breakage. If the foils feel unusually hot or someone says their scalp is stinging or burning, stop. Don’t wait for the timer or ask them to sit another minute.\n\nIf you suspect a chemical burn\n\nCall 999 straight away and start rinsing. If there’s someone beside you, get them to make the call while you rinse. Don’t wait for blisters or severe pain. Wear gloves, remove the foils and carefully take off any contaminated gown or clothing if you can. Use plenty of cool or lukewarm running water on the affected area for about an hour and follow the call handler’s instructions. No shampoo, creams, aloe or anything to neutralise it. A suspected chemical burn needs hospital assessment. Breathing trouble, throat swelling or collapse also mean 999 immediately.\n\nOnce the client’s getting help, write down what happened in the incident book at the desk. Keep the actual bottle involved, with the batch code intact. Don’t bin it or hand that one back with the rest.\n\nFor other LX2291 bottles, the rep’s in on Tuesday, or you can take them to Kelvin Trade’s Hillington depot for full credit. Please give anyone working beside you a heads-up before they mix their next bowl.\n\nKirsty",
+  "words": 480,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.29603374004364014,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.0702194795012474,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.109375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 4.570606708526611,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 47.9,
+    "effort": "low",
+    "output_tokens": 652,
+    "input_tokens": 15750
+  }
+}

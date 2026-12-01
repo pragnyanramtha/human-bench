@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "chat-04",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.30, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: @renee.whitlock\nReplying to: s01\nCc: none\nSubject: none\n\nMorning Renee, here’s what I’ve got for you and Dr. Pruitt for the noon meeting.\n\nWe beat Brookhollow 31–14 Friday to finish second in the region. Tavion Hurst ran for 188 yards and two touchdowns. On that long one in the third quarter, I hope folks watching him saw our line, too. Those boys were pushing them five yards back that whole drive. Best I’ve seen them block all year. Deshawn Pettaway had three sacks and seven tackles, and our defense held Brookhollow to 46 yards rushing in the second half. The kids voted Deshawn defensive player of the week in the locker room before the coaches even met. I like that his teammates wanted him to hear it from them.\n\nPlease make sure Dr. Pruitt knows we’ve got a HOME playoff game. We host Clanton Valley in the first round this Friday, Nov. 13, at 7 at Ridge Field. Presale starts Tuesday. I’d appreciate him spreading the word so we can get folks out there. Gate and chain crews need confirming by Wednesday, and the boosters need six more people for concessions. That signup sheet goes out today. If we win and the next one’s on the road, I’ll get the bus request to you so transportation has its five days’ notice.\n\nAll 52 kids on the roster came through the nine-week grade check eligible. When that goes in the board report, please put Tonya Greer’s name on it. She runs study hall Tuesdays and Thursdays, and she’s keeping it going through the playoffs. That clean grade check is her doing, not mine.\n\nThe boosters sold 208 Boston butts and raised $6,240 toward the new sideline headsets. Their goal was $4,500, so they beat it by $1,740. Hargrove’s Meat Market did the smoking at cost, and I’d like them to get a thank-you along with the boosters.",
+  "words": 308,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.2963462173938751,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.2812214195728302,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.279296875,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 4.117548942565918,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 23.4,
+    "effort": "low",
+    "output_tokens": 431,
+    "input_tokens": 15315
+  }
+}

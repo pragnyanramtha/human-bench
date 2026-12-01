@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "chat-10",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.42, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Rick, I’m still pissed about Saturday, and then I wake up to your text about Denise. We need to clear this up before it happens again.\n\nYou told Gary I’d list his house for 1% and called it a “family rate.” My listing side is 2.5%. I never told you or anyone else I’d do it for 1%. I spent six hours pulling comps, doing the walkthrough and putting together a full listing packet, and that doesn’t even count the drive from north Phoenix. Gary went with ListLite, and honestly, I’m not mad at him. He gets to decide who lists his house. I’m mad at you for making a promise on my behalf and then hitting me with “that’s business, sis” when I told you what it cost me in time.\n\nI let it go when you did this with your softball buddy two years ago. But you get to look like a big shot with your friends, and I’m the one doing the work for free. I’m happy to give Mom or your kids or anyone else in the family advice, no charge. That doesn’t mean you get to offer up my time or set my rates for me.\n\nSo from now on, don’t give out my number or quote my commission without asking me first. Every time. And I’m not calling Denise. Since you already gave her my number, you can be the one to tell her you should’ve checked with me first.\n\nYou’re my brother, I love you, and I’m still coming to Thanksgiving at your place. I’m not looking for a big family fight. I just need you to hear me and stop doing this.",
+  "words": 280,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.4201362431049347,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.5232176780700684,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.373046875,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 2.6730055809020996,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 11.8,
+    "effort": "low",
+    "output_tokens": 343,
+    "input_tokens": 19286
+  }
+}

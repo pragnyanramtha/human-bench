@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "review-06",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.17, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: chefmarket:review:KCK-4471\nReplying to: none\nCc: none\nSubject: Refurbished Vantorre CX-10: recurring E34 lockouts\n\nWe paid $14,800 including GST for this 10-tray combi. It was commissioned in our Fitzroy kitchen on 14 September. Kelsall listed the steam generator as descaled and pressure tested, the core probe as calibrated, and the unit as having a six-month parts and labour warranty.\n\nBy 22 September the error log showed nine E34 faults since commissioning. E34 is the steam generator low-water-level fault. It was locking us out in steam and combi modes. The tech recorded inlet pressure at 320 kPa (OK), replaced the level sensor under warranty and ran three successful steam cycles.\n\nOn 3 October I reported four more E34s that week. I’d also checked the core probe against our Thermapen in a lamb shoulder: the oven read 63°C and the Thermapen read 70°C. I got the same result twice. On 6 October the tech recalibrated the probe to within 1°C. He also found heavy scale in the generator, descaled and flushed it, and recommended a water softener.\n\nThe water company told me the Fitzroy supply averages about 15 mg/L hardness as CaCO3, which is soft. That’s a supply average, not a test at our oven. It doesn’t tell us when the scale formed. What I’d like explained is how a generator advertised as descaled had heavy scale after just over three weeks here.\n\nAt 6.10 pm on Saturday 24 October, E34 locked us out with a full book of 60 covers. We finished the lamb on the stove and in the deck oven, took the pork belly off the menu and wore the cost.\n\nKelsall said the tech found E34 and further scale on 27 October. They put it down to site water and said they’d invoice $280 plus GST ($308 total) for the callout rather than cover it under warranty. For a $14,800 unit six weeks into service, I’d want the site-water finding backed by a hardness reading at the oven. I’d ask for that reading at commissioning and get the water requirements and warranty exclusions in writing before buying.",
+  "words": 335,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.1676473170518875,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.021084174513816833,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.169921875,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 2.2510740756988525,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 18.5,
+    "effort": "low",
+    "output_tokens": 482,
+    "input_tokens": 15866
+  }
+}

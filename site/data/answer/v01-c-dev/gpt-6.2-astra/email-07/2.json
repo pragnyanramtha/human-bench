@@ -1,0 +1,79 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "email-07",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "checks",
+  "reason": "assistant talk or a placeholder",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "**Subject: Order TH-48217 not received – replacement or full refund by Friday 13 November**\n\nDear Tiny Hands Edu Supplies team,\n\nI’m writing again about order TH-48217. The tracking says it was delivered, but it never arrived at Bergview Pre-Primary in Plumstead. I’ve emailed twice and phoned, and I’m frustrated that I still have neither the supplies nor my money back. Please either resend the full order at no extra cost so it reaches the school by Friday 13 November, or issue a full refund of R1,640, including delivery, to my card by that date.\n\nI placed the order on 21 October and paid R1,640 by card, including R95 for delivery. I ordered six tubs of finger paint, four bags of playdough, 200 paper plates, googly eyes, glitter glue and two rolls of brown paper. I’ve checked the order confirmation, and the school’s delivery address is correct.\n\nThe tracking shows that someone signed for the parcel as “M. Adams” at 11:42 on Tuesday 3 November. Nobody at the school is called Adams. Our gate guard, Uncle Faizel, keeps a book of every delivery that comes through the gate, and there’s no entry for that day.\n\nI emailed on 4 November and again on 6 November. Both times I got exactly the same reply: “We have escalated your query to our courier partner.” When I phoned on Friday, I spent 38 minutes on hold before being told that nothing could be done until the courier finished its investigation, which could take another ten working days. I understand that you need to find out what happened to the parcel. But I placed my order with Tiny Hands and paid you for delivery. I didn’t choose the courier, and I don’t think it’s reasonable to expect me to sort this out with them.\n\nI’m a teacher and I paid for these supplies out of my own pocket. R1,640 is a lot of money for me to be without, and my class needs the materials to make props for our end-of-year concert on 27 November. The children made their mask patterns last week. I’ve been telling them the paint is “coming soon” for a week now, and I’d like to be able to tell them when we can actually start painting.\n\nI’ve ordered from you three times before without a problem, which makes this experience especially disappointing. Please have someone reply directly to confirm which option you’ll be arranging. If you’re sending a replacement, please give me the expected delivery date. If you’re refunding me, please send confirmation once you’ve processed it. Another escalation notice won’t answer either question.\n\nIf I haven’t had a substantive response by Friday 13 November, I’ll request a chargeback through my bank and leave a review describing my experience. I’d much rather resolve this directly with you.\n\nRegards,  \n[Your name]",
+  "words": 470,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "wrapper",
+        "kind": "assistant talk or a placeholder",
+        "detail": "[Your name]"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.4328691065311432,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.7162054181098938,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 5.5625,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 9.079699516296387,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 41.3,
+    "effort": "low",
+    "output_tokens": 605,
+    "input_tokens": 14381
+  }
+}

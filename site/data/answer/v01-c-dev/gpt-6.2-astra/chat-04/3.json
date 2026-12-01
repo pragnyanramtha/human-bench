@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "chat-04",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.34, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: @renee.whitlock\nReplying to: s01\nCc: none\nSubject: Football rundown for noon\n\nMorning Renee, we beat Brookhollow 31–14 Friday and finished second in the region. That means we get a HOME playoff game. Please tell Dr. Pruitt we’ve got Clanton Valley at Ridge Field this Friday, Nov. 13, at 7. Presale starts Tuesday. I’d love for him to help get the word out so we can get a good crowd there for these kids.\n\nTavion Hurst ran for 188 yards and two touchdowns. His long one in the third is the play folks will remember, but I hope the line gets some credit. Those boys pushed Brookhollow five yards back on that whole drive. Best I’ve seen them block all year. On defense, we held them to 46 yards rushing in the second half. Deshawn Pettaway had three sacks and seven tackles. The kids voted him defensive player of the week in the locker room before the coaches even met.\n\nFor the board report, all 52 kids on our roster are eligible after the nine-week grade check. Give Tonya Greer the credit for that one, not me. She’s had them in study hall Tuesdays and Thursdays, and she’s keeping it going through the playoffs.\n\nThe boosters sold 208 Boston butts and raised $6,240 against a $4,500 goal. That money goes toward the new sideline headsets. Hargrove’s Meat Market did the smoking at cost, and I’d appreciate a thank-you to them too.\n\nFor Friday, we still need to confirm the gate and chain crews by Wednesday. The boosters need six more people for concessions, and the signup sheet goes out today. If we win and the next one’s on the road, I’ll get the bus request to you in time to give transportation the five days they need.",
+  "words": 285,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.34196314215660095,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.27264904975891113,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.39453125,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 6.414444446563721,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 34.7,
+    "effort": "low",
+    "output_tokens": 398,
+    "input_tokens": 15311
+  }
+}

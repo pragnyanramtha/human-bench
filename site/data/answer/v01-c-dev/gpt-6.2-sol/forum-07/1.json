@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "forum-07",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "pass",
+  "reason": "",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": true
+  },
+  "output": "I’ve read this thread for a long time but never posted. Today the daughter of one of my blister pack patients came in to return her mom’s unused medication. I’ll call her Mrs. H. I’ve been thinking about her since I got home.\n\nMrs. H. came in every Thursday for years. Most weeks she brought me something. Usually it was cake, but one week it was a jar of pickles. I remember standing there holding the jar after she left, wondering what I was going to do with all those pickles.\n\nDuring Ramadan she remembered I was fasting and told me not to eat her cake until sunset. She’d wrapped it in foil and written my name on it. I don’t think I’d even told her it was Ramadan that year. She just remembered.\n\nOnce I caught an interaction between a new prescription and one of her regular medications and called the prescriber. After that she told everybody I’d saved her life. I always told her I’d just done my job. I meant it, but I also liked the way she’d wave me off when I said it, like she was going to tell the story her way and there was nothing I could do about it.\n\nWhen her daughter came in today, she gave me a card her mom had written for me a long time ago but never given me. Inside she’d written, “for my Arabic daughter.” I managed to thank her daughter, then I went into the back room and cried. My tech covered the counter for me for a few minutes.\n\nMy father was a pharmacist in Egypt. He knew all the families who came in. Growing up, I thought that was just how things were where we lived, and that working in Canada would be different. It isn’t, at least not in the way I expected. You see someone every Thursday for years. You notice when they’re late. You ask how they’re doing and you know when “fine” means you should ask again.\n\nIn school they teach you pharmacology. They teach you how to catch the interaction and what to say when you call the prescriber. Nobody teaches you what to say when somebody’s daughter brings back the packs you made for her mom. I don’t know if there’s anything they could teach you for that moment, honestly. I just know that next Thursday I’ll probably still look up at the door expecting to see her.\n\nDo any of you have a patient like Mrs. H. who still comes to mind? I’d like to hear about them.",
+  "words": 432,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.1562090665102005,
+      "cutoff": 0.16412107646465302,
+      "reads_human": true,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.24381758272647858,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.2265625,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -1.6968709230422974,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 26.0,
+    "effort": "low",
+    "output_tokens": 550,
+    "input_tokens": 19328
+  }
+}

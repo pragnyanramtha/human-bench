@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "work_docs-15",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.42, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "**Lee — the sums on buying a dumper**\n\nThere’s a bloke in Faversham selling a 2019 tracked dumper, 500kg, for £1,650 or near offer. He says it had new tracks fitted last spring. Even if he won’t budge on price, that’s **£825 each**. Here’s why I reckon it’s worth a look.\n\nWe hired the tracked dumper from Sittingbourne for 14 days this year. At £85 a day that’s £1,190 for the hire alone. Add £30 each time they delivered it and we spent roughly **£1,600 all in**. Between us, that’s only £50 short of what the bloke wants for this one.\n\nAt this year’s use it would pay for itself in about a year on hire saved, or about two years if we only use it half as much. That’s before servicing and repairs, obviously. We’ve already got three patio digs and the Boughton drive booked in for spring, so we know it’ll get used.\n\nThe other thing is having it there when we need it. Remember Hernhill in September? Sittingbourne hadn’t got one, so we barrowed six ton of muck, lost two days and your back was gone for a week. Then there was the delivery that turned up at eleven. Half the morning gone waiting for a machine we were paying for by the day.\n\nI can keep it under cover in my lean-to at the yard. I’d say we go halves on servicing and normal wear and tear. If one of us breaks it, whoever broke it pays. If owning it doesn’t work out, we can sell it and split what we get back. They hold their value fairly well.\n\nCome and have a look with me this Saturday before someone else has it. We can start it up, check those tracks and see what he’ll take. No need to decide till we’ve both seen it.",
+  "words": 309,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.4179833233356476,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.5205665230751038,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.6796875,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -5.3683037757873535,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 29.1,
+    "effort": "low",
+    "output_tokens": 402,
+    "input_tokens": 14277
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "personal-20",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.38, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Dear friends, neighbors, church family, and all the ladies who have been coming to me for years,\n\nFirst, I’m OK! Thank God nobody was hurt. My phone has been ringing nonstop, so I’m putting everything here in one message. Please pass it along to anyone who might be wondering what happened or where to get their nails done this week.\n\nAround 2 a.m. on Sunday, Nov. 8, a car went through the front window of Lotus Glow Nails on Bellaire Blvd. Nobody was inside, the driver is OK, and the police came. Her insurance will cover the damage. The front glass is gone, one pedicure chair is smashed, and the floor looks like a rainbow threw up. My husband says the shop is finally modern art.\n\nThe car stopped right at the pedicure chair, like it came in for a spa appointment. My daughter says that was Houston’s first drive-thru pedicure. After 11 years on Bellaire Blvd., I can tell you we will not be offering that service again!\n\n**Lotus Glow Nails is closed for now.** The contractor expects us to reopen **Monday, Nov. 16**, as long as the city inspector checks and clears the wall. I’ll let everyone know if that changes.\n\n**This week, Trang, Kim, and I are working at my cousin Hoa’s salon, Pearland Nail Bar.** Call or text my cell at **832-555-0147** to make an appointment. And don’t worry about your Lotus Glow gift cards. They’re still good, and nobody is losing any money.\n\nI cried a little that morning, but I’m OK now. I’m so grateful God protected us and nobody was inside. Thank you for all the texts and the food. Mrs. Dung, that pho you brought me this morning was exactly what I needed.\n\nLove you all. See you in Pearland this week, or back on Bellaire soon!",
+  "words": 305,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3785621225833893,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.4669468402862549,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 2.171875,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 2.125075578689575,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 12.5,
+    "effort": "low",
+    "output_tokens": 400,
+    "input_tokens": 19212
+  }
+}

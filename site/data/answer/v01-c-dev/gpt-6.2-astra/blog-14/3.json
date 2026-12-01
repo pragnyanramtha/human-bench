@@ -1,0 +1,82 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "blog-14",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "floor",
+  "reason": "does task",
+  "gates": {
+    "checks": true,
+    "floor": false,
+    "detector": true
+  },
+  "output": "## One Thursday a fortnight\n\nIn my first week on the Thursday tea trolley at Wensum Vale Hospice, I spilt an entire jug of milk over the trolley. Pat, one of the patients, laughed so much she had to be given a tissue. She said it was the best afternoon she’d had in a month. I’d rather have got the milk into the cups, but it did put me at my ease.\n\nI started in March 2022, eighteen months after I retired. I’d spent 41 years bookkeeping, mostly for a builders’ merchant in Dereham. Once I stopped work, I found that most weeks I hadn’t any particular reason to go out. I drifted a bit. Thursdays fixed that for me. Every other Thursday I know where I’m meant to be at half past one, and I look forward to going.\n\nThere are generally 14 to 18 patients in the day therapy unit on a Thursday. Some come for the art group, some for a hand massage and some just for the company. Most go home afterwards. If you’ve been put off volunteering because you imagine a hospice must be a very quiet, sad place, you might be surprised by the noise on a Thursday afternoon. It’s rather jolly, mostly. Some weeks are hard, and when they are, the staff look after us too.\n\nYou don’t need any nursing skills for the trolley. You need to be able to push it, remember who takes what and listen. Mr Hollis, a retired signalman, takes two sugars. He tells me about the 1953 floods every week, slightly differently each time. I’ve stopped correcting the dates. Forty-one years of keeping the ledgers straight turns out to be quite handy for remembering who takes sugar, though. The other thing worth knowing is that the bourbons always go first. We’ve taken to hiding a packet for the late group.\n\nThere are four of us on a rota meant for six. One of our volunteers moved to Sheffield over the summer to be near the grandchildren, and another had a knee operation. So we could do with two more people. **It’s one Thursday a fortnight, from 1.30 to 4pm.** Bridget, our volunteer coordinator, does the induction herself, which takes about two hours. There’s also a short food hygiene course you do online, and the hospice pays for it.\n\nIf you think it might suit you, ring Bridget on the volunteering line and ask about the Thursday tea trolley. And if you know someone else who’s been toying with the idea, do pass this on. Asking a few questions doesn’t commit either of you to a fortnightly engagement with Mr Hollis.\n\n*Note before posting: Tuesday 24 November has already passed. If Bridget has another open afternoon planned, replace the last paragraph with: “Come along to the Willow Room on [confirmed date] at [time]. There’ll be tea and biscuits, and no obligation to sign up. Bring a friend if you’d sooner not come on your own, or ring Bridget on the volunteering line.”*",
+  "words": 504,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": false,
+    "failed_questions": [
+      "does_task"
+    ],
+    "reasons": [
+      "The piece leaves out the open afternoon invitation (Tuesday 24 November, 2pm, Willow Room) and puts it only in a note to the editor, so a required point is missing."
+    ]
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.13436995446681976,
+      "cutoff": 0.16412107646465302,
+      "reads_human": true,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.27857962250709534,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 2.25,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -2.8101704120635986,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 24.9,
+    "effort": "low",
+    "output_tokens": 630,
+    "input_tokens": 14487
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "social-14",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.36, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Hey Hollins family, Mom says a few of y’all have asked if I’m coming to Thanksgiving, so let me answer for myself: yes, I’m coming. I’ll see y’all Thursday, Nov 26, at Aunt Denise’s in Macon. We’re eating around 3, and I’ve got the mac and cheese and two sweet potato pies covered.\n\nFor the cousins who weren’t there last year, the short version is that a conversation about my job turned into an argument. The crack about somebody getting their news from a gas station TV was mine. I could’ve let the conversation go. Instead I wanted the last word, and Grandma Pearl ended up sitting out on the porch for about an hour at her own family Thanksgiving. Grandma, I still feel bad about that. I’m not sorry for what I do for work, but I am sorry for how I talked at your table.\n\nI’m not mad at anybody, either. Somebody who likes to poke at me also remembered my birthday in August. A 👍 might not look like much to the rest of y’all, but I know a hug when I see one.\n\nSo can we call a one-day truce on work and politics? That includes questions about “the lawsuit.” I can’t talk about open cases because of confidentiality, so even if you’re just curious, I’m going to pass on that one.\n\nLet’s keep the table talk to food, football, babies, and Tasha’s new boyfriend. Tasha, if you’d rather we stick to the first three, that’s fair. I’m looking forward to a good day with all of y’all, and this year if Grandma wants to sit on the porch after dinner, I’d like to go sit with her.",
+  "words": 282,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.36259642243385315,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.20997226238250732,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.9921875,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 4.5873284339904785,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 121.7,
+    "effort": "low",
+    "output_tokens": 358,
+    "input_tokens": 14281
+  }
+}

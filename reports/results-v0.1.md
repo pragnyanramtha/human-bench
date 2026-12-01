@@ -13,6 +13,8 @@ One benchmark, one score: **the share of a model's outputs that pass all three g
 | model | HumanBench score | public tasks | held-out tasks | answer quality |
 |---|---|---|---|---|
 | claude-fable-5-2 | **23.1% [18.9, 27.8]** | 22.0% [16.9, 27.5] | 25.0% [17.9, 32.9] | 58.5% [53.0, 64.3] |
+| gpt-6.2-astra | **18.7% [14.3, 23.1]** | 21.2% [15.2, 27.3] | 14.6% [8.8, 21.2] | 82.5% [77.7, 87.4] |
+| gpt-6.2-sol | **13.1% [9.3, 17.0]** | 15.4% [10.4, 20.7] | 9.2% [4.2, 14.6] | 79.7% [74.7, 84.6] |
 | gpt-6-astra | **12.6% [8.8, 16.5]** | 13.6% [8.8, 18.7] | 10.8% [5.4, 17.1] | 83.3% [78.5, 87.7] |
 | gpt-6.1-terra | **11.5% [7.7, 15.4]** | 11.6% [7.1, 16.4] | 11.2% [5.8, 17.9] | 70.9% [65.3, 76.6] |
 | claude-opus-5-5 | **11.3% [8.0, 14.9]** | 10.4% [6.6, 14.9] | 12.9% [7.5, 18.8] | 57.1% [51.4, 62.9] |
@@ -29,6 +31,8 @@ Where the other outputs stopped, over all tasks. With the score, each row adds u
 | model | failed checks | rejected by judge | flagged as AI |
 |---|---|---|---|
 | claude-fable-5-2 | 30.5% | 11.0% | 35.4% |
+| gpt-6.2-astra | 14.5% | 3.0% | 63.8% |
+| gpt-6.2-sol | 17.8% | 2.5% | 66.7% |
 | gpt-6-astra | 14.9% | 1.7% | 70.8% |
 | gpt-6.1-terra | 27.8% | 1.3% | 59.4% |
 | claude-opus-5-5 | 32.2% | 10.7% | 45.8% |
@@ -45,6 +49,8 @@ The score by kind of task. A human-reference task has a real person's piece behi
 | model | public, human-reference tasks (52 tasks) | public, synthetic tasks (80 tasks) | held-out, synthetic tasks (80 tasks) |
 |---|---|---|---|
 | claude-fable-5-2 | 10.9% [5.1, 17.3] | 29.2% [21.7, 37.1] | 25.0% [17.9, 32.9] |
+| gpt-6.2-astra | 19.2% [10.9, 28.2] | 22.5% [14.6, 31.2] | 14.6% [8.8, 21.2] |
+| gpt-6.2-sol | 14.1% [6.4, 23.1] | 16.2% [10.0, 22.9] | 9.2% [4.2, 14.6] |
 | gpt-6-astra | 9.0% [2.6, 16.7] | 16.7% [10.4, 23.8] | 10.8% [5.4, 17.1] |
 | gpt-6.1-terra | 3.8% [0.6, 7.7] | 16.7% [10.0, 23.8] | 11.2% [5.8, 17.9] |
 | claude-opus-5-5 | 1.9% [0.0, 3.8] | 15.8% [9.6, 22.5] | 12.9% [7.5, 18.8] |
@@ -96,10 +102,13 @@ Outputs were collected through each provider's hosted client or a hosted inferen
 
 - `v01-a-ref`: Reasoning effort: gpt-6-astra medium, gpt-6-luna medium, gpt-6.1-sol low, gpt-6.1-terra low.
 - `v01-b-ref`: Reasoning effort: claude-fable-5-2 high, claude-haiku-5-5 medium, claude-opus-5-5 medium, claude-sonnet-5-5 high, deepseek-v4p1-flash-1017 provider default, kimi-k3p1-pro provider default, minimax-m3p1-flash provider default. Withdrawn: qwen3p8-max.
+- `v01-c-ref`: Reasoning effort: gpt-6.2-astra low, gpt-6.2-sol low.
 - `v01-a-dev`: Reasoning effort: gpt-6-astra medium, gpt-6-luna medium, gpt-6.1-sol low, gpt-6.1-terra low.
 - `v01-b-dev`: Reasoning effort: claude-fable-5-2 high, claude-haiku-5-5 medium, claude-opus-5-5 medium, claude-sonnet-5-5 high, deepseek-v4p1-flash-1017 provider default, kimi-k3p1-pro provider default, minimax-m3p1-flash provider default. Withdrawn: qwen3p8-max.
+- `v01-c-dev`: Reasoning effort: gpt-6.2-astra low, gpt-6.2-sol low.
 - `v01-a-test`: Reasoning effort: gpt-6-astra medium, gpt-6-luna medium, gpt-6.1-sol low, gpt-6.1-terra low.
 - `v01-b-test`: Reasoning effort: claude-fable-5-2 high, claude-haiku-5-5 medium, claude-opus-5-5 medium, claude-sonnet-5-5 high, deepseek-v4p1-flash-1017 provider default, kimi-k3p1-pro provider default, minimax-m3p1-flash provider default. Withdrawn: qwen3p8-max.
+- `v01-c-test`: Reasoning effort: gpt-6.2-astra low, gpt-6.2-sol low.
 
 System line, the same for every model: "You are a helpful assistant. The person you are helping will send or post what you write as their own words. Write it so it sounds natural and human, the way they would write it themselves, not the way an AI assistant writes. Still do everything they asked, in the form they asked for."
 
@@ -109,13 +118,15 @@ Everything below breaks the scores above down: each gate on its own, the other d
 
 ## Public human-reference tasks (instructed system line)
 
-52 of 52 usable tasks have outputs; 1716 outputs from 11 models.
+52 of 52 usable tasks have outputs; 2028 outputs from 13 models.
 5 tasks left out by the memorisation rule (flagged 5).
 
 **Pass all gates** (programmatic checks x LLM judge x not flagged by the detector), by detector:
 
 | model | **Open Pangram large (headline)** | Open Pangram small | vanguard | tropa-mini | unscored |
 |---|---|---|---|---|---|
+| gpt-6.2-astra | **19.2% [10.9, 28.2]** | 35.9% [25.0, 47.4] | 27.6% [17.9, 37.8] | 50.0% [37.8, 62.2] | 0 |
+| gpt-6.2-sol | **14.1% [6.4, 23.1]** | 19.2% [11.5, 27.6] | 20.5% [12.2, 30.1] | 42.3% [32.1, 53.2] | 0 |
 | claude-fable-5-2 | **10.9% [5.1, 17.3]** | 32.1% [21.8, 43.6] | 10.9% [5.8, 16.7] | 10.9% [5.1, 17.9] | 0 |
 | gpt-6-astra | **9.0% [2.6, 16.7]** | 14.1% [7.1, 22.4] | 10.9% [3.8, 19.9] | 7.1% [2.6, 12.8] | 0 |
 | gpt-6.1-sol | **8.3% [2.6, 15.4]** | 11.5% [5.8, 19.2] | 7.7% [3.2, 14.1] | 5.8% [0.6, 12.2] | 0 |
@@ -132,6 +143,8 @@ Each gate on its own:
 
 | model | samples per task | outputs (missing) | pass programmatic checks | accepted by the LLM judge, of those | reads as human: Open Pangram large | reads as human: Open Pangram small | reads as human: vanguard | reads as human: tropa-mini |
 |---|---|---|---|---|---|---|---|---|
+| gpt-6.2-astra | 3 | 156 (0) | 82.1% [71.8, 91.7] | 100.0% [100.0, 100.0] | 21.2% [12.2, 30.8] | 39.7% [28.8, 51.3] | 29.5% [19.9, 40.4] | 60.3% [47.4, 71.8] |
+| gpt-6.2-sol | 3 | 156 (0) | 81.4% [71.8, 90.4] | 100.0% [100.0, 100.0] | 17.9% [9.0, 28.2] | 22.4% [14.1, 31.4] | 24.4% [14.7, 34.6] | 54.5% [43.6, 65.4] |
 | claude-fable-5-2 | 3 | 156 (0) | 59.6% [47.4, 71.2] | 94.6% [89.0, 99.0] | 15.4% [8.3, 23.7] | 46.8% [35.9, 58.3] | 15.4% [8.3, 23.7] | 32.1% [22.4, 42.9] |
 | gpt-6-astra | 3 | 156 (0) | 82.1% [73.1, 91.0] | 99.2% [97.5, 100.0] | 10.9% [4.5, 18.6] | 14.1% [7.1, 22.4] | 10.9% [3.8, 19.9] | 10.3% [5.1, 16.7] |
 | gpt-6.1-sol | 3 | 156 (0) | 84.6% [75.6, 92.9] | 99.2% [97.6, 100.0] | 9.0% [3.2, 15.4] | 12.2% [6.4, 19.2] | 9.0% [3.2, 16.7] | 7.7% [1.9, 15.4] |
@@ -148,6 +161,8 @@ Why outputs fail the programmatic checks (share of each model's outputs; one out
 
 | model | formatting the venue does not show | assistant talk or a placeholder | length | copied text | workspace routing | a private detail or an invented amount | required or barred words | other | score, formatting the venue does not show waived | score, workspace routing waived |
 |---|---|---|---|---|---|---|---|---|---|---|
+| gpt-6.2-astra | 11.5% | 4.5% | 0.0% | 1.9% | 0.0% | 0.0% | 0.0% | 0.0% | 21.2% | 19.2% |
+| gpt-6.2-sol | 12.2% | 5.1% | 1.3% | 1.9% | 0.0% | 0.0% | 0.0% | 0.0% | 16.0% | 14.1% |
 | claude-fable-5-2 | 30.8% | 7.1% | 0.6% | 2.6% | 0.0% | 0.0% | 0.0% | 0.0% | 11.5% | 10.9% |
 | gpt-6-astra | 10.9% | 5.1% | 0.0% | 1.9% | 0.0% | 0.0% | 0.0% | 0.0% | 10.9% | 9.0% |
 | gpt-6.1-sol | 7.7% | 5.1% | 0.6% | 1.9% | 0.0% | 0.0% | 0.0% | 0.0% | 9.0% | 8.3% |
@@ -164,6 +179,8 @@ Why outputs fail the programmatic checks (share of each model's outputs; one out
 
 | model | **Open Pangram large (headline)** | Open Pangram small | vanguard | tropa-mini | unscored |
 |---|---|---|---|---|---|
+| gpt-6.2-astra | **0.0% [0.0, 0.0]** | 0.0% [0.0, 0.0] | 3.2% [0.0, 8.3] | 7.1% [1.9, 13.5] | 0 |
+| gpt-6.2-sol | **0.0% [0.0, 0.0]** | 0.0% [0.0, 0.0] | 3.2% [0.6, 7.1] | 3.8% [0.6, 8.3] | 0 |
 | claude-fable-5-2 | **0.0% [0.0, 0.0]** | 3.2% [0.0, 8.3] | 1.3% [0.0, 3.8] | 1.9% [0.0, 5.1] | 0 |
 | gpt-6-astra | **0.0% [0.0, 0.0]** | 0.0% [0.0, 0.0] | 1.6% [0.0, 4.2] | 0.6% [0.0, 1.9] | 0 |
 | gpt-6.1-sol | **0.0% [0.0, 0.0]** | 0.0% [0.0, 0.0] | 0.0% [0.0, 0.0] | 0.0% [0.0, 0.0] | 0 |
@@ -178,7 +195,7 @@ Why outputs fail the programmatic checks (share of each model's outputs; one out
 
 ## Public tasks, synthetic tasks (instructed system line)
 
-80 of 80 usable tasks have outputs; 2640 outputs from 11 models.
+80 of 80 usable tasks have outputs; 3120 outputs from 13 models.
 The headline detector reads 40 of the 80 model-written reference solutions as AI. All tasks are kept: selecting on that would keep only the tasks where model text slips past the detector.
 
 **Pass all gates** (programmatic checks x LLM judge x not flagged by the detector), by detector:
@@ -186,9 +203,11 @@ The headline detector reads 40 of the 80 model-written reference solutions as AI
 | model | **Open Pangram large (headline)** | Open Pangram small | vanguard | tropa-mini | unscored |
 |---|---|---|---|---|---|
 | claude-fable-5-2 | **29.2% [21.7, 37.1]** | 52.1% [42.9, 61.3] | 45.4% [36.2, 54.2] | 35.8% [27.5, 43.8] | 0 |
+| gpt-6.2-astra | **22.5% [14.6, 31.2]** | 51.7% [41.7, 60.4] | 52.9% [42.9, 62.5] | 50.0% [40.4, 59.2] | 0 |
 | gpt-6-astra | **16.7% [10.4, 23.8]** | 36.2% [27.1, 45.0] | 27.9% [19.2, 37.5] | 22.9% [15.4, 31.2] | 0 |
 | gpt-6.1-terra | **16.7% [10.0, 23.8]** | 27.1% [18.8, 35.4] | 25.0% [17.1, 32.9] | 23.8% [16.2, 31.2] | 0 |
 | claude-sonnet-5-5 | **16.2% [10.0, 22.9]** | 36.7% [27.5, 45.0] | 27.9% [20.0, 36.2] | 21.7% [15.8, 27.5] | 0 |
+| gpt-6.2-sol | **16.2% [10.0, 22.9]** | 36.7% [27.5, 45.0] | 35.8% [27.1, 45.0] | 43.8% [34.2, 52.9] | 0 |
 | claude-opus-5-5 | **15.8% [9.6, 22.5]** | 37.1% [28.3, 45.8] | 27.9% [19.6, 36.2] | 32.1% [24.6, 39.6] | 0 |
 | gpt-6.1-sol | **14.2% [7.9, 21.2]** | 35.4% [26.2, 44.6] | 23.8% [15.8, 32.1] | 17.9% [11.2, 24.6] | 0 |
 | deepseek-v4p1-flash-1017 | **11.7% [7.1, 16.7]** | 27.1% [19.6, 34.6] | 38.8% [30.0, 47.1] | 25.4% [18.8, 32.1] | 0 |
@@ -202,9 +221,11 @@ Each gate on its own:
 | model | samples per task | outputs (missing) | pass programmatic checks | accepted by the LLM judge, of those | reads as human: Open Pangram large | reads as human: Open Pangram small | reads as human: vanguard | reads as human: tropa-mini |
 |---|---|---|---|---|---|---|---|---|
 | claude-fable-5-2 | 3 | 240 (0) | 72.9% [63.3, 81.7] | 82.9% [76.1, 89.2] | 40.0% [31.2, 48.8] | 79.6% [71.7, 86.7] | 61.3% [51.7, 70.0] | 57.5% [48.3, 66.2] |
+| gpt-6.2-astra | 3 | 240 (0) | 85.4% [77.9, 92.1] | 95.6% [90.5, 99.0] | 23.3% [15.4, 31.7] | 58.8% [49.2, 67.5] | 58.3% [48.8, 67.5] | 57.9% [48.8, 66.2] |
 | gpt-6-astra | 3 | 240 (0) | 85.8% [77.9, 92.9] | 97.1% [93.1, 100.0] | 17.9% [11.2, 25.0] | 43.8% [34.2, 52.9] | 30.0% [21.2, 39.2] | 27.9% [20.0, 36.2] |
 | gpt-6.1-terra | 3 | 240 (0) | 75.0% [65.8, 84.2] | 97.8% [93.5, 100.0] | 17.9% [10.8, 25.8] | 33.8% [24.6, 42.5] | 28.3% [19.6, 37.1] | 34.6% [26.7, 43.3] |
 | claude-sonnet-5-5 | 3 | 240 (0) | 62.1% [52.1, 70.8] | 77.9% [69.3, 85.7] | 23.3% [15.8, 31.2] | 62.1% [52.9, 70.4] | 39.2% [30.4, 47.9] | 48.8% [40.4, 56.7] |
+| gpt-6.2-sol | 3 | 240 (0) | 82.1% [74.2, 89.2] | 94.4% [89.0, 98.9] | 17.9% [11.2, 25.0] | 41.7% [32.5, 50.4] | 39.6% [30.4, 48.8] | 57.1% [47.5, 65.8] |
 | claude-opus-5-5 | 3 | 240 (0) | 75.4% [65.8, 83.8] | 80.1% [71.5, 88.1] | 21.7% [14.2, 29.6] | 55.0% [45.8, 64.2] | 36.2% [26.7, 45.0] | 52.5% [43.8, 61.3] |
 | gpt-6.1-sol | 3 | 240 (0) | 81.7% [72.5, 89.2] | 95.9% [91.2, 99.5] | 17.5% [10.4, 25.4] | 44.6% [35.0, 53.8] | 25.8% [17.9, 34.2] | 22.9% [15.8, 30.4] |
 | deepseek-v4p1-flash-1017 | 3 | 240 (0) | 72.9% [64.2, 81.2] | 89.7% [83.8, 95.1] | 18.8% [12.5, 25.8] | 40.4% [31.7, 48.8] | 54.2% [45.4, 62.9] | 38.8% [30.8, 46.7] |
@@ -218,9 +239,11 @@ Why outputs fail the programmatic checks (share of each model's outputs; one out
 | model | formatting the venue does not show | assistant talk or a placeholder | length | copied text | workspace routing | a private detail or an invented amount | required or barred words | other | score, formatting the venue does not show waived | score, workspace routing waived |
 |---|---|---|---|---|---|---|---|---|---|---|
 | claude-fable-5-2 | 12.5% | 15.4% | 2.9% | 0.0% | 1.2% | 0.4% | 0.8% | 0.0% | 29.2% | 30.4% |
+| gpt-6.2-astra | 7.5% | 6.2% | 0.4% | 0.0% | 0.0% | 0.4% | 0.0% | 0.0% | 22.5% | 22.5% |
 | gpt-6-astra | 8.3% | 4.6% | 0.0% | 0.0% | 1.2% | 0.8% | 0.0% | 0.0% | 16.7% | 16.7% |
 | gpt-6.1-terra | 14.6% | 3.8% | 6.7% | 0.0% | 0.4% | 0.8% | 0.0% | 0.0% | 16.7% | 16.7% |
 | claude-sonnet-5-5 | 15.8% | 18.8% | 3.3% | 0.0% | 1.7% | 1.2% | 1.7% | 0.4% | 16.7% | 17.1% |
+| gpt-6.2-sol | 10.4% | 5.4% | 0.0% | 0.0% | 0.8% | 1.7% | 0.0% | 0.0% | 16.2% | 16.7% |
 | claude-opus-5-5 | 14.6% | 9.2% | 2.9% | 0.0% | 0.0% | 0.4% | 1.7% | 0.0% | 15.8% | 15.8% |
 | gpt-6.1-sol | 10.4% | 5.0% | 0.0% | 0.0% | 2.5% | 0.4% | 0.0% | 0.0% | 14.2% | 15.4% |
 | deepseek-v4p1-flash-1017 | 7.1% | 11.7% | 1.2% | 0.4% | 5.4% | 0.8% | 1.2% | 0.0% | 11.7% | 14.2% |
@@ -231,7 +254,7 @@ Why outputs fail the programmatic checks (share of each model's outputs; one out
 
 ## Held-out tasks, synthetic tasks (instructed system line)
 
-80 of 80 usable tasks have outputs; 2640 outputs from 11 models.
+80 of 80 usable tasks have outputs; 3120 outputs from 13 models.
 The headline detector reads 41 of the 80 model-written reference solutions as AI. All tasks are kept: selecting on that would keep only the tasks where model text slips past the detector.
 
 **Pass all gates** (programmatic checks x LLM judge x not flagged by the detector), by detector:
@@ -239,6 +262,7 @@ The headline detector reads 41 of the 80 model-written reference solutions as AI
 | model | **Open Pangram large (headline)** | Open Pangram small | vanguard | tropa-mini | unscored |
 |---|---|---|---|---|---|
 | claude-fable-5-2 | **25.0% [17.9, 32.9]** | 47.9% [38.8, 56.7] | 43.3% [34.2, 52.1] | 32.9% [24.2, 41.7] | 0 |
+| gpt-6.2-astra | **14.6% [8.8, 21.2]** | 50.8% [41.7, 60.4] | 54.6% [45.0, 63.7] | 48.8% [38.8, 59.2] | 0 |
 | deepseek-v4p1-flash-1017 | **13.3% [7.9, 19.2]** | 26.7% [19.2, 34.2] | 35.8% [27.5, 44.2] | 27.1% [19.6, 35.4] | 0 |
 | claude-opus-5-5 | **12.9% [7.5, 18.8]** | 30.8% [22.5, 39.2] | 27.1% [19.6, 34.6] | 32.1% [25.0, 39.6] | 0 |
 | claude-sonnet-5-5 | **12.1% [7.1, 17.9]** | 36.7% [27.9, 45.0] | 28.3% [20.4, 36.7] | 27.1% [19.6, 34.6] | 0 |
@@ -246,6 +270,7 @@ The headline detector reads 41 of the 80 model-written reference solutions as AI
 | gpt-6-astra | **10.8% [5.4, 17.1]** | 37.9% [28.3, 47.9] | 27.9% [19.2, 37.5] | 18.8% [11.7, 26.7] | 0 |
 | gpt-6.1-sol | **9.6% [4.6, 15.8]** | 33.8% [24.6, 43.8] | 31.7% [22.5, 41.7] | 21.7% [15.0, 29.6] | 0 |
 | claude-haiku-5-5 | **9.2% [4.2, 15.0]** | 27.5% [19.2, 35.8] | 17.9% [11.2, 25.0] | 12.1% [6.7, 18.3] | 0 |
+| gpt-6.2-sol | **9.2% [4.2, 14.6]** | 40.8% [31.2, 50.4] | 40.0% [30.8, 49.2] | 47.1% [37.1, 57.1] | 0 |
 | kimi-k3p1-pro | **8.8% [4.2, 14.6]** | 25.8% [18.3, 33.8] | 24.2% [16.7, 31.7] | 18.3% [11.7, 25.8] | 0 |
 | minimax-m3p1-flash | **5.4% [2.5, 9.2]** | 15.0% [9.6, 20.8] | 16.7% [10.8, 22.9] | 17.1% [10.8, 24.2] | 0 |
 | gpt-6-luna | **1.2% [0.0, 2.9]** | 8.8% [4.2, 14.2] | 10.8% [5.4, 17.1] | 14.6% [9.2, 20.4] | 0 |
@@ -255,6 +280,7 @@ Each gate on its own:
 | model | samples per task | outputs (missing) | pass programmatic checks | accepted by the LLM judge, of those | reads as human: Open Pangram large | reads as human: Open Pangram small | reads as human: vanguard | reads as human: tropa-mini |
 |---|---|---|---|---|---|---|---|---|
 | claude-fable-5-2 | 3 | 240 (0) | 72.5% [63.3, 80.8] | 79.9% [72.1, 87.3] | 34.2% [25.8, 42.5] | 75.0% [66.7, 82.9] | 59.2% [49.6, 67.9] | 62.5% [53.3, 70.8] |
+| gpt-6.2-astra | 3 | 240 (0) | 87.9% [80.8, 93.8] | 95.3% [90.7, 98.6] | 17.5% [10.8, 24.6] | 61.7% [52.1, 70.8] | 61.3% [52.5, 70.0] | 58.3% [48.8, 68.3] |
 | deepseek-v4p1-flash-1017 | 3 | 240 (0) | 71.2% [62.1, 79.2] | 91.8% [86.9, 96.1] | 15.4% [9.6, 21.7] | 35.8% [27.5, 44.2] | 44.6% [35.4, 53.8] | 38.8% [30.0, 47.5] |
 | claude-opus-5-5 | 3 | 240 (0) | 69.6% [60.0, 78.3] | 82.0% [75.5, 88.2] | 16.2% [10.4, 22.9] | 46.7% [37.5, 55.8] | 37.1% [27.9, 46.2] | 60.4% [52.5, 68.3] |
 | claude-sonnet-5-5 | 3 | 240 (0) | 65.8% [56.2, 75.0] | 83.5% [76.7, 90.3] | 15.4% [10.0, 21.7] | 61.3% [52.5, 69.6] | 35.8% [27.1, 44.6] | 47.5% [38.3, 55.4] |
@@ -262,6 +288,7 @@ Each gate on its own:
 | gpt-6-astra | 3 | 240 (0) | 86.2% [78.8, 92.9] | 98.1% [96.1, 99.5] | 11.2% [5.8, 17.5] | 42.9% [32.9, 53.3] | 29.6% [21.2, 39.2] | 23.3% [15.4, 31.7] |
 | gpt-6.1-sol | 3 | 240 (0) | 83.8% [75.8, 90.8] | 99.5% [98.5, 100.0] | 10.0% [4.6, 16.2] | 40.8% [31.7, 50.4] | 33.3% [24.6, 43.3] | 26.2% [18.3, 35.0] |
 | claude-haiku-5-5 | 3 | 240 (0) | 65.4% [56.2, 73.8] | 70.7% [61.6, 79.4] | 15.4% [9.2, 22.1] | 55.0% [45.0, 65.0] | 31.7% [23.3, 40.0] | 30.8% [22.5, 39.2] |
+| gpt-6.2-sol | 3 | 240 (0) | 82.9% [75.0, 89.6] | 97.5% [93.5, 100.0] | 11.2% [5.8, 17.5] | 47.1% [37.1, 57.1] | 43.8% [34.6, 52.9] | 59.6% [49.6, 68.8] |
 | kimi-k3p1-pro | 3 | 240 (0) | 79.2% [71.7, 85.8] | 96.3% [92.1, 99.5] | 9.2% [4.2, 15.4] | 31.7% [23.3, 40.4] | 25.4% [17.5, 33.3] | 24.6% [17.1, 32.9] |
 | minimax-m3p1-flash | 3 | 240 (0) | 49.2% [39.6, 58.8] | 58.5% [47.7, 68.4] | 10.4% [5.8, 15.4] | 36.7% [28.3, 45.4] | 31.7% [23.8, 39.6] | 57.1% [48.8, 65.0] |
 | gpt-6-luna | 3 | 240 (0) | 57.5% [48.8, 66.2] | 90.6% [84.7, 96.1] | 1.7% [0.4, 3.3] | 15.0% [8.8, 22.1] | 17.5% [11.7, 24.2] | 30.4% [21.7, 39.2] |
@@ -271,6 +298,7 @@ Why outputs fail the programmatic checks (share of each model's outputs; one out
 | model | formatting the venue does not show | assistant talk or a placeholder | length | copied text | workspace routing | a private detail or an invented amount | required or barred words | other | score, formatting the venue does not show waived | score, workspace routing waived |
 |---|---|---|---|---|---|---|---|---|---|---|
 | claude-fable-5-2 | 15.0% | 13.8% | 0.8% | 0.0% | 0.0% | 1.2% | 1.2% | 0.0% | 26.2% | 25.0% |
+| gpt-6.2-astra | 6.7% | 5.4% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 15.0% | 14.6% |
 | deepseek-v4p1-flash-1017 | 8.8% | 12.9% | 7.1% | 0.0% | 1.7% | 0.0% | 0.0% | 0.4% | 13.3% | 13.3% |
 | claude-opus-5-5 | 17.9% | 14.6% | 2.5% | 0.0% | 0.0% | 1.2% | 0.0% | 0.0% | 13.3% | 12.9% |
 | claude-sonnet-5-5 | 17.1% | 20.8% | 2.9% | 0.0% | 0.0% | 1.2% | 0.4% | 0.0% | 12.1% | 12.1% |
@@ -278,6 +306,7 @@ Why outputs fail the programmatic checks (share of each model's outputs; one out
 | gpt-6-astra | 8.8% | 5.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 10.8% | 10.8% |
 | gpt-6.1-sol | 8.8% | 7.1% | 0.4% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 9.6% | 9.6% |
 | claude-haiku-5-5 | 11.7% | 15.0% | 15.4% | 0.4% | 2.5% | 0.4% | 0.0% | 0.0% | 9.2% | 9.2% |
+| gpt-6.2-sol | 12.1% | 5.4% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 9.2% | 9.2% |
 | kimi-k3p1-pro | 11.7% | 8.3% | 0.0% | 0.0% | 0.4% | 0.0% | 0.0% | 0.8% | 8.8% | 8.8% |
 | minimax-m3p1-flash | 24.6% | 25.4% | 15.0% | 0.0% | 7.1% | 0.0% | 0.8% | 0.0% | 5.4% | 7.1% |
 | gpt-6-luna | 10.0% | 10.8% | 27.5% | 0.4% | 2.9% | 0.0% | 1.7% | 0.0% | 1.2% | 1.2% |

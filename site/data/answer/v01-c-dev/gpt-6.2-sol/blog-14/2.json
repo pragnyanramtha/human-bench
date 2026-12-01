@@ -1,0 +1,82 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "blog-14",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "floor",
+  "reason": "does task",
+  "gates": {
+    "checks": true,
+    "floor": false,
+    "detector": false
+  },
+  "output": "# Two more for the Thursday tea trolley?\n\nOn my first Thursday at Wensum Vale Hospice, I tipped an entire jug of milk over the tea trolley. One of the patients laughed so much she had to be given a tissue. She said it was the best afternoon she’d had in a month. It wasn’t quite the contribution I’d intended to make, but there we are.\n\nI started on the trolley in March 2022, eighteen months after retiring from 41 years of bookkeeping, most of them at a builders’ merchant in Dereham. I’d looked forward to retirement, but once I’d got through the things I’d been putting off, I found I didn’t have much reason to go out most weeks. I drifted a bit. Thursdays put an end to that.\n\nThere are usually about 14 to 18 people in the day therapy unit on a Thursday. Some come for the art group, some for a hand massage and some for a bit of company. Most go home afterwards. It’s generally noisy and rather jolly, which I don’t think is what people picture when you say you volunteer at a hospice. There are sad days, and some weeks are hard. The staff look after us when that happens.\n\nYou don’t need any nursing skills to do the trolley. You need to be able to push it, remember who takes what and listen. One gentleman, a retired signalman, takes two sugars and tells me about the 1953 floods most weeks. The story is slightly different every time. I’ve stopped correcting the dates. It turns out 41 years of keeping ledgers straight is quite useful for remembering who takes sugar, though it won’t tell you how many bourbon biscuits to put out. They always go first. We hide a packet for the late group now.\n\nThere are four of us on a rota meant for six. We’ve been two short since the summer, when one volunteer moved to Sheffield to be nearer the grandchildren and another left after a knee operation. So if two people reading this have been thinking they might like to volunteer, I hope you’ll give Bridget a ring.\n\nThe shift is **1.30 to 4pm, one Thursday a fortnight**, in the day therapy unit. Bridget, our volunteer coordinator, does the induction, which takes about two hours. There’s also a short online food hygiene course, which the hospice pays for.\n\nIf you’re curious but not sure it’s for you, ring Bridget on the volunteering line and have a chat. There’s no obligation to sign up. And if you do join us, I’ll show you where we keep the bourbons.\n\n---\n\n*Before posting: Tuesday 24 November has already passed, so I’ve left the open afternoon out and kept the invitation to ring Bridget. If there’s a new date, I’d put the invitation back in the last paragraph with the time, the Willow Room, and the promise of tea and biscuits.*",
+  "words": 488,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": false,
+    "failed_questions": [
+      "does_task"
+    ],
+    "reasons": [
+      "does_task fails: the piece leaves out the volunteer open afternoon (Tuesday 24 November, 2pm, Willow Room), which the request requires, and only offers a phone call to Bridget."
+    ]
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.17207777500152588,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.1527153104543686,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 2.3125,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -3.6794118881225586,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 18.1,
+    "effort": "low",
+    "output_tokens": 629,
+    "input_tokens": 19432
+  }
+}

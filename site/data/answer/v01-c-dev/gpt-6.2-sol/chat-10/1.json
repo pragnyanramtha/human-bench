@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "chat-10",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.30, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Rick, I’m pissed, and I need you to hear me out. You told Gary I’d list his house for 1% as a “family rate” without even asking me. My listing side is 2.5%. I never offered you or Gary 1%, and it wasn’t yours to promise.\n\nI spent six hours that Saturday pulling comps, walking through the house and putting together a full listing packet, not counting the drive from north Phoenix. Gary went with ListLite. I’m not mad at him for that. I’m mad that when I called you, all you had to say was “that’s business, sis, can’t win ’em all.” I know I’m not going to get every listing. That’s not the point. You got to do your buddy a favor, and I was the one who gave up my Saturday and did the work for free.\n\nI let it go when this happened with your softball buddy. Now you’ve already given Denise my cell so she can “pick my brain.” I’m not calling her. You can tell her you offered without checking with me and that I’m not available.\n\nI’m always happy to give Mom, your kids or anyone in the family advice without charging them. That’s my choice. From now on, don’t give out my number, quote my commission or offer up my time without asking me first. Every time. And wait for me to say yes.\n\nYou’re my brother, I love you, and I’m still coming to Thanksgiving. I don’t want this hanging over dinner, but I’m also not going to let it slide again.",
+  "words": 261,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3031749725341797,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.09404314309358597,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.67578125,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 1.6694518327713013,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 11.3,
+    "effort": "low",
+    "output_tokens": 333,
+    "input_tokens": 19286
+  }
+}

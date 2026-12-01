@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "chat-06",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.27, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: @marco\nReplying to: none\nCc: none\nSubject: none\n\nMarco, I'm pissed. You told me Saturday that Desert Palms was done. I looked at the sheet this morning and there isn't one code in there for any of those 14 units. Lupe says Yvette called at 7:50. The tenant in 9B lost her key and needs three copies today. I've got nothing to cut from. And Yvette says my pinning tray is still sitting on the counter in the leasing office.\n\nWe already went through this on the Kessler job in September. I told you then to get the codes in the sheet. In August I told everybody the same thing: every rekey, every master job, address, unit and code in the sheet that day, before you leave the van. I don't care how late it is. That's not optional. Dropping off the keys doesn't mean the job's done.\n\nGet back out to Desert Palms today. Check in with Yvette and do 9B first. Get that code in the sheet and let me know as soon as it's there so I can cut the three copies. Don't wait until you've done the whole building to tell me. Get all 14 in the sheet today if you can. If you can't get into any of the units, tell me which ones are left and why before you head back. And bring my tray back to the shop.\n\nYou're good with your hands, Marco, and I'm not talking about firing you. But this is the second time I've had to get after you about the same thing. I shouldn't have to find out from a customer on Monday that Saturday's job isn't finished. From here on out, put the codes in before you tell me you're done.",
+  "words": 286,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.27492186427116394,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.017155572772026062,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -2.3125,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -1.8978594541549683,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 12.5,
+    "effort": "low",
+    "output_tokens": 366,
+    "input_tokens": 20076
+  }
+}

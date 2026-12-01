@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "chat-13",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.39, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Sneha, it’s okay da, he’s right to ask. Rohan, you and Divya put ₹3 lakh into FixKaro last year because you trusted me. You shouldn’t have to decode my LinkedIn post over dinner to figure out what’s happening with it. Ajay is right also. I read it back and half expected myself to say the boys showed great character in the second innings.\n\nStraight answer: **your investment is still there, but the money is at risk.** It hasn’t been wiped out. I also can’t tell you it’s safe or that you’ll get it back. You’re on the same terms as everyone else who came in through the friends round in 2025. We have about five months of runway after the cuts. That’s where we stand today.\n\nWhat happened was the bridge round we were counting on from the Hyderabad fund fell through on 28 Oct. The term sheet was basically ready, but basically ready is not money in the bank. The partner said “we love the energy” on the call and then didn’t reply for 11 days. In hindsight I should’ve asked how many months of payroll one unit of energy covers.\n\nLast Friday I let 6 of our 14 people go. Everyone got two months’ pay, and we’ve helped four of them get interviews so far. I’m glad they have those interviews, but they’re interviews, not jobs. Telling six people who’d worked hard for me that they didn’t have a job anymore was the worst day I’ve had doing this.\n\nThe reason I still think we have a shot is that around 41,000 people use the app each month, and the plumbing and electrical work is growing. AC servicing, on the other hand, is bleeding money. So the plan is to shut that side down and focus on plumbing and electrical work through housing societies. Three societies in HSR have already signed up for pilots. Now we have to see whether those pilots turn into enough regular work. I think they can. I wouldn’t tell you or Divya to count on it yet.\n\nRohan, let’s get on a call with Divya this week. I’ll show you both the numbers, including how I’m getting to five months and what has to happen in that time. She asked a fair question and you shouldn’t have to go back to her with “Karthik seems reasonably cheerful on WhatsApp.”\n\nAnd since Sneha’s original question is somehow still pending: I’m fine, I’m coming Saturday, and Pranav is buying. Please order dosa. I’ve eaten Maggi at the office at 11 pm so often that security uncle now asks “masala or plain?” on my way in.",
+  "words": 440,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3882654905319214,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.17297734320163727,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.859375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 0.7395387887954712,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 53.5,
+    "effort": "low",
+    "output_tokens": 559,
+    "input_tokens": 14658
+  }
+}

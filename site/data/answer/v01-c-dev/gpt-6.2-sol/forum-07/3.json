@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "forum-07",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.19, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "I’ve been reading this monthly thread for a long time, but this is my first time posting. A patient of mine passed away recently. I’ll call her Mrs. H. Her daughter came in to return her unused blister packs, and I’ve been thinking about her since I got home.\n\nI packed Mrs. H.’s medications every week for years. She often brought me something when she came to pick them up. Usually it was cake, but once it was a jar of pickles. I remember standing there with the pickles in my hand, not quite sure what I was going to do with them. During Ramadan she remembered I was fasting. She wrapped a piece of cake in foil for me and told me not to eat it until sunset.\n\nOne time I caught an interaction with a new prescription and called her doctor. After that she liked to tell people I’d saved her life. I always told her I was just doing my job. She never let that get in the way of telling the story again.\n\nWhen her daughter brought the packs back, she gave me a card. Mrs. H. had written it a while ago but never given it to me. In it she called me her daughter. I managed to hold it together at the counter, then went to the back room and cried. My tech took over for a few minutes and didn’t make me explain.\n\nIn pharmacy school, they teach you how to catch an interaction and what to say when you call the prescriber. Nobody teaches you what to say when someone hands you back the medication you packed for their mother. I think I said thank you for bringing it in. It was such an ordinary thing to say, and I didn’t know what else to say.\n\nMy father was a pharmacist in Egypt, and he knew whole families. Growing up, I thought that was something particular to the place we lived. I thought working in Canada would feel different. In some ways it does, but I understand my father a little better now. You see someone every week for years. You notice when they’re late. You put aside a few minutes because you know they’ll want to talk. Then one day you realize you won’t be seeing them next week.\n\nI know we’re supposed to keep some professional distance. I don’t think I ever stopped being her pharmacist. I just didn’t realize how much I looked forward to seeing her until I knew she wasn’t coming back.\n\nHas anyone else had a patient like Mrs. H.? I’d like to hear about them, if you feel like sharing.",
+  "words": 445,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.19041681289672852,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.06880674511194229,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -0.31640625,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -0.6165089011192322,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 27.1,
+    "effort": "low",
+    "output_tokens": 563,
+    "input_tokens": 19155
+  }
+}

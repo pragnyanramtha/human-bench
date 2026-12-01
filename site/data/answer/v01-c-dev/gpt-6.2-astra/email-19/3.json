@@ -1,0 +1,82 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "email-19",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "floor",
+  "reason": "does task",
+  "gates": {
+    "checks": true,
+    "floor": false,
+    "detector": false
+  },
+  "output": "To: Bethan Rees  \nSubject: Re: Nia's hen - Tenby final plan + money!!\n\nHiya Beth,\n\nJust replying to you, not the group. I’ve just landed off a Lagos so my head’s mush, but I didn’t want to leave it. Any chance you’d come down just for the meal on Saturday?\n\nI get why a whole weekend in the cottage doesn’t appeal. Things got said on both sides at Lowri’s 40th in November, and her email this morning won’t have helped. I reckon she’s sorrier than she’s letting on, but that’s for her to say. I’m not asking you to sort it out with her over a bowl of chilli on Friday.\n\nNia rang me in tears last week asking if I thought you’d still come. As far as I know she doesn’t know yet that you’ve pulled out. I told her I couldn’t speak for you, but I do know how much you mean to her. I still remember you sitting with her every night at the Heath when her mam was bad in 2019. It’s you she’s picked to do the reading at Margam on 17th April, and it’s you she wants beside her for her hen. I think you’d be sad to miss the meal too.\n\nLeave Friday and the paddleboarding if you want. If you get the train from Cardiff Central it’s about two and a half hours, and you only need to be in Tenby for six on Saturday. I’ll pick you up at the station, we can get ready together and I’ve got the twin room, so you can kip in with me. I swapped Orlando with Kerry from work to get that weekend off. I was gutted to lose that night stop, mind, but I really wanted to be there with you and Nia.\n\nAnyway, hang on before you send Lowri the £85. Sleep on it and give me a ring when you fancy. I’d love to see you on that platform, Beth.\n\nSiân xx",
+  "words": 328,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": false,
+    "failed_questions": [
+      "does_task"
+    ],
+    "reasons": [
+      "Two required points are missing: it never says Lowri and Beth are both stubborn, and it never says Beth will regret missing the hen or that Nia will remember who wasn't there (only 'I think you'd be sad to miss the meal too')."
+    ]
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.17440438270568848,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.026395102962851524,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -2.9375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 4.481149196624756,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 18.2,
+    "effort": "low",
+    "output_tokens": 421,
+    "input_tokens": 14798
+  }
+}

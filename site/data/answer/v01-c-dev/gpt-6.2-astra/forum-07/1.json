@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "forum-07",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "pass",
+  "reason": "",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": true
+  },
+  "output": "I’ve read this thread many times, but this is my first time posting. A patient of mine passed away recently. Her daughter came in to return the blister packs her mother hadn’t used, and she brought a card for me. I’ve been thinking about it since I got home.\n\nI’ll call her Mrs. H. I packed her medications every week for years. She was always bringing me something to eat. Once it was a jar of pickles, and I honestly had no idea what to do with them. Usually it was cake. During Ramadan she still brought me a piece. She’d wrap it in foil, put my name on it and remind me to save it for after sunset. I miss that little instruction from her. I was usually the one sending her home with instructions.\n\nOne time I spotted an interaction with a new prescription and called the doctor to sort it out. After that, Mrs. H told people I’d saved her life. I always felt a little embarrassed when she said that. Checking her prescriptions was my job, and I would have made that call for anyone. The funny thing is, for all the fuss she made about that phone call, what I keep thinking about tonight is the cake with my name on it.\n\nHer daughter told me Mrs. H had written the card a long time ago but had never given it to me. Inside, she’d called me her daughter. I knew she was fond of me. I didn’t know she thought of me that way. My coworker took over the counter so I could go in the back and cry for a few minutes.\n\nMy father was a pharmacist in Egypt. He knew whole families through his pharmacy, and growing up I thought that was something particular to home. I expected the job to feel different in Canada. But when you see someone every week for years, of course you get attached. My dad would have understood why I needed those few minutes.\n\nAt school I learned what to look for when someone on several medications starts a new one. Nobody taught me what to say when her daughter comes in carrying the packs I made for her. I still don’t know whether I found the right words, but I’m glad she came in. I’m glad I have the card.\n\nHave any of you had a patient like Mrs. H? I’d like to hear what you remember about them.",
+  "words": 414,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.16013194620609283,
+      "cutoff": 0.16412107646465302,
+      "reads_human": true,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.05194650590419769,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -2.703125,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -1.0511579513549805,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 314.6,
+    "effort": "low",
+    "output_tokens": 482,
+    "input_tokens": 14385
+  }
+}

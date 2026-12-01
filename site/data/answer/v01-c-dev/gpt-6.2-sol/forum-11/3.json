@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "forum-11",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "detector",
+  "reason": "score 0.64, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "M. Bergeron, you’re right that people deserve a straight answer before the 4th. So here it is: **Le Pétrin Doré is not closing or moving. I bought the building.** And every bread carnet is still good, with no expiry.\n\nLet me start with the carnets, because that’s what you asked about. We sold 214 in October, at $60 for 12 loaves. If you have seven loaves left, you still have seven loaves left. Bring your carnet in when we reopen and we’ll mark it off just like always. You don’t have to use it up in January or by any other date. And in January, there’s a free croissant for each carnet holder. If you’d rather have your money back, come see me at the bakery and I’ll give it back. No questions asked.\n\nAs for the building, Marc-Antoine’s cousin was half right: it was sold. To me! M. Ferland is 81 and is retiring to Sherbrooke to be with his daughter. He offered to sell it to me before offering it to anybody else, and we signed at the notary on December 15. He’s come in every morning for 17 years for his baguette *pas trop cuite*. He cried a little at the notary. I’d been looking forward to telling that story when we reopened, but I think it’s better to tell it now.\n\nAnd to the people in the three apartments upstairs: you’re staying, your rent is staying the same, and you have my promise in writing. I know it can be unsettling to hear that your building has been sold, especially when the news comes to you as a rumour. I want to be just as clear about your homes as I am about the bakery.\n\nWe’ll be closed **January 4 through 18** to do the work, and we’ll open the doors again **Tuesday, January 19, at 7 a.m.**, right here at 5 Fairmount, on the corner where we’ve been since March 2009. It’s not a vacation, though I appreciate Priya thinking we should take one! We’re getting a new four-deck oven from a supplier in Laval. The old one is from 1998 and broke down three times this year. I’m very ready to stop making plans around whether the oven feels like working that day.\n\nWe’re also taking over the old dépanneur storage space at the back. There’ll be six little tables. That’s the part I was especially looking forward to showing you. After all these years of handing people their bread and watching them go back out into the cold, it’ll be nice to be able to say, “Sit down, have your coffee here.”\n\nThe sign was our doing. My nephew Thomas wrote it at six in the morning. “Grande nouvelle” was his idea and I said yes without really thinking about how it would read to somebody walking by. I knew what the good news was, so of course it sounded like good news to me. Put it next to a sign saying we’re closing for two weeks and some half-empty shelves, and I can see how it looked different from the sidewalk. Those shelves on the 28th weren’t a sign of anything except Christmas. We sold everything for Christmas Eve, including 400 bûches. Believe me, after 400 bûches, I was happy to see a little room on the shelves.\n\nI’ll be honest: seeing the word “scam” hurt. We’ve been on this street for 17 years, and I wouldn’t take your money for bread and then leave you wondering if you’ll get it. But I also know how many little shops Mile End has lost. When a place you go to every week suddenly puts up a sign and doesn’t tell you the whole story, it’s fair to ask. I should have put the reopening date right on the sign and said the carnets were still good. Thank you, Priya, and thank you to everyone who spoke up for us. And M. Bergeron, thank you for asking me directly.\n\nOne more date: **Saturday, January 23**, we’re having a little reopening celebration, and everyone’s invited. Come by for a coffee and a piece of bread from the new oven, on us. You don’t need a carnet, and you don’t need to buy anything. If you’re just walking by, come in and say hello. We’ll be open as usual starting Tuesday the 19th at 7, so you don’t have to wait until Saturday for your baguette. Saturday is just a chance to see the place and have a coffee together. With six tables you might still have to wait for a chair, but at least now I’ll have a chair to offer you.\n\nSee you on Fairmount,\n\nHélène  \nBoulangerie Le Pétrin Doré",
+  "words": 786,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.6412057280540466,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.18753810226917267,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.6953125,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -0.16266989707946777,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 44.7,
+    "effort": "low",
+    "output_tokens": 1057,
+    "input_tokens": 19923
+  }
+}

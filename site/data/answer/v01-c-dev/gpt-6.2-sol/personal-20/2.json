@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "personal-20",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.39, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "Dear friends, neighbors, church family, and all my ladies who have been coming to Lotus Glow Nails for years,\n\nFirst, I’m OK! Around 2 a.m. on Sunday, November 8, a car went through the front window of our salon on Bellaire Blvd. Nobody was inside, the driver is OK, and the police came. Her insurance will pay for the damage. Thank God nobody was hurt.\n\nWe’ve been open 11 years, and this is the first time somebody came in for a pedicure without opening the door. The car stopped right at the pedicure chair, like she wanted a spa day. My daughter said it was Houston’s first drive-thru pedicure. The front glass is gone, the chair is smashed, and the floor looked like a rainbow threw up. My husband took one look and said, “Finally, the shop is modern art.”\n\nI cried a little that morning, but I’m OK now. God was looking out for us. Thank you for all the texts and the food. Mrs. Dung brought me pho this morning, and it really hit the spot.\n\n**When we’ll reopen:** Our contractor says we should be back at Lotus Glow Nails on **Monday, November 16**, as long as the city inspector checks the wall and clears us to open. And your Lotus Glow gift cards are still good. Nobody is losing any money on those.\n\n**Where to find us this week:** Trang, Kim, and I are working at my cousin Hoa’s salon, **Pearland Nail Bar**. Call or text me at **832-555-0147** to make an appointment.\n\nPlease pass this along to anyone who’s asking. And go ahead and laugh a little. We already have!\n\nLove and thank you,  \nYour Lotus Glow Nails family",
+  "words": 283,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.39446619153022766,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.4531582295894623,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 3.1875,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -3.5216615200042725,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 14.8,
+    "effort": "low",
+    "output_tokens": 370,
+    "input_tokens": 19212
+  }
+}

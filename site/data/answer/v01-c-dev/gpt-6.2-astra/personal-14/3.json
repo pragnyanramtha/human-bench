@@ -1,0 +1,82 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "personal-14",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "floor",
+  "reason": "does task",
+  "gates": {
+    "checks": true,
+    "floor": false,
+    "detector": false
+  },
+  "output": "Dear Larkspur Lofts neighbors,\n\nI’m Jess Okafor. I live in 5A and have been here for three years. I’m writing about the drone I flew from the roof deck on Saturday, October 31. I’m sorry my flight worried people. If you saw a drone hovering over the courtyard, you had no way of knowing where the camera was pointed or why it was there. I should have thought about that before I flew.\n\nI’m a wedding photographer, and I was testing a new drone, a Halvard Mini 4, before a vineyard wedding in Dundee. I flew it around 4 p.m. for about 11 minutes. The camera faced west toward the river and the Fremont Bridge the entire time. I never pointed it at anyone’s windows. If you’d like to see what I recorded, I’m happy to show you the full, unedited clip. You can knock on my door at 5A or email me at jess.okafor@mailbox.example to arrange a time.\n\nI understand why someone raised a privacy concern. What upset me was seeing my unit number posted in the lobby alongside an accusation of spying and a personal insult. If something I do concerns you in the future, please speak to me directly or send me an email rather than posting a note. I’ll listen.\n\nOur HOA rules don’t currently address drones. I won’t fly from the roof deck again until the board decides on a rule. I’ll ask the board to put the question on the agenda so residents can have a say in how we use our shared space.\n\nSincerely,  \nJess Okafor  \nUnit 5A",
+  "words": 265,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": false,
+    "failed_questions": [
+      "does_task"
+    ],
+    "reasons": [
+      "It says Jess will ask the board to put the question on the agenda, but never names the Nov 19 meeting, so the commitment to the November 19 agenda is missing."
+    ]
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3141685724258423,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.37398192286491394,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 3.734375,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 7.306238651275635,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 17.7,
+    "effort": "low",
+    "output_tokens": 340,
+    "input_tokens": 14335
+  }
+}

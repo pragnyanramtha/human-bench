@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "social-02",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "detector",
+  "reason": "score 0.19, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "To: timeline\nReplying to: none\nCc: none\nSubject: none\n\nSpent the last two Saturdays getting power out to a buddy’s shed. To be fair, there was already power out there. It just took the scenic route.\n\nThree orange extension cords plugged into each other, out the basement window, across the yard and under the deck. Found a splice wrapped in duct tape. Not electrical tape. Duct tape. I know they say it fixes everything but I think even the people who make it would’ve wanted their name off this one.\n\nSo I open the panel and on the inside of the door, in Sharpie, it says SHED - DONT TOUCH - RON.\n\nThe wife is standing there and goes, “Who’s Ron?”\n\nLike I’d know. I just got there. At that point I was hoping Ron would come back and explain the speaker wire hooked up to the outlet. Or the regular outlet with a GFCI sticker on it. That one got me. If stickers worked like that I’d put one that says NEW TRANSMISSION on my truck and call it a day.\n\nThere was a ceiling fan box held up by one drywall screw and a mouse nest in a junction box. Mice were fine, by the way. Only ones on the job who looked like they knew exactly what they were doing.\n\nThe one that made me quit laughing was the 30-amp breaker feeding 14-gauge wire. A breaker is supposed to protect the wire. Put too big a breaker on it and that wire can get hot enough to start a fire without the breaker tripping. You don’t necessarily get a warning. The lights come on, the fan spins, everybody figures it must be fine. “It works” and “it’s safe” are two different things.\n\nI don’t think the guy who did it was evil. Probably cheap and a little proud. That’s most of these jobs. Somebody saves a few bucks, flips a switch, and when it works they figure they got away with it. Then the next person inherits the whole mess and has no idea what’s under the deck or behind the wall.\n\nAnyway, it’s got a proper buried feed now, real GFCI protection, real boxes and outlets, and a fan brace so you can sit under the fan without keeping one eye on it. I got paid in pizza and beer, which is a better deal when nobody has to call the fire department.\n\nSeriously, if you need power run to a shed or a garage, call a licensed electrician. Get a couple quotes if money’s tight. Just don’t call your buddy because he watched a YouTube video and owns a drill. This stuff burns houses down, and I’d rather have somebody think I’m a pain in the ass for saying it than find out they learned it the hard way.",
+  "words": 465,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.19498543441295624,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.09167054295539856,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 0.74609375,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -0.443312406539917,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 26.3,
+    "effort": "low",
+    "output_tokens": 582,
+    "input_tokens": 20236
+  }
+}

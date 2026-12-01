@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "blog-19",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "pass",
+  "reason": "",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": true
+  },
+  "output": "To: data-desk-blog\nReplying to: none\nCc: none\nSubject: Wellsford Road: how we got the collision count wrong\n\nBy Nell Garside\n\nOn 2 November, the Western Ledger reported that Wellsford Road in Fishponds had the highest number of recorded injury collisions of any road in Bristol: 41 between 2021 and 2025. That was wrong. The correct figure is 23, which puts Wellsford Road sixth in our table, not first. The corrected table has been online since Friday 6 November.\n\nThe article received more than 48,000 page views, and the wrong figure was repeated beyond our pages. Changing the table does not reach everyone who saw the original claim. I am sorry that we gave residents a misleading account of their road and added to the worry of parents asking whether it was safe to walk their children to Wellsford Primary. That mistake is ours as a Data Desk, and so is the responsibility for putting it right.\n\nThe chair of the Fishponds Streets Forum told us that one of its members had gone through the published Department for Transport records herself and could not get anywhere near 41. She was right to challenge the figure, and her check exposed a problem we should have caught before publication.\n\nEach collision in the Department for Transport data has its own reference number, known as an accident index. To build the table, we joined the collision records to the road records so that we could count the collisions associated with each road. That join produced duplicate entries for some collisions on the same road. We counted those entries as if they were separate collisions. On Wellsford Road, removing 18 duplicate entries brought the total from 41 to 23.\n\nThe rule is now explicit in the code: count each accident index only once per road. We applied that rule to the whole citywide table, not just to Wellsford Road. Some other totals changed, but no other road moved more than two places.\n\nThe corrected figure should not be read as an assurance that Wellsford Road is safe. Twenty-three injury collisions are still 23 injury collisions. Three were classed as serious and none were fatal. Our table counts recorded collisions in which someone was injured; it does not measure the risk of a particular journey or tell a parent whether a particular crossing is safe on the walk to school.\n\nFrom now on, we will publish the cleaned data and the code alongside our ranked tables so readers can see how we arrived at the figures and check them for themselves. Before any ranked table runs, a second analyst will independently reproduce it. In this case, that would have meant checking that the 41 entries represented 41 separate collisions on Wellsford Road. They did not.\n\nI would be glad to come to the Fishponds Streets Forum’s open meeting at Fishponds Library at 7pm on Tuesday 17 November to explain the analysis and answer questions in person.",
+  "words": 473,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.03983886167407036,
+      "cutoff": 0.16412107646465302,
+      "reads_human": true,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.06778403371572495,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -3.03125,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 5.283959865570068,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 17.3,
+    "effort": "low",
+    "output_tokens": 595,
+    "input_tokens": 21543
+  }
+}

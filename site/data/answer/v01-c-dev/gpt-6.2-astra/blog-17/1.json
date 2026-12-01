@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "lab": "OpenAI",
+  "card": "blog-17",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "pass",
+  "reason": "",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": true
+  },
+  "output": "To: posts/new\nReplying to: none\nCc: none\nSubject: Correction: the daily takings template overstated GST on inclusive receipts\n\nIf you used v1.0, v1.1 or v1.2 of my daily takings template and keyed in amounts that already included GST, please do not use its quarterly GST figure to file. Download v1.3 from the original post and recalculate first. I uploaded the corrected sheet on 8 Nov. If you have already filed for July to September, the steps below are for you.\n\nWhat went wrong\n\nColumn F multiplied the daily takings by 9%. That is how you work out the GST to add to a price that excludes GST. If your takings already include GST, you are doing a different sum: you want the GST portion of the money you collected. That portion is 9/109 of the inclusive takings.\n\nRavi keyed in $1,090, including GST. The sheet showed $98.10 in column F. It should have shown $90. The difference was $8.10 too much GST for that day. Ravi, you keyed it in correctly.\n\nOnly entries that included GST were affected. That is how most hawkers record their takings. If all the amounts you entered excluded GST, the old formula was correct for you. On the quarterly summary, only the output tax figure for Box 6 was affected. The sheet works out Box 1 sales separately, and that figure was correct. Nobody underpaid IRAS because of this formula, but if you filed using the overstated Box 6 figure, you may have overpaid.\n\nIf you have already filed Q3\n\n1. Keep the sheet you used and a copy of the GST F5 you filed. Do not overwrite the old sheet. Check your July to September entries against your receipts to see whether the amounts you keyed in included GST.\n\n2. Download v1.3 from the original post. Set H2 to match the amounts you are entering, not the prices on your menu. Choose “prices exclude GST” only if the entries themselves exclude GST. If you key in what you collected, including GST, use the inclusive setting even if your menu lists prices before GST.\n\n3. Copy your daily takings into columns B to D in the new sheet, leaving the new formulas in place. Compare the corrected Q3 Box 6 total with the figure you filed. Note the difference and keep both sheets with your return. There is no need to change Box 1 for this error.\n\n4. If you find a difference, check the IRAS page “Correcting Errors Made in GST Return” and speak to the person who files your GST, or to IRAS if you file it yourself. IRAS sets the rules on whether a correction goes into a later F5 or needs a GST F7. Please check which route applies before adjusting your next return.\n\nThe mistake was mine. I tested v1.0 against my own sample figures, which already excluded GST. The check passed, and I missed the case that matters to a stall owner counting the day’s receipts. Melvin is right to be upset. People trusted the sheet because I am an accountant, and I am sorry for the extra work this has caused.\n\nThank you, Ravi, for questioning the figure, and Shu Fen for confirming what was wrong. There have been 412 downloads since 12 Aug. If you passed an earlier copy to another stall owner, please pass them this correction too.",
+  "words": 544,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.07863342016935349,
+      "cutoff": 0.16412107646465302,
+      "reads_human": true,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.037156473845243454,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.140625,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 4.448609352111816,
+      "cutoff": 3.06278395652771,
+      "reads_human": false,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 245.5,
+    "effort": "low",
+    "output_tokens": 720,
+    "input_tokens": 16412
+  }
+}

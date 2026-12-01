@@ -1,0 +1,79 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "review-14",
+  "set": "dev",
+  "sample": 3,
+  "verdict": "checks",
+  "reason": "formatting",
+  "gates": {
+    "checks": false,
+    "floor": null,
+    "detector": false
+  },
+  "output": "**One star for now: Ask about support before you sign**\n\nBridger Bend Community Library is a one-branch library with two full-time staff, a crew of volunteers, and about 2,300 active cardholders. We signed a three-year contract with Stackhouse Cloud in June 2026 at $14,200 a year. Our catalog and circulation went live October 19. Since October 28, we’ve only been able to check books out offline on one laptop, and about 640 holds disappeared from our queue.\n\nOne of our patrons, a retired rancher, drove 40 minutes to pick up the large-print Westerns he’d put on hold. We had no record of his hold and had to send him home empty-handed. One of our volunteers has been recording checkouts on index cards. That’s how we’re keeping circulation going.\n\nOur sales rep promised us “a dedicated migration specialist.” What we got was a shared inbox. At the 12-day mark, our support ticket had received three replies, all saying it had been “escalated to engineering.” Our Stackhouse line item was on the agenda for the November 18 county budget hearing. “Escalated” doesn’t tell us what we can tell our patrons or our commissioners about when service will be restored.\n\nThe software looked good in the demo, and the staff interface really is better than our old system. I’m giving Stackhouse one star because of the support we’ve received when we needed it most. I’ll revisit the rating if Stackhouse gets circulation working again and addresses the missing holds.\n\nI’m asking for a named person in Stackhouse leadership to call me this week, take responsibility for the ticket, and tell us what happens next and on what timeline. To other small-library directors: get support response times in writing before you sign. Ask who owns your case if circulation goes down after migration, and make sure the answer is more specific than a shared inbox.",
+  "words": 311,
+  "floor_asked": false,
+  "checks": {
+    "passed": false,
+    "failures": [
+      {
+        "check": "format",
+        "kind": "formatting",
+        "detail": "not allowed in review: bold"
+      }
+    ]
+  },
+  "floor": null,
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.44312429428100586,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.9993064403533936,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 4.5625,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": 0.35168975591659546,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 12.9,
+    "effort": "low",
+    "output_tokens": 430,
+    "input_tokens": 19259
+  }
+}

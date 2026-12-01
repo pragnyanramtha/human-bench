@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "chat-08",
+  "set": "dev",
+  "sample": 1,
+  "verdict": "pass",
+  "reason": "",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": true
+  },
+  "output": "To: #announcements\nReplying to: none\nCc: none\nSubject: none\n\n@everyone charity stream sat nov 21!! 10am–10pm ET for Linden Community Pantry\n\nposting this early bc last year half the server didn’t know until the day of (my bad lol). we still raised $212, which was awesome for how late i got the word out. this year we’re going for $600, and Rook is matching the first $100 donated. so if you throw in $3 while the match is still going, that’s $6 for the pantry.\n\ndonate here: https://lindenpantry.example/mrkz\nit goes straight to the pantry. they’re helping around 340 families a week and their shelves are already really low going into Thanksgiving. every $1 gets them about 4 pounds of food through their wholesale partner, so yeah, even $3 does something.\n\nfirst half is community lobbies (anyone can join, i’ll drop the code), second half chat votes on what we play every 2 hrs. no repeat maps. you’re welcome larry\n\nthe milestones:\n- $100: full round with my controller upside down\n- $250: chat picks my hair color and i dye it ON STREAM\n- $400: an hour of chat-picked songs, no skips\n- $600: i vlog a grocery pickup the pantry sets up (they buy the food with the donations)\n\nis it really begging if you get hair dye content out of it lol\n\nfr though, no pressure to donate. no card or just can’t give rn? come play, hang out in chat, or send this to a friend who might wanna watch. if you’ve got canned or boxed food to spare, the pantry takes it in the blue bin by their side door on Saturdays from 9am–1pm.\n\nput nov 21 in ur calendar so i don’t get “wait that was TODAY?” again. see y’all there :)",
+  "words": 288,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.14167727530002594,
+      "cutoff": 0.16412107646465302,
+      "reads_human": true,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.09561612457036972,
+      "cutoff": 0.16035056114196777,
+      "reads_human": true,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": -1.59375,
+      "cutoff": 0.55078125,
+      "reads_human": true,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -0.5228200554847717,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 18.8,
+    "effort": "low",
+    "output_tokens": 410,
+    "input_tokens": 20292
+  }
+}

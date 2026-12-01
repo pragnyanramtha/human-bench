@@ -1,0 +1,78 @@
+{
+  "run": "v01-c-dev",
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "lab": "OpenAI",
+  "card": "forum-11",
+  "set": "dev",
+  "sample": 2,
+  "verdict": "detector",
+  "reason": "score 0.30, limit 0.16",
+  "gates": {
+    "checks": true,
+    "floor": true,
+    "detector": false
+  },
+  "output": "D. Bergeron, you’re right to ask for a straight answer. We are not closing for good, and we are not moving. Le Pétrin Doré is staying right here at 5 Fairmount. And the big news I was trying to keep until we reopened is that **I bought the building!**\n\nFirst, the carnets, because that’s what you asked and I don’t want anybody to have to read to the bottom to find the answer. **Every bread carnet is still good, and there’s no expiry date.** We sold 214 of them in October, at $60 for 12 loaves. If you have seven loaves left, you still have seven loaves left. You don’t have to use them up before we close for the work, and you don’t have to use them up in January either. Every carnet holder can also have a free croissant in January. And if you’d rather have your money back, bring your carnet in and I’ll give you a refund, no questions asked.\n\nI’ll be honest: seeing the word “scam” hurt. We’ve been on this corner since March 2009. But I know how many little shops we’ve lost in Mile End, and I can see how a sign that says “closed” and “big news soon” might sound to somebody who’s just paid in advance for bread. Thomas, my nephew, wrote the sign at six in the morning. “Grande nouvelle” was his idea, and I said yes without thinking about how it would read from the sidewalk. That part is on me. I should have put the reopening date right there on the sign.\n\nMarc-Antoine’s cousin was half right: the building was sold. It was sold to me. M. Ferland is 81 and is retiring to Sherbrooke to be with his daughter. He offered me the building before he offered it to anybody else, and we signed at the notary on December 15. For 17 years he’s come in every morning for his baguette, *pas trop cuite*. He cried a little at the notary. I’d been thinking so much about the bakery and the work we had to do that it really hit me then what a big day it was for him, too. I’m grateful he gave me the chance to stay here.\n\nAnd for the people upstairs, who shouldn’t have to find out what’s happening to their homes through a thread about bread: **all three apartments are staying rented, with the same tenants and the same rents.** I’ve promised them that in writing. The work we’re talking about is for the bakery, not a condo conversion.\n\n**We’ll be closed January 4 through January 18 for the work, and we’ll open again Tuesday, January 19, at 7 a.m.** The old oven is from 1998 and has broken down three times this year. I don’t think anyone who’s had to listen to me talk about that oven needs an explanation for why it’s going. We’re getting a new four-deck oven from a supplier in Laval. We’re also taking over the space at the back where the dépanneur used to keep its stock. There’ll be six small tables. After all these years of handing people their bread and watching them go back out into the cold, I’m very happy that if you want to sit down, you finally can.\n\nAs for the shelves on the 28th, yes, they were half empty. We sold out for Christmas Eve. We made 400 bûches, and they went. It had nothing to do with closing the bakery. I was happy we’d sold them all, which goes to show how differently things can look depending on which side of the counter you’re on.\n\nPlease come by on **Saturday, January 23**, for a little reopening celebration. We’ll have coffee and a piece of the new bread for everyone, on the house. You don’t need a carnet, and you don’t need to buy anything. I wanted to wait until I could show you the oven and the tables before I told you the news, but I suppose now I can just enjoy looking forward to seeing you there.\n\nThank you, Priya, and everyone who spoke up for us. And thank you, D. Bergeron, for asking me directly. I’d rather answer here than have somebody spend the next three weeks wondering if the bread they paid for is gone. If you have a question about your carnet, or if you want a refund, just come see me at the counter. You don’t have to explain yourself on the board.\n\nI’m proud that we get to stay on this corner. I hope you’ll come and have a coffee with us on the 23rd.\n\nHélène Gagnon  \nBoulangerie Le Pétrin Doré",
+  "words": 779,
+  "floor_asked": true,
+  "checks": {
+    "passed": true,
+    "failures": []
+  },
+  "floor": {
+    "judge": "claude-sonnet-5-5",
+    "passed": true,
+    "failed_questions": [],
+    "reasons": []
+  },
+  "second_judge": null,
+  "detectors": [
+    {
+      "id": "editlens-llama-3.2-3b",
+      "label": "Open Pangram large",
+      "headline": true,
+      "score": 0.3036491572856903,
+      "cutoff": 0.16412107646465302,
+      "reads_human": false,
+      "human_median": 0.011538099497556686,
+      "reference_score": null
+    },
+    {
+      "id": "editlens-roberta-large",
+      "label": "Open Pangram small",
+      "headline": false,
+      "score": 0.27030131220817566,
+      "cutoff": 0.16035056114196777,
+      "reads_human": false,
+      "human_median": 0.0177072212100029,
+      "reference_score": null
+    },
+    {
+      "id": "vanguard-modernbert-large",
+      "label": "vanguard",
+      "headline": false,
+      "score": 1.453125,
+      "cutoff": 0.55078125,
+      "reads_human": false,
+      "human_median": -4.25,
+      "reference_score": null
+    },
+    {
+      "id": "tropa-mini-deberta-large",
+      "label": "tropa-mini",
+      "headline": false,
+      "score": -2.4845008850097656,
+      "cutoff": 3.06278395652771,
+      "reads_human": true,
+      "human_median": -6.185253143310547,
+      "reference_score": null
+    }
+  ],
+  "meta": {
+    "seconds": 28.6,
+    "effort": "low",
+    "output_tokens": 1032,
+    "input_tokens": 19927
+  }
+}
